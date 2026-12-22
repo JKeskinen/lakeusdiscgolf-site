@@ -1,0 +1,203 @@
+/* Lakeus Disc Golf — Live Data Client (SITE_SPEC.md v2.0)
+ * Kaikki ulkoinen data asetetaan VAIN textContent-ominaisuudella (ei innerHTML).
+ * Linkeistä hyväksytään vain https://-alkuiset osoitteet (sekä paikalliset assets/-kuvat).
+ */
+(function () {
+  const API_URL =
+    "https://script.google.com/macros/s/AKfycbySaM0F55mNX2DASO8n2iaskyhpC3w6dKWfkI6aBaxmXqLA2wKHHLeN3NmrAvR_X-Lh/exec";
+  const CACHE_KEY = "ldg_site_data_v2";
+  const CACHE_MAX_AGE_MS = 3 * 60 * 1000; // 3 min selainvälimuisti
+  const FETCH_TIMEOUT_MS = 9000;
+
+  function safeHttpsUrl(raw) {
+    if (!raw || typeof raw !== "string") return "";
+    const trimmed = raw.trim();
+    if (!trimmed) return "";
+    try {
+      const u = new URL(trimmed);
+      if (u.protocol === "https:") return u.href;
+    } catch (_) {
+      return "";
+    }
+    return "";
+  }
+
+  function safeImageUrl(raw, rootPrefix) {
+    if (!raw || typeof raw !== "string") return "";
+    const trimmed = raw.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("https://")) {
+      return safeHttpsUrl(trimmed);
+    }
+    // Salli vain paikalliset assets/-polut ilman ".."-siirtymiä
+    if (
+      (trimmed.startsWith("assets/") || trimmed.startsWith("./assets/")) &&
+      !trimmed.includes("..")
+    ) {
+      const clean = trimmed.replace(/^\.\//, "");
+      return (rootPrefix || "") + clean;
+    }
+    return "";
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node && node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  }
+
+  function formatDateFi(isoStr) {
+    if (!isoStr || typeof isoStr !== "string") return "";
+    const m = isoStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return isoStr.trim();
+    return `${Number(m[3])}.${Number(m[2])}.${m[1]}`;
+  }
+
+  function formatDateRangeFi(startIso, endIso) {
+    const s = (startIso || "").trim();
+    const e = (endIso || "").trim();
+    if (!s) return "";
+    if (!e || e === s) return formatDateFi(s);
+    const ms = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    const me = e.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (ms && me && ms[1] === me[1] && ms[2] === me[2]) {
+      return `${Number(ms[3])}.–${Number(me[3])}.${Number(me[2])}.${me[1]}`;
+    }
+    if (ms && me && ms[1] === me[1]) {
+      return `${Number(ms[3])}.${Number(ms[2])}.–${Number(me[3])}.${Number(me[2])}.${me[1]}`;
+    }
+    return `${formatDateFi(s)} – ${formatDateFi(e)}`;
+  }
+
+  function formatEuro(val) {
+    if (val === undefined || val === null || val === "") return "";
+    const str = String(val).trim();
+    if (str.includes("€")) return str;
+    return `${str} €`;
+  }
+
+  function formatNumberFi(val) {
+    const num = Number(val);
+    if (Number.isNaN(num)) return String(val || "");
+    return num.toLocaleString("fi-FI");
+  }
+
+  function parseTulokset(raw) {
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw;
+    if (typeof raw !== "string") return [];
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    try {
+      const parsed = JSON.parse(trimmed);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function buildPodiumBox(tuloksetRaw, maxDivisions) {
+    const divs = parseTulokset(tuloksetRaw);
+    if (!divs.length) return null;
+    const box = el("div", "podium-box");
+    const limit = maxDivisions ? Math.min(divs.length, maxDivisions) : divs.length;
+    for (let i = 0; i < limit; i++) {
+      const d = divs[i];
+      if (!d || typeof d !== "object") continue;
+      const wrap = el("div");
+      wrap.appendChild(el("div", "podium-div-title", d.luokka || "Luokka"));
+      const ul = el("ul", "podium-list");
+      const top3 = Array.isArray(d.top3) ? d.top3.slice(0, 3) : [];
+      top3.forEach((entry, idx) => {
+        const li = el("li");
+        if (typeof entry === "string") {
+          li.textContent = `${idx + 1}. ${entry}`;
+        } else if (entry && typeof entry === "object") {
+          const name = entry.nimi || entry.pelaaja || "";
+          const score = entry.tulos !== undefined && entry.tulos !== "" ? ` (${entry.tulos})` : "";
+          li.textContent = `${idx + 1}. ${name}${score}`;
+        }
+        if (li.textContent) ul.appendChild(li);
+      });
+      if (ul.childNodes.length) {
+        wrap.appendChild(ul);
+        box.appendChild(wrap);
+      }
+    }
+    return box.childNodes.length ? box : null;
+  }
+
+  function typeLabel(tyyppi) {
+    const t = String(tyyppi || "").toLowerCase();
+    if (t === "viikkari") return { text: "Viikkokisa", cls: "pill pill-sun" };
+    if (t === "tapahtuma") return { text: "Tapahtuma", cls: "pill pill-ok" };
+    return { text: "Uutinen", cls: "pill pill-sage" };
+  }
+
+  function compGroupLabel(kat) {
+    const k = String(kat || "").toLowerCase();
+    if (k === "koti") return { text: "Ahonkylä", cls: "pill pill-ok" };
+    if (k === "isot") return { text: "Iso kisa", cls: "pill pill-sun" };
+    if (k === "pdga") return { text: "PDGA", cls: "pill pill-sage" };
+    if (k === "viikkarit") return { text: "Viikkarit", cls: "pill pill-sage" };
+    return { text: kat || "Kilpailu", cls: "pill pill-sage" };
+  }
+
+  async function fetchSiteData() {
+    try {
+      const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && cached.ts && Date.now() - cached.ts < CACHE_MAX_AGE_MS && cached.data) {
+          return cached.data;
+        }
+      }
+    } catch (_) {
+      // sessionStorage estetty tai tyhjä
+    }
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS) : null;
+    try {
+      const resp = await fetch(API_URL, {
+        method: "GET",
+        mode: "cors",
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+      } catch (_) {}
+      return data;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  window.LDG = {
+    API_URL,
+    safeHttpsUrl,
+    safeImageUrl,
+    el,
+    clearNode,
+    formatDateFi,
+    formatDateRangeFi,
+    formatEuro,
+    formatNumberFi,
+    parseTulokset,
+    buildPodiumBox,
+    typeLabel,
+    compGroupLabel,
+    fetchSiteData,
+  };
+})();

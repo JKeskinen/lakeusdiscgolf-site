@@ -1,0 +1,284 @@
+/* Etusivun (/) dynaaminen täydennys LakeusSiteData v2.0 -rajapinnasta */
+(function () {
+  const L = window.LDG;
+  if (!L) return;
+
+  let allKisat = [];
+  let activeCompFilter = "all";
+
+  function renderStatus(tila) {
+    if (!tila || typeof tila !== "object") return;
+
+    // 1. Radan tila (auki / kiinni + syy; lähde frisbeegolfradat.fi aina HTML:ssä)
+    const pill = document.getElementById("courseStatusPill");
+    const val = document.getElementById("courseStatusValue");
+    const sub = document.getElementById("courseStatusReason");
+    const rawState = String(tila.rata_tila || "").trim().toLowerCase();
+    const isOpen = rawState === "auki";
+
+    if (pill) {
+      L.clearNode(pill);
+      pill.className = isOpen ? "pill pill-ok" : "pill pill-closed";
+      pill.appendChild(L.el("span", "dot"));
+      pill.appendChild(document.createTextNode(isOpen ? "Auki" : "Kiinni"));
+    }
+    if (val) {
+      val.textContent = isOpen ? "Rata pelattavissa" : "Rata suljettu";
+    }
+    if (sub) {
+      sub.textContent = tila.rata_tila_syy
+        ? String(tila.rata_tila_syy)
+        : isOpen
+          ? "18 väylää · Par 61 · 2 250 m"
+          : "Tarkista ajankohtainen tilanne";
+    }
+
+    // 2. Sää ("Tänään" + päivitysaika; piiloon kun arvoa ei ole)
+    const weatherCard = document.getElementById("weatherCard");
+    const weatherVal = document.getElementById("weatherValue");
+    const weatherSub = document.getElementById("weatherSub");
+    const weatherUpdated = document.getElementById("weatherUpdated");
+    const hasWeather = Boolean(
+      (tila.saa_lampotila && String(tila.saa_lampotila).trim()) ||
+        (tila.saa_teksti && String(tila.saa_teksti).trim())
+    );
+    if (weatherCard) {
+      weatherCard.hidden = !hasWeather;
+      if (hasWeather) {
+        if (weatherVal) {
+          weatherVal.textContent = tila.saa_lampotila
+            ? String(tila.saa_lampotila)
+            : String(tila.saa_teksti);
+        }
+        if (weatherSub) {
+          weatherSub.textContent = tila.saa_teksti ? String(tila.saa_teksti) : "";
+        }
+        if (weatherUpdated) {
+          weatherUpdated.textContent = tila.saa_paivitetty
+            ? `Päivitetty: ${tila.saa_paivitetty}`
+            : "Päivän ennuste";
+        }
+      }
+    }
+
+    // 3. Rataennätys (vain botilta, ei kovakoodata)
+    const recVal = document.getElementById("recordValue");
+    const recSub = document.getElementById("recordSub");
+    if (tila.rataennatys_tulos && String(tila.rataennatys_tulos).trim()) {
+      if (recVal) recVal.textContent = String(tila.rataennatys_tulos);
+      const parts = [];
+      if (tila.rataennatys_pelaaja) parts.push(String(tila.rataennatys_pelaaja));
+      if (tila.rataennatys_pvm) parts.push(L.formatDateFi(String(tila.rataennatys_pvm)));
+      if (recSub) recSub.textContent = parts.join(" · ") || "Ahonkylä Disc Golf (Par 61)";
+    }
+
+    // 4. Jäsenmaksut & Suomisport-linkit
+    const feeAdult = document.getElementById("feeAdult");
+    const feeJunior = document.getElementById("feeJunior");
+    const feeSupport = document.getElementById("feeSupport");
+    if (feeAdult && tila.jasenmaksu_aikuinen) feeAdult.textContent = L.formatEuro(tila.jasenmaksu_aikuinen);
+    if (feeJunior && tila.jasenmaksu_juniori) feeJunior.textContent = L.formatEuro(tila.jasenmaksu_juniori);
+    if (feeSupport && tila.jasenmaksu_kannatus) feeSupport.textContent = L.formatEuro(tila.jasenmaksu_kannatus);
+
+    const linkAdult = document.getElementById("joinAdultLink");
+    const linkJunior = document.getElementById("joinJuniorLink");
+    const safeAdult = L.safeHttpsUrl(tila.suomisport_aikuinen);
+    const safeJunior = L.safeHttpsUrl(tila.suomisport_juniori);
+    if (linkAdult && safeAdult) linkAdult.href = safeAdult;
+    if (linkJunior && safeJunior) linkJunior.href = safeJunior;
+  }
+
+  function renderLatestNews(raportit) {
+    const grid = document.getElementById("homeNewsGrid");
+    if (!grid) return;
+    if (!Array.isArray(raportit) || !raportit.length) return;
+
+    L.clearNode(grid);
+    const items = raportit.slice(0, 4);
+    items.forEach((item) => {
+      const card = L.el("article", "card news-card");
+
+      const meta = L.el("div", "news-card-meta");
+      const badge = L.typeLabel(item.tyyppi);
+      meta.appendChild(L.el("span", badge.cls, badge.text));
+      const dateStr = item.pvm ? L.formatDateFi(String(item.pvm)) : "Arkisto";
+      meta.appendChild(L.el("time", "", dateStr));
+      card.appendChild(meta);
+
+      card.appendChild(L.el("h3", "", item.otsikko || "Uutinen"));
+
+      const summaryText = item.tiivistelma || item.teksti || "";
+      if (summaryText) {
+        card.appendChild(L.el("p", "news-card-summary", summaryText));
+      }
+
+      const podium = L.buildPodiumBox(item.tulokset_json, 2);
+      if (podium) {
+        card.appendChild(podium);
+      }
+
+      const foot = L.el("div", "news-card-footer");
+      const readLink = L.el("a", "", "Lue lisää →");
+      const idSlug = encodeURIComponent(String(item.id || ""));
+      readLink.href = idSlug ? `./uutiset/#${idSlug}` : "./uutiset/";
+      foot.appendChild(readLink);
+
+      const safeMetrix = L.safeHttpsUrl(item.metrix_url);
+      if (safeMetrix) {
+        const mLink = L.el("a", "", "Metrix ↗");
+        mLink.href = safeMetrix;
+        mLink.target = "_blank";
+        mLink.rel = "noopener noreferrer";
+        foot.appendChild(mLink);
+      }
+
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCompetitions() {
+    const container = document.getElementById("compList");
+    if (!container) return;
+    L.clearNode(container);
+
+    const filtered =
+      activeCompFilter === "all"
+        ? allKisat
+        : allKisat.filter((k) => String(k.kategoria || "").toLowerCase() === activeCompFilter);
+
+    if (!filtered.length) {
+      container.appendChild(
+        L.el("div", "empty-note", "Ei tulevia kilpailuja tässä kategoriassa juuri nyt.")
+      );
+      return;
+    }
+
+    filtered.slice(0, 10).forEach((k) => {
+      const row = L.el("div", "comp-row");
+
+      // Vasen sarake: päivä + kello
+      const left = L.el("div");
+      left.appendChild(L.el("div", "comp-date", L.formatDateRangeFi(k.pvm, k.loppu_pvm)));
+      if (k.kello && String(k.kello).trim()) {
+        left.appendChild(L.el("div", "comp-time", `klo ${String(k.kello).trim()}`));
+      }
+      row.appendChild(left);
+
+      // Keski: nimi + metadata
+      const mid = L.el("div");
+      mid.appendChild(L.el("div", "comp-title", k.nimi || "Kilpailu"));
+      const meta = L.el("div", "comp-meta");
+      const grp = L.compGroupLabel(k.kategoria);
+      meta.appendChild(L.el("span", grp.cls, grp.text));
+      if (k.rata) meta.appendChild(L.el("span", "", String(k.rata)));
+      if (k.ilmoittautuneet !== "" && k.ilmoittautuneet !== undefined && k.maksimi) {
+        meta.appendChild(
+          L.el("span", "", `Ilmoittautuneita: ${k.ilmoittautuneet} / ${k.maksimi}`)
+        );
+      }
+      mid.appendChild(meta);
+      row.appendChild(mid);
+
+      // Oikea: Metrix-nappi + paivitetty
+      const right = L.el("div", "comp-right");
+      const safeUrl = L.safeHttpsUrl(k.metrix_url);
+      if (safeUrl) {
+        const btn = L.el("a", "btn-soft", "Ilmoittaudu ↗");
+        btn.href = safeUrl;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        right.appendChild(btn);
+      }
+      if (k.paivitetty && String(k.paivitetty).trim()) {
+        right.appendChild(L.el("span", "comp-updated", `Päivitetty: ${k.paivitetty}`));
+      }
+      row.appendChild(right);
+
+      container.appendChild(row);
+    });
+  }
+
+  function setupCompFilters() {
+    const bar = document.getElementById("compFilters");
+    if (!bar) return;
+    bar.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCompFilter = btn.getAttribute("data-filter") || "all";
+        bar.querySelectorAll(".filter-btn").forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        renderCompetitions();
+      });
+    });
+  }
+
+  function renderVisitors(kavijat) {
+    if (!Array.isArray(kavijat) || !kavijat.length) return;
+    const kpis = kavijat.filter((r) => String(r.jakso || "").toLowerCase() === "kpi");
+    const weeks = kavijat.filter((r) => String(r.jakso || "").toLowerCase() === "viikko");
+
+    const kpiGrid = document.getElementById("visitorKpis");
+    if (kpiGrid && kpis.length) {
+      L.clearNode(kpiGrid);
+      kpis.forEach((item) => {
+        const isRec = String(item.ennatys).toUpperCase() === "TRUE";
+        const card = L.el("div", isRec ? "kpi-card record" : "kpi-card");
+        card.appendChild(L.el("div", "kpi-num", L.formatNumberFi(item.kavijat)));
+        card.appendChild(L.el("div", "kpi-label", String(item.label || "")));
+        kpiGrid.appendChild(card);
+      });
+    }
+
+    const barWrap = document.getElementById("visitorBars");
+    if (barWrap && weeks.length) {
+      L.clearNode(barWrap);
+      const maxVal = Math.max(...weeks.map((w) => Number(w.kavijat) || 0), 1);
+      weeks.forEach((w) => {
+        const val = Number(w.kavijat) || 0;
+        const pct = Math.max(4, Math.round((val / maxVal) * 100));
+        const isRec = String(w.ennatys).toUpperCase() === "TRUE";
+
+        const col = L.el("div", "bar-col");
+        col.appendChild(L.el("span", "bar-val", L.formatNumberFi(val)));
+        const fill = L.el("div", isRec ? "bar-fill record" : "bar-fill");
+        fill.style.height = `${pct}%`;
+        fill.setAttribute("title", `${w.label}: ${L.formatNumberFi(val)} kävijää`);
+        col.appendChild(fill);
+        col.appendChild(L.el("span", "bar-lbl", String(w.label || "")));
+        barWrap.appendChild(col);
+      });
+    }
+  }
+
+  async function init() {
+    setupCompFilters();
+    try {
+      const data = await L.fetchSiteData();
+      if (!data || typeof data !== "object") return;
+      renderStatus(data.tila);
+      renderLatestNews(data.raportit);
+      if (Array.isArray(data.kisat)) {
+        allKisat = data.kisat;
+        renderCompetitions();
+      }
+      renderVisitors(data.kavijat);
+    } catch (_) {
+      // Perussisältö pysyy näkyvissä ilman virhettä; näytetään vain hillitty ilmoitus kilpailulistassa jos tyhjä
+      const comp = document.getElementById("compList");
+      if (comp && !comp.children.length) {
+        comp.appendChild(
+          L.el(
+            "div",
+            "empty-note",
+            "Ajantasaiset kilpailutiedot haetaan Metrixistä — katso kaikki kisat Disc Golf Metrixissä."
+          )
+        );
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

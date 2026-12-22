@@ -1,0 +1,17 @@
+# Salaisuudet
+.env
+.env.*
+*.env
+
+# Editorit ja käyttöjärjestelmä
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Väliaikaiset
+*.log
+*.tmp
+node_modules/
+.venv/

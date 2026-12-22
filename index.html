@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lakeus Disc Golf ry — Ahonkylä Disc Golf, Ilmajoki</title>
+  <meta name="description" content="Lakeus Disc Golf ry ja Ahonkylä Disc Golf -rata Ilmajoella. Ajantasainen ratatilanne, uutiset, viikkokisat, caddiebook ja seuran toiminta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="nav-wrap" id="navWrap">
+    <div class="nav-inner">
+      <a class="brand-link" href="./" aria-label="Lakeus Disc Golf ry — Etusivu">
+        <img src="./assets/img/lakeus-logo-black.png" alt="Lakeus Disc Golf logo">
+        <span class="brand-meta">
+          <span class="brand-name">Lakeus Disc Golf</span>
+          <span class="brand-sub">Ilmajoki · Ahonkylä</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Päävalikko">
+        <a href="./" aria-current="page">Etusivu</a>
+        <a href="./uutiset/">Uutiset &amp; Kisat</a>
+        <a href="#kisat">Kilpailukalenteri</a>
+        <a href="#kavijat">Kävijämäärät</a>
+        <a href="#kumppanit">Kumppanit</a>
+        <a href="#liity">Seura &amp; Jäsenyys</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="#liity">Liity jäseneksi</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">Ilmajoki · Ahonkylä Disc Golf</span>
+            <h1>Frisbeegolfia Pohjanmaan sydämessä.</h1>
+          </div>
+          <div>
+            <p class="lead">
+              Lakeus Disc Golf ry:n kotirata Ahonkylässä tarjoaa 18 vaihtelevaa väylää (Par 61, 2 250 m), rennon yhteisön ja aktiivisen kisakauden kaiken tasoisille heittäjille.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-main" href="./uutiset/">Uutiset &amp; raportit →</a>
+              <a class="btn-soft" href="#kisat">Tulevat kisat</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="./assets/img/hero-ahonkyla.jpg" alt="Ahonkylä Disc Golf -rata Ilmajoella">
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-float">
+            <div class="hero-badge">
+              <img src="./assets/img/ahonkyla-logo.png" alt="Ahonkylä Disc Golf logo">
+              <div class="hero-badge-text">
+                <strong>Ahonkylä Disc Golf</strong>
+                <span>18 väylää · Par 61 · 2 250 m · Ilmajoki</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Status Strip (hydrates from LakeusSiteData v2.0 API) -->
+        <div class="status-grid" aria-label="Radan ajantasainen tilanne">
+          <div class="status-card">
+            <div class="status-label">
+              <span>Kotiradan tila</span>
+              <span class="pill pill-closed" id="courseStatusPill"><span class="dot"></span>Kiinni</span>
+            </div>
+            <div class="status-value" id="courseStatusValue">Rata suljettu</div>
+            <div class="status-sub" id="courseStatusReason">Talvikausi 2026–2027</div>
+            <div class="status-source">Lähde: frisbeegolfradat.fi</div>
+          </div>
+
+          <div class="status-card" id="weatherCard" hidden>
+            <div class="status-label">
+              <span>Tänään</span>
+              <span class="pill pill-sun">Sääennuste</span>
+            </div>
+            <div class="status-value" id="weatherValue"></div>
+            <div class="status-sub" id="weatherSub"></div>
+            <div class="status-source" id="weatherUpdated"></div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-label">
+              <span>Rataennätys</span>
+              <span class="pill pill-sage">Par 61</span>
+            </div>
+            <div class="status-value" id="recordValue">Päivittyy botilta</div>
+            <div class="status-sub" id="recordSub">Ahonkylä NEW 2026 · 2 250 m</div>
+            <div class="status-source">Virallinen Metrix-tulos</div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-label">
+              <span>Kausi 2026</span>
+              <span class="pill pill-sun">Ennätys</span>
+            </div>
+            <div class="status-value">9 222 kävijää</div>
+            <div class="status-sub">Huippuviikko V25: 1 068 heittäjää</div>
+            <div class="status-source">Ahonkylän kävijälaskuri</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest News & Weekly Reports (3-4 newest) -->
+    <section class="alt-bg" id="uutiset">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Ajankohtaista</span>
+            <h2 class="section-title">Uusimmat uutiset ja viikkariraportit</h2>
+          </div>
+          <a class="btn-soft" href="./uutiset/">Kaikki uutiset &amp; arkisto →</a>
+        </div>
+
+        <div class="news-grid" id="homeNewsGrid">
+          <!-- Perussisältö näkyy heti ennen rajapinnan vastausta -->
+          <article class="card news-card">
+            <div class="news-card-meta">
+              <span class="pill pill-sage">Uutinen</span>
+              <time>15.12.2026</time>
+            </div>
+            <h3>Ahonkylä ehdolla Vuoden Leader-kylähankkeeksi 2026</h3>
+            <p class="news-card-summary">Leader/ELY-hanke saatiin maaliin ja avauskaudella rata keräsi 9 222 kävijää.</p>
+            <div class="news-card-footer">
+              <a href="./uutiset/#uutinen_2027_01">Lue lisää →</a>
+            </div>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-card-meta">
+              <span class="pill pill-sage">Uutinen</span>
+              <time>14.12.2026</time>
+            </div>
+            <h3>Kausi 2027: ~15 tiistaiviikkokisaa ja isot kilpailut</h3>
+            <p class="news-card-summary">Tiistain viikkokisat käynnistyvät toukokuussa (jäsenet 3 €, muut 5 €).</p>
+            <div class="news-card-footer">
+              <a href="./uutiset/#uutinen_2027_02">Lue lisää →</a>
+              <a href="https://discgolfmetrix.com/club/2047" target="_blank" rel="noopener noreferrer">Metrix ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Competitions -->
+    <section id="kisat">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Kilpailukalenteri</span>
+            <h2 class="section-title">Tulevat kilpailut</h2>
+            <p class="lead">Ahonkylän omat kisat, isot kiertueet, PDGA-kilpailut ja lähialueen viikkokisat automaattisesti Metrixistä.</p>
+          </div>
+          <a class="btn-soft" href="https://discgolfmetrix.com/club/2047" target="_blank" rel="noopener noreferrer">Seura Metrixissä ↗</a>
+        </div>
+
+        <div class="filter-bar" id="compFilters" role="group" aria-label="Suodata kilpailuryhmän mukaan">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Kaikki</button>
+          <button class="filter-btn" type="button" data-filter="koti" aria-pressed="false">Ahonkylä</button>
+          <button class="filter-btn" type="button" data-filter="isot" aria-pressed="false">Isot kisat</button>
+          <button class="filter-btn" type="button" data-filter="pdga" aria-pressed="false">PDGA</button>
+          <button class="filter-btn" type="button" data-filter="viikkarit" aria-pressed="false">Viikkarit</button>
+        </div>
+
+        <div class="comp-list" id="compList">
+          <div class="comp-row">
+            <div>
+              <div class="comp-date">4.5.2027</div>
+              <div class="comp-time">klo 18:00</div>
+            </div>
+            <div>
+              <div class="comp-title">Tiistain viikkokisat — Kauden 2027 avaus</div>
+              <div class="comp-meta">
+                <span class="pill pill-ok">Ahonkylä</span>
+                <span>Ahonkylä Disc Golf</span>
+              </div>
+            </div>
+            <div class="comp-right">
+              <a class="btn-soft" href="https://discgolfmetrix.com/club/2047" target="_blank" rel="noopener noreferrer">Ilmoittaudu ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visitors Summary -->
+    <section class="alt-bg" id="kavijat">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Kävijäseuranta</span>
+            <h2 class="section-title">Ahonkylän kierrosmäärät</h2>
+            <p class="lead">Radan kävijälaskuri mittaa kierroksia ympäri pelikauden. Kaudella 2026 Ahonkylässä heitettiin yli 9 200 kierrosta.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="visitorKpis">
+          <div class="kpi-card record">
+            <div class="kpi-num">9 222</div>
+            <div class="kpi-label">Vuosi 2026</div>
+          </div>
+          <div class="kpi-card record">
+            <div class="kpi-num">3 323</div>
+            <div class="kpi-label">Heinäkuu 2026</div>
+          </div>
+          <div class="kpi-card record">
+            <div class="kpi-num">1 068</div>
+            <div class="kpi-label">Vko 25/2026</div>
+          </div>
+          <div class="kpi-card record">
+            <div class="kpi-num">195</div>
+            <div class="kpi-label">Ennätyspäivä 4.7.2026</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="status-label" style="margin-bottom: 10px;">
+            <span>Viikkokohtaiset kävijät (V24–V38)</span>
+            <span class="pill pill-sun">Kulta = ennätysviikko</span>
+          </div>
+          <div class="chart-bars" id="visitorBars" aria-label="Viikkokävijämäärät pylväskaaviona"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Sponsors (original logos untouched) -->
+    <section id="kumppanit">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Väyläisännät</span>
+            <h2 class="section-title">Radan mahdollistajat</h2>
+            <p class="lead">Kiitos kaikille Ahonkylä Disc Golfin väyläisännille ja yhteistyökumppaneille. Kaudelle 2027 on vielä vapaita väyliä!</p>
+          </div>
+          <a class="btn-soft" href="mailto:info@lakeusdiscgolf.com">Kysy väyläisännyydestä</a>
+        </div>
+
+        <div class="sponsor-grid">
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_1_ilmajoki.png" alt="Ilmajoen kunta" loading="lazy">
+            <span>Väylä 1 · Ilmajoen kunta</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_2_grillisepat.png" alt="Grillisepät" loading="lazy">
+            <span>Väylä 2 · Grillisepät</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_3_pop.png" alt="POP Pankki Lakeus" loading="lazy">
+            <span>Väylä 3 · POP Pankki Lakeus</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_4_hautala.png" alt="Hautala Service" loading="lazy">
+            <span>Väylä 4 · Hautala Service</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_5_ideapark.png" alt="Ideapark Seinäjoki" loading="lazy">
+            <span>Väylä 5 · Ideapark Seinäjoki</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_6_stark.png" alt="Stark Seinäjoki" loading="lazy">
+            <span>Väylä 6 · Stark Seinäjoki</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_10_ylinen.png" alt="Kaivinkoneurakointi Juha Ylinen" loading="lazy">
+            <span>Väylä 10 · Juha Ylinen</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_12_palon.png" alt="Palon Katsastus" loading="lazy">
+            <span>Väylä 12 · Palon Katsastus</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_12_lannen.png" alt="Lännen Autokatsastus" loading="lazy">
+            <span>Väylä 12 · Lännen Autokatsastus</span>
+          </div>
+          <div class="sponsor-tile">
+            <img src="./assets/img/sponsors/s_18_lakka.png" alt="Lakka" loading="lazy">
+            <span>Väylä 18 · Lakka</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Membership Callout -->
+    <section class="compact" id="liity">
+      <div class="wrap reveal">
+        <div class="join-band">
+          <div>
+            <span class="eyebrow" style="color: var(--sun);">Lakeus Disc Golf ry · Kausi 2027</span>
+            <h2>Tervetuloa mukaan seuraan!</h2>
+            <p>Jäsenenä pääset edullisemmin viikkokisoihin (3 € vs. 5 €), saat seuran jäsenedut ja tuet Ahonkylän radan ylläpitoa Ilmajoella.</p>
+            <div class="price-row">
+              <div class="price-chip">Aikuinen <strong id="feeAdult">27 €</strong></div>
+              <div class="price-chip">Juniori <strong id="feeJunior">15 €</strong></div>
+              <div class="price-chip">Kannatus <strong id="feeSupport">20 €</strong></div>
+            </div>
+          </div>
+          <div class="join-actions">
+            <a class="btn-sun" id="joinAdultLink" href="https://seurat.suomisport.fi/invite/76d51204-c86f-4926-90c3-8a2225e839ac" target="_blank" rel="noopener noreferrer">Liity (Aikuiset) ↗</a>
+            <a class="btn-outline-light" id="joinJuniorLink" href="https://seurat.suomisport.fi/invite/4491ce6f-6bba-49db-be2e-8e5255cb3427" target="_blank" rel="noopener noreferrer">Liity (Juniorit) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="./assets/img/lakeus-logo-white.png" alt="Lakeus Disc Golf ry">
+          <p>Lakeus Disc Golf ry on ilmajokelainen frisbeegolfseura. Kotiratamme Ahonkylä Disc Golf sijaitsee Ilmajoen Ahonkylässä.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Sivusto</h4>
+          <ul>
+            <li><a href="./">Etusivu</a></li>
+            <li><a href="./uutiset/">Uutiset &amp; raportit</a></li>
+            <li><a href="#kisat">Tulevat kisat</a></li>
+            <li><a href="#kavijat">Kävijämäärät</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Yhteystiedot</h4>
+          <ul>
+            <li><a href="mailto:info@lakeusdiscgolf.com">info@lakeusdiscgolf.com</a></li>
+            <li><a href="mailto:loytokiekot@lakeusdiscgolf.com">loytokiekot@lakeusdiscgolf.com</a></li>
+            <li><a href="https://discgolfmetrix.com/club/2047" target="_blank" rel="noopener noreferrer">Disc Golf Metrix ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Lakeus Disc Golf ry · Ilmajoki</span>
+        <span>Ratatilan lähde: frisbeegolfradat.fi</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/api.js" defer></script>
+  <script src="./assets/js/site.js" defer></script>
+  <script src="./assets/js/home.js" defer></script>
+</body>
+</html>
