@@ -1,127 +1,258 @@
-/* Caddiebook (/caddiebook/): väylät näkyvät heti tiedostosta data/vaylat.json,
- * ja Google-taulukon Vaylat-välilehti päivittää tiedot, kun se on haettu. */
+/* Caddiebook (/caddiebook/): väylävalitsin ja yksi väylä kerrallaan, opaste ja video vierekkäin.
+ * Tiedot tulevat heti tiedostosta data/vaylat.json, ja Google-taulukon Vaylat-välilehti
+ * päivittää ne, kun se on haettu. */
 (function () {
   const L = window.LDG;
   if (!L) return;
 
-  const list = document.getElementById("holeList");
-  const cards = new Map(); // väylän numero -> {data, li, facts, host, sign, video}
-  if (!list) return;
+  const holeCard = document.getElementById("holeCard");
+  const strip = document.getElementById("holeStrip");
+  const stage = document.getElementById("holeStage");
+  if (!holeCard || !strip || !stage) return;
 
-  const validVideo = (id) => /^[\w-]{11}$/.test(String(id || ""));
+  const IMG = "../assets/img/";
+  const holes = new Map(); // väylän numero -> tiedot
+  const pills = new Map(); // väylän numero -> valitsimen painike
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = window.matchMedia("(max-width: 640px)");
+  let current = 0;
+  let playing = false;
+  let fadeTimer = 0;
 
-  function fillHost(card) {
-    const name = String(card.data.isanta || "").trim();
-    L.clearNode(card.host);
+  /* Isännät, joiden logo on valmiina opasteen "mainos tähän" -ruudussa (vayla_N_isanta.jpg).
+   * Jos isäntä vaihtuu taulukossa, näytetään tyhjä opaste, kunnes uusi kuva on tehty. */
+  const HOST_ART = {
+    1: { isanta: "Ilmajoen kunta", logot: ["s_1_ilmajoki.png"] },
+    2: { isanta: "Grillisepät", logot: ["s_2_grillisepat.png"] },
+    3: { isanta: "POP Pankki Lakeus", logot: ["s_3_pop.png"] },
+    4: { isanta: "Hautala Service", logot: ["s_4_hautala.png"] },
+    5: { isanta: "Ideapark Seinäjoki", logot: ["s_5_ideapark.png"] },
+    6: { isanta: "Stark Seinäjoki", logot: ["s_6_stark.png"] },
+    10: { isanta: "Kaivinkoneurakointi Juha Ylinen", logot: ["s_10_ylinen.png"] },
+    12: { isanta: "Lännen Autokatsastus ja Palon Katsastus", logot: ["s_12_lannen.png", "s_12_palon.png"] },
+    18: { isanta: "Lakka", logot: ["s_18_lakka.png"] },
+  };
+
+  const hostName = (h) => String(h.isanta || "").trim();
+  const sameName = (a, b) => a.normalize("NFC").toLowerCase() === b.normalize("NFC").toLowerCase();
+
+  function hostArt(h) {
+    const art = HOST_ART[h.vayla];
+    return art && sameName(art.isanta, hostName(h)) ? art : null;
+  }
+
+  function signPic(h) {
+    return {
+      src: `${IMG}caddiebook/vayla_${h.vayla}${hostArt(h) ? "_isanta" : ""}.jpg`,
+      alt: `Väylän ${h.vayla} opaste${hostName(h) ? `, väyläisäntä ${hostName(h)}` : ""}`,
+    };
+  }
+
+  const videoId = (h) => (/^[\w-]{11}$/.test(String(h.youtube_id || "")) ? h.youtube_id : "");
+
+  function picture(src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt;
+    return img;
+  }
+
+  function button(cls, label, text) {
+    const b = L.el("button", cls, text);
+    b.type = "button";
+    if (label) b.setAttribute("aria-label", label);
+    return b;
+  }
+
+  function fact(label, value) {
+    const box = L.el("div");
+    box.append(L.el("span", "", label), L.el("strong", "", value));
+    return box;
+  }
+
+  function buildHead(h) {
+    const head = L.el("div", "hole-head");
+    const facts = L.el("div", "hole-facts");
+    if (Number(h.par)) facts.append(fact("Par", String(Number(h.par))));
+    if (Number(h.pituus_m)) facts.append(fact("Pituus", `${Number(h.pituus_m)} m`));
+
+    const host = L.el("div", "hole-host");
+    const text = L.el("div");
+    const name = hostName(h);
     if (name) {
-      card.host.append("Väyläisäntänä", L.el("strong", "", name));
+      text.append(L.el("span", "", "Väyläisäntänä"), L.el("strong", "", name));
     } else {
       const a = L.el("a", "", "Ota yhteyttä");
-      a.href = `mailto:info@lakeusdiscgolf.com?subject=${encodeURIComponent(`Väyläisännyys, väylä ${card.data.vayla}`)}`;
-      card.host.append("Väyläisäntä haussa", a);
+      a.href = `mailto:info@lakeusdiscgolf.com?subject=${encodeURIComponent(`Väyläisännyys, väylä ${h.vayla}`)}`;
+      text.append(L.el("span", "", "Väyläisäntä haussa"), a);
     }
+    host.append(text);
+    const art = hostArt(h);
+    if (art) {
+      const logos = L.el("div", "hole-logos");
+      art.logot.forEach((file) => logos.append(picture(`${IMG}sponsors/${file}`, "")));
+      host.append(logos);
+    }
+
+    const title = L.el("h2", "", `Väylä ${h.vayla}`);
+    title.id = "holeTitle";
+    head.append(title, facts, host);
+    return head;
   }
 
-  function fillVideo(card) {
-    const id = String(card.data.youtube_id || "");
-    if (card.playing) return; // älä katkaise katsottavaa videota
-    card.video.hidden = !validVideo(id);
-    if (card.video.hidden) return;
-    const img = document.createElement("img");
-    img.loading = "lazy";
-    img.alt = "";
-    img.addEventListener("error", () => img.remove());
-    img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-    card.video.replaceChildren(img, L.el("span", "play"));
+  function buildVideo(h) {
+    const id = videoId(h);
+    if (!id) return null;
+    const video = button("hole-video", `Toista väylän ${h.vayla} esittelyvideo`);
+    const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    const poster = picture(narrow.matches ? small : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, "");
+    poster.addEventListener("error", () => {
+      if (poster.src === small) poster.remove();
+      else poster.src = small;
+    });
+    video.append(poster, L.el("span", "play"));
+    video.addEventListener("click", () => {
+      const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+      const title = `Väylän ${h.vayla} esittelyvideo`;
+      if (narrow.matches) {
+        // Puhelimessa opasteen viereinen ruutu on liian kapea katseluun
+        L.openLightbox([{ video: src, alt: title }], 0, video);
+        return;
+      }
+      // iframe ei saa olla painikkeen sisällä, joten painike vaihtuu kehykseen
+      const box = L.el("div", "hole-video");
+      const frame = L.videoFrame(src, title);
+      box.append(frame);
+      video.replaceWith(box);
+      playing = true;
+      frame.focus();
+    });
+    return video;
   }
 
-  function play(card) {
-    const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${card.data.youtube_id}?autoplay=1&rel=0&playsinline=1`;
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    f.referrerPolicy = "strict-origin-when-cross-origin";
-    f.title = `Väylän ${card.data.vayla} esittelyvideo`;
-    // iframe ei saa olla painikkeen sisällä, joten painike vaihtuu kehykseen
-    const box = L.el("div", "hole-video");
-    box.appendChild(f);
-    card.video.replaceWith(box);
-    card.playing = true;
-    f.focus();
+  function buildSign(h) {
+    const sign = button("hole-sign", `Suurenna väylän ${h.vayla} opaste`);
+    sign.append(picture(signPic(h).src, ""));
+    sign.addEventListener("click", () => {
+      const all = [...holes.values()];
+      L.openLightbox(all.map(signPic), all.indexOf(holes.get(h.vayla)), sign);
+    });
+    return sign;
   }
 
-  function signPics() {
-    return [...cards.values()].map((c) => ({ src: c.signSrc, alt: `Väylän ${c.data.vayla} opaste` }));
+  function step(delta) {
+    const numbers = [...holes.keys()];
+    return numbers[(numbers.indexOf(current) + delta + numbers.length) % numbers.length];
   }
 
-  function createCard(data) {
-    const n = data.vayla;
-    const card = { data, li: L.el("li", "hole"), playing: false };
-    card.li.id = `vayla-${n}`;
-    card.signSrc = `../assets/img/caddiebook/vayla_${n}.jpg`;
+  function buildFoot() {
+    const foot = L.el("div", "hole-foot");
+    [-1, 1].forEach((delta) => {
+      const n = step(delta);
+      const b = button("", "", delta < 0 ? `← Väylä ${n}` : `Väylä ${n} →`);
+      b.addEventListener("click", () => {
+        select(n);
+        // Painike rakennetaan uudelleen, joten kohdistus siirtyy uuteen samaan painikkeeseen
+        afterFade(() => stage.querySelectorAll(".hole-foot button")[delta < 0 ? 0 : 1].focus({ preventScroll: true }));
+      });
+      foot.append(b);
+      if (delta < 0) foot.append(L.el("span", "", "Napauta opastetta, niin se suurenee."));
+    });
+    return foot;
+  }
 
-    const head = L.el("div");
-    card.facts = L.el("div", "hole-facts");
-    head.append(L.el("h2", "", `Väylä ${n}`), card.facts);
-    card.host = L.el("div", "hole-host");
+  function render() {
+    const h = holes.get(current);
+    playing = false;
+    const media = L.el("div", "hole-media");
+    media.append(buildSign(h));
+    const video = buildVideo(h);
+    if (video) media.append(video);
+    stage.replaceChildren(buildHead(h), media, buildFoot());
+    // Viereiset opasteet valmiiksi, jotta vaihto on välitön
+    [step(-1), step(1)].forEach((n) => {
+      new Image().src = signPic(holes.get(n)).src;
+    });
+  }
 
-    const sign = L.el("button", "hole-sign");
-    sign.type = "button";
-    sign.setAttribute("aria-label", `Suurenna väylän ${n} opaste`);
-    const img = document.createElement("img");
-    img.loading = "lazy";
-    img.src = card.signSrc;
-    img.alt = "";
-    sign.appendChild(img);
-    sign.addEventListener("click", () => L.openLightbox(signPics(), [...cards.keys()].indexOf(n), sign));
+  let onFaded = [];
+  function afterFade(fn) {
+    if (fadeTimer) onFaded.push(fn);
+    else fn();
+  }
 
-    card.video = L.el("button", "hole-video");
-    card.video.type = "button";
-    card.video.setAttribute("aria-label", `Toista väylän ${n} esittelyvideo`);
-    card.video.addEventListener("click", () => play(card));
-
-    card.li.append(head, card.host, sign, card.video);
-    return card;
+  function select(n, { updateUrl = true, animate = true } = {}) {
+    if (!holes.has(n) || n === current) return;
+    current = n;
+    pills.forEach((pill, key) => pill.setAttribute("aria-pressed", String(key === n)));
+    if (updateUrl) window.history.replaceState(null, "", `#vayla-${n}`);
+    clearTimeout(fadeTimer);
+    fadeTimer = 0;
+    if (!animate || reducedMotion.matches) {
+      render();
+      return;
+    }
+    stage.classList.add("fading");
+    fadeTimer = setTimeout(() => {
+      fadeTimer = 0;
+      render();
+      stage.classList.remove("fading");
+      const queue = onFaded;
+      onFaded = [];
+      queue.forEach((fn) => fn());
+    }, 160);
   }
 
   function apply(rows) {
     if (!Array.isArray(rows)) return;
+    const before = JSON.stringify(holes.get(current) || null);
     rows
       .filter((r) => r && Number.isInteger(Number(r.vayla)) && Number(r.vayla) >= 1 && Number(r.vayla) <= 18)
       .sort((a, b) => Number(a.vayla) - Number(b.vayla))
       .forEach((raw) => {
-        const row = { ...raw, vayla: Number(raw.vayla) };
-        let card = cards.get(row.vayla);
-        if (!card) {
-          if (!cards.size) L.clearNode(list);
-          card = createCard(row);
-          cards.set(row.vayla, card);
-          list.appendChild(card.li);
+        const n = Number(raw.vayla);
+        const { par, pituus_m, isanta, youtube_id } = { ...holes.get(n), ...raw };
+        holes.set(n, { vayla: n, par, pituus_m, isanta, youtube_id });
+        if (!pills.has(n)) {
+          const pill = button("hole-pill", `Väylä ${n}`, String(n));
+          pill.setAttribute("aria-pressed", "false");
+          pill.addEventListener("click", () => select(n));
+          pills.set(n, pill);
+          strip.append(pill);
         }
-        card.data = { ...card.data, ...row };
-        card.facts.textContent = [
-          Number(card.data.par) ? `Par ${Number(card.data.par)}` : "",
-          Number(card.data.pituus_m) ? `${Number(card.data.pituus_m)} m` : "",
-        ]
-          .filter(Boolean)
-          .join(" · ");
-        fillHost(card);
-        const video = String(card.data.youtube_id || "");
-        if (card.shownVideo !== video) {
-          card.shownVideo = video;
-          fillVideo(card);
-        }
+        pills.get(n).classList.toggle("has-host", Boolean(hostName(holes.get(n))));
       });
+    // Älä katkaise katsottavaa videota taulukon päivityksellä
+    if (current && !playing && !fadeTimer && JSON.stringify(holes.get(current)) !== before) render();
   }
 
-  function scrollToHash() {
-    if (!window.location.hash) return true;
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView({ block: "start" });
-    return Boolean(target);
+  function selectFromHash() {
+    const m = /^#vayla-(\d+)$/.exec(window.location.hash);
+    if (!m || !holes.has(Number(m[1]))) return false;
+    select(Number(m[1]), { updateUrl: false, animate: current !== 0 });
+    holeCard.scrollIntoView({ block: "start" });
+    return true;
+  }
+
+  strip.addEventListener("keydown", (e) => {
+    const delta = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!delta || !current) return;
+    e.preventDefault();
+    select(step(delta));
+    pills.get(current).focus();
+  });
+  window.addEventListener("hashchange", selectFromHash);
+
+  function showFirst() {
+    if (!current && holes.size && !selectFromHash()) select([...holes.keys()][0], { updateUrl: false, animate: false });
   }
 
   async function init() {
+    const map = document.getElementById("courseMap");
+    if (map) {
+      const img = map.querySelector("img");
+      map.addEventListener("click", () => L.openLightbox([{ src: img.src, alt: "Ahonkylän ratakartta" }], 0, map));
+    }
     const live = L.fetchSiteData().catch(() => null);
     try {
       const r = await fetch("../data/vaylat.json");
@@ -129,11 +260,13 @@
     } catch (_) {
       // taulukon tiedot voivat silti tulla
     }
-    const jumped = scrollToHash();
+    showFirst();
     const data = await live;
     if (data) apply(data.vaylat);
-    if (!jumped) scrollToHash();
-    if (!cards.size) list.replaceChildren(L.el("li", "empty-note", "Väyliä ei saatu haettua. Yritä hetken päästä uudelleen."));
+    showFirst();
+    if (!holes.size) {
+      stage.replaceChildren(L.el("p", "empty-note", "Väyliä ei saatu haettua. Yritä hetken päästä uudelleen."));
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);
