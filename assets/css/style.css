@@ -171,6 +171,7 @@ select:focus-visible {
   font-weight: 500;
 }
 .nav-links a {
+  white-space: nowrap;
   color: var(--muted);
   padding: 6px 2px;
   position: relative;
@@ -226,7 +227,7 @@ select:focus-visible {
   font-size: 20px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav-wrap {
     padding: 10px 16px;
   }
@@ -1068,6 +1069,143 @@ section.alt-bg {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 18px;
+}
+
+/* Caddiebook (/caddiebook/) */
+.course-map {
+  display: block;
+  margin-bottom: 40px;
+  color: var(--pine);
+  font-size: 14px;
+  font-weight: 600;
+}
+.course-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 10px;
+}
+.hole-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.hole {
+  scroll-margin-top: 96px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+}
+.hole h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 0;
+}
+.hole-facts {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.hole-host {
+  align-self: end;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hole-host strong,
+.hole-host a {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--pine);
+}
+.hole-host a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hole-sign,
+.hole-video {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+}
+.hole-sign {
+  background: var(--sand);
+  aspect-ratio: 720 / 1025;
+  cursor: zoom-in;
+}
+.hole-sign img,
+.hole-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hole-video {
+  background: var(--pine);
+  cursor: pointer;
+}
+.hole-video[hidden] {
+  display: none;
+}
+.hole-video img {
+  position: absolute;
+  inset: 0;
+}
+.hole-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.hole-video .play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+.hole-video .play::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  border-left: 19px solid var(--pine);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+}
+.hole-video:hover .play {
+  transform: scale(1.08);
+}
+@media (max-width: 860px) {
+  .hole {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    gap: 14px;
+  }
+  .hole-sign {
+    width: min(100%, 420px);
+  }
+  .hole-video {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 /* Lightbox */
