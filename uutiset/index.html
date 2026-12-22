@@ -25,11 +25,12 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Päävalikko">
         <a href="../">Etusivu</a>
-        <a href="./" aria-current="page">Uutiset &amp; Kisat</a>
-        <a href="../#kisat">Kilpailukalenteri</a>
-        <a href="../#kavijat">Kävijämäärät</a>
+        <a href="./" aria-current="page">Uutiset</a>
+        <a href="../caddiebook/">Caddiebook</a>
+        <a href="../#kisat">Kisat</a>
+        <a href="../#kavijat">Kävijät</a>
         <a href="../#kumppanit">Kumppanit</a>
-        <a href="../#liity">Seura &amp; Jäsenyys</a>
+        <a href="../#liity">Seura</a>
       </nav>
 
       <div class="nav-actions">
@@ -76,17 +77,6 @@
     </section>
   </main>
 
-  <!-- Kuvagallerian lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Suurennettu kuva">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Sulje kuva">×</button>
-    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Edellinen kuva">‹</button>
-    <figure>
-      <img id="lightboxImg" alt="">
-      <figcaption id="lightboxCaption" aria-live="polite"></figcaption>
-    </figure>
-    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Seuraava kuva">›</button>
-  </div>
-
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
@@ -99,6 +89,7 @@
           <ul>
             <li><a href="../">Etusivu</a></li>
             <li><a href="./">Uutiset &amp; raportit</a></li>
+            <li><a href="../caddiebook/">Caddiebook</a></li>
             <li><a href="../#kisat">Tulevat kisat</a></li>
             <li><a href="../#kavijat">Kävijämäärät</a></li>
           </ul>
@@ -121,6 +112,7 @@
 
   <script src="../assets/js/api.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/lightbox.js" defer></script>
   <script src="../assets/js/news.js" defer></script>
 </body>
 </html>

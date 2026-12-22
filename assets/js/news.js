@@ -9,76 +9,6 @@
   let searchQuery = "";
   let loadFailed = false;
 
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxClose = document.getElementById("lightboxClose");
-
-  const lightboxPrev = document.getElementById("lightboxPrev");
-  const lightboxNext = document.getElementById("lightboxNext");
-  const lightboxCaption = document.getElementById("lightboxCaption");
-  let shown = [];
-  let shownIdx = 0;
-  let openerBtn = null;
-
-  function showImage(idx) {
-    shownIdx = (idx + shown.length) % shown.length;
-    const pic = shown[shownIdx];
-    lightboxImg.src = pic.src;
-    lightboxImg.alt = pic.alt;
-    if (lightboxCaption) {
-      lightboxCaption.textContent =
-        shown.length > 1 ? `${pic.alt} (${shownIdx + 1}/${shown.length})` : pic.alt;
-    }
-  }
-
-  function openLightbox(pics, idx, opener) {
-    if (!lightbox || !lightboxImg) return;
-    shown = pics;
-    openerBtn = opener;
-    [lightboxPrev, lightboxNext].forEach((b) => {
-      if (b) b.hidden = pics.length < 2;
-    });
-    showImage(idx);
-    lightbox.classList.add("open");
-    lightbox.setAttribute("aria-hidden", "false");
-    if (lightboxClose) lightboxClose.focus();
-  }
-
-  function isOpen() {
-    return Boolean(lightbox && lightbox.classList.contains("open"));
-  }
-
-  function closeLightbox() {
-    if (!isOpen()) return;
-    if (openerBtn) openerBtn.focus();
-    lightbox.classList.remove("open");
-    lightbox.setAttribute("aria-hidden", "true");
-    lightboxImg.removeAttribute("src");
-  }
-
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxPrev) lightboxPrev.addEventListener("click", () => showImage(shownIdx - 1));
-  if (lightboxNext) lightboxNext.addEventListener("click", () => showImage(shownIdx + 1));
-  if (lightbox) {
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-  document.addEventListener("keydown", (e) => {
-    if (!isOpen()) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") showImage(shownIdx - 1);
-    if (e.key === "ArrowRight") showImage(shownIdx + 1);
-    if (e.key === "Tab") {
-      // Pidä kohdistus avoimen kuvan painikkeissa
-      const btns = [lightboxClose, lightboxPrev, lightboxNext].filter((b) => b && !b.hidden);
-      const step = e.shiftKey ? -1 : 1;
-      const at = btns.indexOf(document.activeElement);
-      btns[(at + step + btns.length) % btns.length].focus();
-      e.preventDefault();
-    }
-  });
-
   // Päiväämättömällä arkistouutisella on vuosi ja lajittelupäivä erikseen
   function itemYear(item) {
     return extractYear(item.pvm) || String(item.vuosi || "");
@@ -215,7 +145,7 @@
               btn.style.width = `${Math.round(Math.min(w, (420 * w) / h))}px`;
             }
             btn.appendChild(img);
-            btn.addEventListener("click", () => openLightbox(pics, idx, btn));
+            btn.addEventListener("click", () => L.openLightbox(pics, idx, btn));
             gal.appendChild(btn);
           });
           art.appendChild(gal);
