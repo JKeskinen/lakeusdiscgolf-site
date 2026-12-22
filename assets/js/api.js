@@ -78,6 +78,25 @@
     return `${formatDateFi(s)} – ${formatDateFi(e)}`;
   }
 
+  // "2026-12-23 01:10" -> "23.12. klo 01:10"
+  function formatStampFi(raw) {
+    const m = String(raw || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);
+    return m ? `${Number(m[3])}.${Number(m[2])}. klo ${m[4]}` : String(raw || "").trim();
+  }
+
+  // Käsin lisätty suunnitelma: metrix_id ei ole Metrixin kisanumero (docs/SIVUSTO.md botin repossa)
+  function isPlannedComp(comp) {
+    return !/^\d+$/.test(String((comp && comp.metrix_id) || "").trim());
+  }
+
+  // Kisan viimeinen päivä on mennyt (Suomen aikaa)
+  function isPastComp(comp) {
+    const last = String(comp.loppu_pvm || comp.pvm || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}/.test(last)) return false;
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" }).format(new Date());
+    return last.slice(0, 10) < today;
+  }
+
   function formatEuro(val) {
     if (val === undefined || val === null || val === "") return "";
     const str = String(val).trim();
@@ -116,11 +135,14 @@
       const wrap = el("div");
       wrap.appendChild(el("div", "podium-div-title", d.luokka || "Luokka"));
       const ul = el("ul", "podium-list");
-      const top3 = Array.isArray(d.top3) ? d.top3.slice(0, 3) : [];
+      // Botti lähettää rivit valmiina, esim. "1. Nimi −3 (58)" tai tasatuloksessa "T2. Nimi −1 (60)".
+      // Sijaa ei lisätä uudelleen, eikä listaa katkaista kolmeen: tasatuloksissa rivejä voi olla enemmän.
+      const top3 = Array.isArray(d.top3) ? d.top3 : [];
       top3.forEach((entry, idx) => {
         const li = el("li");
         if (typeof entry === "string") {
-          li.textContent = `${idx + 1}. ${entry}`;
+          const text = entry.trim();
+          li.textContent = !text || /^T?\d+\.\s/.test(text) ? text : `${idx + 1}. ${text}`;
         } else if (entry && typeof entry === "object") {
           const name = entry.nimi || entry.pelaaja || "";
           const score = entry.tulos !== undefined && entry.tulos !== "" ? ` (${entry.tulos})` : "";
@@ -192,6 +214,9 @@
     clearNode,
     formatDateFi,
     formatDateRangeFi,
+    formatStampFi,
+    isPlannedComp,
+    isPastComp,
     formatEuro,
     formatNumberFi,
     parseTulokset,
