@@ -13,30 +13,80 @@
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxClose = document.getElementById("lightboxClose");
 
-  function openLightbox(src, alt) {
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  let shown = [];
+  let shownIdx = 0;
+  let openerBtn = null;
+
+  function showImage(idx) {
+    shownIdx = (idx + shown.length) % shown.length;
+    const pic = shown[shownIdx];
+    lightboxImg.src = pic.src;
+    lightboxImg.alt = pic.alt;
+    if (lightboxCaption) {
+      lightboxCaption.textContent =
+        shown.length > 1 ? `${pic.alt} (${shownIdx + 1}/${shown.length})` : pic.alt;
+    }
+  }
+
+  function openLightbox(pics, idx, opener) {
     if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || "Uutiskuva";
+    shown = pics;
+    openerBtn = opener;
+    [lightboxPrev, lightboxNext].forEach((b) => {
+      if (b) b.hidden = pics.length < 2;
+    });
+    showImage(idx);
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function isOpen() {
+    return Boolean(lightbox && lightbox.classList.contains("open"));
   }
 
   function closeLightbox() {
-    if (!lightbox || !lightboxImg) return;
+    if (!isOpen()) return;
+    if (openerBtn) openerBtn.focus();
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
-    lightboxImg.src = "";
+    lightboxImg.removeAttribute("src");
   }
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => showImage(shownIdx - 1));
+  if (lightboxNext) lightboxNext.addEventListener("click", () => showImage(shownIdx + 1));
   if (lightbox) {
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
     });
   }
   document.addEventListener("keydown", (e) => {
+    if (!isOpen()) return;
     if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showImage(shownIdx - 1);
+    if (e.key === "ArrowRight") showImage(shownIdx + 1);
+    if (e.key === "Tab") {
+      // Pidä kohdistus avoimen kuvan painikkeissa
+      const btns = [lightboxClose, lightboxPrev, lightboxNext].filter((b) => b && !b.hidden);
+      const step = e.shiftKey ? -1 : 1;
+      const at = btns.indexOf(document.activeElement);
+      btns[(at + step + btns.length) % btns.length].focus();
+      e.preventDefault();
+    }
   });
+
+  // Päiväämättömällä arkistouutisella on vuosi ja lajittelupäivä erikseen
+  function itemYear(item) {
+    return extractYear(item.pvm) || String(item.vuosi || "");
+  }
+
+  function sortKey(item) {
+    return String(item.pvm || item.lajittelu || "").trim();
+  }
 
   function extractYear(pvm) {
     if (!pvm || typeof pvm !== "string") return "";
@@ -48,7 +98,7 @@
     const sel = document.getElementById("yearSelect");
     if (!sel) return;
     const years = Array.from(
-      new Set(articles.map((a) => extractYear(a.pvm)).filter(Boolean))
+      new Set(articles.map(itemYear).filter(Boolean))
     ).sort((a, b) => b.localeCompare(a));
 
     L.clearNode(sel);
@@ -73,7 +123,7 @@
       if (activeType !== "all" && String(a.tyyppi || "uutinen").toLowerCase() !== activeType) {
         return false;
       }
-      if (activeYear !== "all" && extractYear(a.pvm) !== activeYear) {
+      if (activeYear !== "all" && itemYear(a) !== activeYear) {
         return false;
       }
       if (q) {
@@ -107,7 +157,7 @@
       const header = L.el("div", "article-header");
       const badge = L.typeLabel(item.tyyppi);
       header.appendChild(L.el("span", badge.cls, badge.text));
-      const dateText = item.pvm ? L.formatDateFi(String(item.pvm)) : "Arkisto (ei päiväystä)";
+      const dateText = item.pvm ? L.formatDateFi(String(item.pvm)) : itemYear(item) || "Ei päiväystä";
       header.appendChild(L.el("time", "", dateText));
       if (item.isanta && String(item.isanta).trim()) {
         header.appendChild(L.el("span", "pill pill-sage", `Isäntä: ${item.isanta}`));
@@ -122,7 +172,7 @@
       if (fullText) {
         fullText.split(/\n{2,}|\r\n\r\n/).forEach((para) => {
           const clean = para.trim();
-          if (clean) bodyWrap.appendChild(L.el("p", "", clean));
+          if (clean) bodyWrap.appendChild(L.appendLinkedText(L.el("p"), clean));
         });
       }
       art.appendChild(bodyWrap);
@@ -136,22 +186,36 @@
 
       // Kuvagalleria (|-erotellut kuvat)
       if (item.kuvat && String(item.kuvat).trim()) {
-        const urls = String(item.kuvat)
+        const captions = Array.isArray(item.kuvatekstit) ? item.kuvatekstit : [];
+        const pics = String(item.kuvat)
           .split("|")
-          .map((u) => L.safeImageUrl(u, "../"))
-          .filter(Boolean);
-        if (urls.length) {
+          .map((u, i) => ({
+            src: L.safeImageUrl(u, "../"),
+            alt: captions[i] || `${item.otsikko || "Uutinen"}, kuva ${i + 1}`,
+          }))
+          .filter((p) => p.src);
+        if (pics.length) {
           const gal = L.el("div", "article-gallery");
-          urls.forEach((src, idx) => {
+          if (pics.length === 1) gal.classList.add("single");
+          if (item.rajaamatta) gal.classList.add("uncropped");
+          pics.forEach((pic, idx) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.setAttribute("aria-label", `Avaa kuva ${idx + 1}`);
+            btn.setAttribute("aria-label", `Avaa kuva: ${pic.alt}`);
             const img = document.createElement("img");
-            img.src = src;
-            img.alt = `${item.otsikko || "Uutinen"} — kuva ${idx + 1}`;
             img.loading = "lazy";
+            img.src = item.pikkukuvat ? pic.src.replace(/\.jpg$/, "-pieni.jpg") : pic.src;
+            img.alt = pic.alt;
+            // Varaa kuvan tila ennen latausta, jotta #ankkurilinkki osuu oikeaan uutiseen
+            const size = pics.length === 1 && /^(\d+)x(\d+)$/.exec(item.kuvakoko || "");
+            if (size) {
+              const w = Number(size[1]);
+              const h = Number(size[2]);
+              btn.style.aspectRatio = `${w} / ${h}`;
+              btn.style.width = `${Math.round(Math.min(w, (420 * w) / h))}px`;
+            }
             btn.appendChild(img);
-            btn.addEventListener("click", () => openLightbox(src, img.alt));
+            btn.addEventListener("click", () => openLightbox(pics, idx, btn));
             gal.appendChild(btn);
           });
           art.appendChild(gal);
@@ -162,7 +226,11 @@
       const safeMetrix = L.safeHttpsUrl(item.metrix_url);
       if (safeMetrix) {
         const actions = L.el("div", "article-actions");
-        const mBtn = L.el("a", "btn-soft", "Avaa tulokset Metrixissä ↗");
+        const mBtn = L.el(
+          "a",
+          "btn-soft",
+          item.tulokset_json ? "Avaa tulokset Metrixissä ↗" : "Avaa Metrixissä ↗"
+        );
         mBtn.href = safeMetrix;
         mBtn.target = "_blank";
         mBtn.rel = "noopener noreferrer";
@@ -176,8 +244,8 @@
 
   function sortArticles(arr) {
     return arr.slice().sort((a, b) => {
-      const da = String(a.pvm || "").trim();
-      const db = String(b.pvm || "").trim();
+      const da = sortKey(a);
+      const db = sortKey(b);
       if (!da && !db) return 0;
       if (!da) return 1; // päiväämättömät loppuun
       if (!db) return -1;

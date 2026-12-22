@@ -55,6 +55,28 @@
     }
   }
 
+  // Lisää tekstin solmuun ja tekee linkit muodosta [teksti](https://… tai mailto:…). Muu jää tekstiksi.
+  function appendLinkedText(node, raw) {
+    const text = String(raw || "");
+    let pos = 0;
+    for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+      const isMail = /^mailto:[^\s?]+@[^\s?]+$/i.test(m[2]);
+      const href = isMail ? m[2] : safeHttpsUrl(m[2]);
+      if (!href) continue;
+      node.appendChild(document.createTextNode(text.slice(pos, m.index)));
+      const a = el("a", "", m[1]);
+      a.href = href;
+      if (!isMail) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      node.appendChild(a);
+      pos = m.index + m[0].length;
+    }
+    node.appendChild(document.createTextNode(text.slice(pos)));
+    return node;
+  }
+
   function formatDateFi(isoStr) {
     if (!isoStr || typeof isoStr !== "string") return "";
     const m = isoStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -212,6 +234,7 @@
     safeImageUrl,
     el,
     clearNode,
+    appendLinkedText,
     formatDateFi,
     formatDateRangeFi,
     formatStampFi,

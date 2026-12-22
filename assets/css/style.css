@@ -984,6 +984,7 @@ section.alt-bg {
   gap: 22px;
 }
 .article-card {
+  scroll-margin-top: 96px; /* kiinteän ylävalikon alle ei jää mitään */
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -1012,9 +1013,18 @@ section.alt-bg {
   color: var(--ink);
   max-width: 78ch;
 }
+.article-body p {
+  white-space: pre-line; /* yksittäinen rivinvaihto säilyy */
+  overflow-wrap: anywhere;
+}
+.article-body a {
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .article-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(clamp(120px, 14vw, 180px), 1fr));
   gap: 12px;
   margin-top: 18px;
 }
@@ -1032,6 +1042,26 @@ section.alt-bg {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+/* Yksittäinen kuva (juliste, lista, logo) näytetään kokonaan */
+.article-gallery.single {
+  display: block;
+}
+.article-gallery.single button {
+  aspect-ratio: auto;
+  max-width: 100%;
+}
+.article-gallery.single img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 420px;
+}
+.article-gallery.uncropped button {
+  background: #FFFFFF;
+}
+.article-gallery.uncropped img {
+  object-fit: contain;
 }
 .article-actions {
   display: flex;
@@ -1059,6 +1089,39 @@ section.alt-bg {
   max-height: 86vh;
   border-radius: var(--radius-sm);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.lightbox figure {
+  margin: 0;
+  text-align: center;
+}
+.lightbox figcaption {
+  margin-top: 10px;
+  color: #FFFFFF;
+  font-size: 14px;
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--pine);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+.lightbox-nav[hidden] {
+  display: none;
+}
+.lightbox-nav.prev {
+  left: 14px;
+}
+.lightbox-nav.next {
+  right: 14px;
 }
 .lightbox-close {
   position: absolute;

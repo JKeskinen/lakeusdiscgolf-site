@@ -79,7 +79,12 @@
   <!-- Kuvagallerian lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Suurennettu kuva">
     <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Sulje kuva">×</button>
-    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Edellinen kuva">‹</button>
+    <figure>
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCaption" aria-live="polite"></figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Seuraava kuva">›</button>
   </div>
 
   <footer class="site-footer">

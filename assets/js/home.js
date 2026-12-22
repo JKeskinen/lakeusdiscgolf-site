@@ -95,7 +95,10 @@
     if (!Array.isArray(raportit) || !raportit.length) return;
 
     L.clearNode(grid);
-    const items = raportit.slice(0, 4);
+    const items = raportit
+      .slice()
+      .sort((a, b) => String(b.pvm || "").localeCompare(String(a.pvm || "")))
+      .slice(0, 4);
     items.forEach((item) => {
       const card = L.el("article", "card news-card");
 
