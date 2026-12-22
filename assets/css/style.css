@@ -227,7 +227,7 @@ select:focus-visible {
   font-size: 20px;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1140px) {
   .nav-wrap {
     padding: 10px 16px;
   }
@@ -1205,6 +1205,199 @@ section.alt-bg {
   }
   .hole-video {
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* Laskurit ja löytökiekot */
+.calc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-bottom: 22px;
+}
+.calc-bar .filter-bar {
+  margin-bottom: 0;
+}
+.range-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.range-step[hidden] {
+  display: none;
+}
+.range-step .search-input {
+  min-width: 0;
+  width: 150px;
+}
+.filter-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chart-title {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.chart-note,
+.kpi-sub,
+.disc-fact {
+  font-size: 14px;
+  color: var(--muted);
+}
+.chart-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.calc-sub {
+  margin: 40px 0 18px;
+}
+.bar-svg {
+  display: block;
+  max-width: 100%;
+  font-size: 12px;
+  fill: var(--muted);
+}
+.bar-svg .grid {
+  stroke: var(--line);
+}
+.bar-svg .bar {
+  fill: var(--pine-mid);
+}
+.bar-svg .bar.gold {
+  fill: var(--sun);
+}
+.bar-svg .val {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.bar-svg .hit {
+  fill: transparent;
+}
+.chart-tip {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.disc-list,
+.item-list {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.disc-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.disc-list .empty-note {
+  grid-column: 1 / -1;
+}
+.disc-list li {
+  overflow-wrap: anywhere;
+}
+.disc-list h2,
+.info-card h2,
+.payout-list h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.item-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.calc-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.calc-form label {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 140px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.calc-form label.wide {
+  flex: 3 1 240px;
+}
+.calc-form .search-input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px; /* pienempi saisi iPhonen zoomaamaan kenttään */
+}
+label.check,
+.calc-form label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+label.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pine);
+  flex-shrink: 0;
+}
+.calc-status {
+  min-height: 24px;
+  color: var(--muted);
+}
+.payout-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 18px;
+}
+.payout-list .section-title {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+.payout-list .filter-btn {
+  margin-top: 14px;
+}
+button.btn-main,
+button.btn-soft {
+  font-family: inherit;
+  cursor: pointer;
+}
+button[hidden] {
+  display: none;
+}
+.payout-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+.payout-table th,
+.payout-table td {
+  text-align: left;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.payout-table th:last-child,
+.payout-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 780px) {
+  .chart-pair {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
