@@ -7,6 +7,7 @@
   let activeType = "all";
   let activeYear = "all";
   let searchQuery = "";
+  let loadFailed = false;
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -88,7 +89,13 @@
 
     if (!filtered.length) {
       list.appendChild(
-        L.el("div", "empty-note", "Valituilla suodattimilla ei löytynyt uutisia tai raportteja.")
+        L.el(
+          "div",
+          "empty-note",
+          loadFailed && !allArticles.length
+            ? "Uutisia ei saatu haettua. Yritä hetken päästä uudelleen."
+            : "Valituilla suodattimilla ei löytynyt uutisia tai raportteja."
+        )
       );
       return;
     }
@@ -249,6 +256,10 @@
       });
     }
 
+    loadFailed =
+      liveResult.status !== "fulfilled" ||
+      !liveResult.value ||
+      !Array.isArray(liveResult.value.raportit);
     allArticles = sortArticles(Array.from(mergedMap.values()));
     populateYearSelect(allArticles);
     renderArticles();

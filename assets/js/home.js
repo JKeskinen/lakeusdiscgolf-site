@@ -15,17 +15,18 @@
     const sub = document.getElementById("courseStatusReason");
     const rawState = String(tila.rata_tila || "").trim().toLowerCase();
     const isOpen = rawState === "auki";
+    const isKnown = isOpen || rawState === "kiinni"; // muuten jää HTML:n neutraali teksti
 
-    if (pill) {
+    if (pill && isKnown) {
       L.clearNode(pill);
       pill.className = isOpen ? "pill pill-ok" : "pill pill-closed";
       pill.appendChild(L.el("span", "dot"));
       pill.appendChild(document.createTextNode(isOpen ? "Auki" : "Kiinni"));
     }
-    if (val) {
+    if (val && isKnown) {
       val.textContent = isOpen ? "Rata pelattavissa" : "Rata suljettu";
     }
-    if (sub) {
+    if (sub && isKnown) {
       sub.textContent = tila.rata_tila_syy
         ? String(tila.rata_tila_syy)
         : isOpen
@@ -172,10 +173,10 @@
       const grp = L.compGroupLabel(k.kategoria);
       meta.appendChild(L.el("span", grp.cls, grp.text));
       if (k.rata) meta.appendChild(L.el("span", "", String(k.rata)));
-      if (k.ilmoittautuneet !== "" && k.ilmoittautuneet !== undefined && k.maksimi) {
-        meta.appendChild(
-          L.el("span", "", `Ilmoittautuneita: ${k.ilmoittautuneet} / ${k.maksimi}`)
-        );
+      const planned = L.isPlannedComp(k);
+      if (!planned && k.ilmoittautuneet !== "" && k.ilmoittautuneet !== undefined) {
+        const max = k.maksimi ? ` / ${k.maksimi}` : "";
+        meta.appendChild(L.el("span", "", `Ilmoittautuneita: ${k.ilmoittautuneet}${max}`));
       }
       mid.appendChild(meta);
       row.appendChild(mid);
@@ -183,15 +184,19 @@
       // Oikea: Metrix-nappi + paivitetty
       const right = L.el("div", "comp-right");
       const safeUrl = L.safeHttpsUrl(k.metrix_url);
-      if (safeUrl) {
+      if (planned) {
+        // Kisaa ei ole vielä Metrixissä: ei ilmoittautumislinkkiä eikä osallistujamäärää
+        right.appendChild(L.el("span", "pill pill-sun", "Suunnitteilla"));
+        right.appendChild(L.el("span", "comp-updated", "Ilmoittautuminen avataan Metrixissä"));
+      } else if (safeUrl) {
         const btn = L.el("a", "btn-soft", "Ilmoittaudu ↗");
         btn.href = safeUrl;
         btn.target = "_blank";
         btn.rel = "noopener noreferrer";
         right.appendChild(btn);
       }
-      if (k.paivitetty && String(k.paivitetty).trim()) {
-        right.appendChild(L.el("span", "comp-updated", `Päivitetty: ${k.paivitetty}`));
+      if (!planned && k.paivitetty && String(k.paivitetty).trim()) {
+        right.appendChild(L.el("span", "comp-updated", `Päivitetty: ${L.formatStampFi(k.paivitetty)}`));
       }
       row.appendChild(right);
 
@@ -220,6 +225,24 @@
     const kpis = kavijat.filter((r) => String(r.jakso || "").toLowerCase() === "kpi");
     const weeks = kavijat.filter((r) => String(r.jakso || "").toLowerCase() === "viikko");
 
+    // Yläkortti: uusin kausi ja ennätysviikko samoista luvuista kuin kävijäosio
+    const yearRow = kpis.find((r) => /^Vuosi \d{4}$/.test(String(r.label || "").trim()));
+    const weekRow = kpis.find((r) => /^Viikko \d/.test(String(r.label || "").trim()));
+    const setText = (id, text) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = text;
+    };
+    if (yearRow) {
+      setText("seasonLabel", `Kausi ${String(yearRow.label).trim().slice(6)}`);
+      setText("seasonValue", `${L.formatNumberFi(yearRow.kavijat)} kävijää`);
+      setText(
+        "seasonSub",
+        weekRow
+          ? `Ennätysviikko ${String(weekRow.label).trim().slice(7)}: ${L.formatNumberFi(weekRow.kavijat)} kävijää`
+          : ""
+      );
+    }
+
     const kpiGrid = document.getElementById("visitorKpis");
     if (kpiGrid && kpis.length) {
       L.clearNode(kpiGrid);
@@ -235,19 +258,25 @@
     const barWrap = document.getElementById("visitorBars");
     if (barWrap && weeks.length) {
       L.clearNode(barWrap);
+      barWrap.classList.toggle("many", weeks.length > 20);
+      const chart = document.getElementById("visitorChart");
+      if (chart) chart.hidden = false;
+      // Pylvään alle mahtuu vain viikon numero, "vko" on otsikossa
+      const weekNo = (w) => String(w.label || "").replace(/^\s*(vko|vk|v)\.?\s*/i, "");
+      setText("visitorWeeks", `(vko ${weekNo(weeks[0])}–${weekNo(weeks[weeks.length - 1])})`);
       const maxVal = Math.max(...weeks.map((w) => Number(w.kavijat) || 0), 1);
       weeks.forEach((w) => {
         const val = Number(w.kavijat) || 0;
         const pct = Math.max(4, Math.round((val / maxVal) * 100));
         const isRec = String(w.ennatys).toUpperCase() === "TRUE";
 
-        const col = L.el("div", "bar-col");
+        const col = L.el("div", isRec ? "bar-col record" : "bar-col");
         col.appendChild(L.el("span", "bar-val", L.formatNumberFi(val)));
         const fill = L.el("div", isRec ? "bar-fill record" : "bar-fill");
-        fill.style.height = `${pct}%`;
+        fill.style.height = `calc((100% - 48px) * ${pct / 100})`; // 48 px = luku ja viikon numero
         fill.setAttribute("title", `${w.label}: ${L.formatNumberFi(val)} kävijää`);
         col.appendChild(fill);
-        col.appendChild(L.el("span", "bar-lbl", String(w.label || "")));
+        col.appendChild(L.el("span", "bar-lbl", weekNo(w)));
         barWrap.appendChild(col);
       });
     }
@@ -261,7 +290,7 @@
       renderStatus(data.tila);
       renderLatestNews(data.raportit);
       if (Array.isArray(data.kisat)) {
-        allKisat = data.kisat;
+        allKisat = data.kisat.filter((k) => k && !L.isPastComp(k));
         renderCompetitions();
       }
       renderVisitors(data.kavijat);

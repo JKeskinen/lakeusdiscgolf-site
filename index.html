@@ -66,7 +66,6 @@
             <div class="hero-badge">
               <img src="./assets/img/ahonkyla-logo.png" alt="Ahonkylä Disc Golf logo">
               <div class="hero-badge-text">
-                <strong>Ahonkylä Disc Golf</strong>
                 <span>18 väylää · Par 61 · 2 250 m · Ilmajoki</span>
               </div>
             </div>
@@ -78,10 +77,10 @@
           <div class="status-card">
             <div class="status-label">
               <span>Kotiradan tila</span>
-              <span class="pill pill-closed" id="courseStatusPill"><span class="dot"></span>Kiinni</span>
+              <span class="pill pill-sage" id="courseStatusPill">Ei tietoa</span>
             </div>
-            <div class="status-value" id="courseStatusValue">Rata suljettu</div>
-            <div class="status-sub" id="courseStatusReason">Talvikausi 2026–2027</div>
+            <div class="status-value" id="courseStatusValue">Tarkista tilanne</div>
+            <div class="status-sub" id="courseStatusReason">Ajantasaista tilaa ei saatu haettua</div>
             <div class="status-source">Lähde: frisbeegolfradat.fi</div>
           </div>
 
@@ -107,11 +106,11 @@
 
           <div class="status-card">
             <div class="status-label">
-              <span>Kausi 2026</span>
-              <span class="pill pill-sun">Ennätys</span>
+              <span id="seasonLabel">Kausi 2026</span>
+              <span class="pill pill-sun">Kävijät</span>
             </div>
-            <div class="status-value">9 222 kävijää</div>
-            <div class="status-sub">Huippuviikko V25: 1 068 heittäjää</div>
+            <div class="status-value" id="seasonValue">9 222 kävijää</div>
+            <div class="status-sub" id="seasonSub">Ennätysviikko 25/2026: 1 068 kävijää</div>
             <div class="status-source">Ahonkylän kävijälaskuri</div>
           </div>
         </div>
@@ -193,7 +192,8 @@
               </div>
             </div>
             <div class="comp-right">
-              <a class="btn-soft" href="https://discgolfmetrix.com/club/2047" target="_blank" rel="noopener noreferrer">Ilmoittaudu ↗</a>
+              <span class="pill pill-sun">Suunnitteilla</span>
+              <span class="comp-updated">Ilmoittautuminen avataan Metrixissä</span>
             </div>
           </div>
         </div>
@@ -230,9 +230,9 @@
           </div>
         </div>
 
-        <div class="chart-card">
-          <div class="status-label" style="margin-bottom: 10px;">
-            <span>Viikkokohtaiset kävijät (V24–V38)</span>
+        <div class="chart-card" id="visitorChart" hidden>
+          <div class="status-label" style="margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <span>Viikkokohtaiset kävijät <span id="visitorWeeks">(vko 24–40)</span></span>
             <span class="pill pill-sun">Kulta = ennätysviikko</span>
           </div>
           <div class="chart-bars" id="visitorBars" aria-label="Viikkokävijämäärät pylväskaaviona"></div>
