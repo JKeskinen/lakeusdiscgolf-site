@@ -206,6 +206,14 @@
             img.loading = "lazy";
             img.src = item.pikkukuvat ? pic.src.replace(/\.jpg$/, "-pieni.jpg") : pic.src;
             img.alt = pic.alt;
+            // Varaa kuvan tila ennen latausta, jotta #ankkurilinkki osuu oikeaan uutiseen
+            const size = pics.length === 1 && /^(\d+)x(\d+)$/.exec(item.kuvakoko || "");
+            if (size) {
+              const w = Number(size[1]);
+              const h = Number(size[2]);
+              btn.style.aspectRatio = `${w} / ${h}`;
+              btn.style.width = `${Math.round(Math.min(w, (420 * w) / h))}px`;
+            }
             btn.appendChild(img);
             btn.addEventListener("click", () => openLightbox(pics, idx, btn));
             gal.appendChild(btn);

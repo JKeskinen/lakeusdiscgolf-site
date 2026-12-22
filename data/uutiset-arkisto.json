@@ -36,7 +36,8 @@
     "kuvat": "assets/img/uutiset/arvonta-01.jpg",
     "kuvatekstit": [
       "Käsin täytetty lista arvonnan voittonumeroista ja palkinnoista"
-    ]
+    ],
+    "kuvakoko": "1009x1280"
   },
   {
     "id": "2026-05-24-korit-ja-opasteet-ovat-saapuneet",
@@ -96,7 +97,8 @@
     "kuvat": "assets/img/uutiset/messut-01.jpg",
     "kuvatekstit": [
       "Ilimajoen pikkuusen paremmat messut 6.3.2025 klo 11–18 Ilmajoki-hallilla, vapaa pääsy"
-    ]
+    ],
+    "kuvakoko": "1280x1243"
   },
   {
     "id": "2025-02-18-vaylakumppanuudet-saatavilla",
@@ -160,7 +162,8 @@
     "kuvat": "assets/img/uutiset/arctic-animal-01.jpg",
     "kuvatekstit": [
       "Arctic Animal"
-    ]
+    ],
+    "kuvakoko": "480x144"
   },
   {
     "id": "2023-02-22-jasenille-10-alennus-discgolfmonsterilta",
@@ -171,7 +174,8 @@
     "kuvat": "assets/img/uutiset/discgolfmonster-01.jpg",
     "kuvatekstit": [
       "Discgolf Monster"
-    ]
+    ],
+    "kuvakoko": "299x168"
   },
   {
     "id": "2023-02-02-amatoorien-sm-karsinta-teron-kierroksella",
@@ -182,7 +186,8 @@
     "kuvat": "assets/img/uutiset/sm-karsinta-01.jpg",
     "kuvatekstit": [
       "Amatöörien SM-karsintojen paikkakunnat ja päivät"
-    ]
+    ],
+    "kuvakoko": "1080x1080"
   },
   {
     "id": "2023-01-18-jasenille-10-alennus-padelista",
@@ -193,7 +198,8 @@
     "kuvat": "assets/img/uutiset/padel-01.jpg",
     "kuvatekstit": [
       "MPV Sports, urheilurakentamista"
-    ]
+    ],
+    "kuvakoko": "640x319"
   },
   {
     "id": "2022-12-12-tykypaivat-ja-lajiopastukset",
@@ -211,7 +217,8 @@
     "kuvat": "assets/img/uutiset/bagi-01.jpg",
     "kuvatekstit": [
       "Punainen Latitude 64 -kiekkoreppu"
-    ]
+    ],
+    "kuvakoko": "816x964"
   },
   {
     "id": "2022-12-08-maksutavat-jasenille-ja-kisoihin",
