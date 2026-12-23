@@ -141,6 +141,15 @@
     });
   }
 
+  // Päivätyt kisat ensin (valmiiksi järjestyksessä), sitten "Toukokuussa", "Elokuussa" ja lopuksi avoimet
+  const MONTHS = ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"];
+  function compOrder(k) {
+    const pvm = String(k.pvm || "").trim().toLowerCase();
+    if (/^\d/.test(pvm)) return 0;
+    const month = MONTHS.findIndex((m) => pvm.startsWith(`${m}ku`));
+    return month < 0 ? 13 : month + 1;
+  }
+
   function renderCompetitions() {
     const container = document.getElementById("compList");
     if (!container) return;
@@ -348,7 +357,7 @@
       renderStatus(data.tila);
       renderLatestNews(data.raportit);
       if (Array.isArray(data.kisat)) {
-        allKisat = data.kisat.filter((k) => k && !L.isPastComp(k));
+        allKisat = data.kisat.filter((k) => k && !L.isPastComp(k)).sort((a, b) => compOrder(a) - compOrder(b));
         renderCompetitions();
       }
       renderVisitors(data.kavijat);
