@@ -1959,6 +1959,7 @@ button[hidden] {
   margin-bottom: 8px;
 }
 .pay-box {
+  scroll-margin-top: 200px; /* maksutapojen napit jäävät näkyviin */
   margin-top: 18px;
   padding: 20px 22px;
   background: var(--canvas);

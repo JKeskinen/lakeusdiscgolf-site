@@ -69,7 +69,7 @@
     const key = location.hash.slice(1);
     if (!tabs.some((btn) => btn.dataset.pay === key)) return;
     selectPay(key);
-    document.getElementById("maksuohjeet").scrollIntoView();
+    document.getElementById(key).scrollIntoView();
   }
   tabs.forEach((btn) => btn.addEventListener("click", () => selectPay(btn.dataset.pay)));
   // Sama linkki toiseen kertaan ei muuta osoitetta, joten kuunnellaan myös klikkaus
