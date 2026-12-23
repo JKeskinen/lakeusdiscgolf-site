@@ -26,6 +26,22 @@
     return m ? m[1] : "";
   }
 
+  // Viikkareista tai parikisoista kirjoitettu uutinen: tekstissä on kisan nimi ja linkki kisaan Metrixissä.
+  // Seuranmestaruus ei ole viikkokisa, vaikka jutussa mainittaisiin viikkarit.
+  function isWeeklyNews(item) {
+    const text = `${item.otsikko || ""} ${item.tiivistelma || ""} ${item.teksti || ""}`;
+    return (
+      /viikkar|viikkokis|parikis/i.test(text) &&
+      /discgolfmetrix\.com\/\d/i.test(`${text} ${item.metrix_url || ""}`) &&
+      !/seuranmesta/i.test(item.otsikko || "")
+    );
+  }
+
+  function matchesType(item, type) {
+    const own = String(item.tyyppi || "uutinen").toLowerCase();
+    return type === "all" || own === type || (type === "viikkari" && own === "uutinen" && isWeeklyNews(item));
+  }
+
   function populateYearSelect(articles) {
     const sel = document.getElementById("yearSelect");
     if (!sel) return;
@@ -66,7 +82,7 @@
 
     const q = searchQuery.trim().toLowerCase();
     const filtered = allArticles.filter((a) => {
-      if (activeType !== "all" && String(a.tyyppi || "uutinen").toLowerCase() !== activeType) {
+      if (!matchesType(a, activeType)) {
         return false;
       }
       if (activeYear !== "all" && itemYear(a) !== activeYear) {
