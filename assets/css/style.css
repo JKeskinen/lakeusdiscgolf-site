@@ -2146,6 +2146,26 @@ button[hidden] {
   font-weight: 600;
   text-align: right;
 }
+.board-person span,
+.board-person a {
+  display: block;
+}
+.board-person a {
+  font-size: 14px;
+  font-weight: 500;
+}
+.board-list li + li {
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  .board-list > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .board-list dd {
+    text-align: left;
+  }
+}
 .fact-list ul {
   list-style: none;
   margin: 0;
