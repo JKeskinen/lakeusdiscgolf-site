@@ -261,7 +261,7 @@
       const name = DAY_NAMES[weekday(no)];
       side.appendChild(L.el("h2", "", `${name[0].toUpperCase()}${name.slice(1)} ${shortDay(selectedDay)}`));
       side.appendChild(L.el("p", "cal-note", !today.length
-        ? "Ei valittujen ryhmien kisoja. Päivä on vapaa."
+        ? "Ei valittujen ryhmien kisoja."
         : isClashDay(list, no) ? "Samana päivänä on kisoja useasta ryhmästä." : "Päivänä on kisoja vain yhdestä valitusta ryhmästä."));
       today.forEach((c) => side.appendChild(compLine(c)));
       const back = L.el("button", "btn-soft cal-back", "Näytä koko kuukausi");
@@ -419,31 +419,6 @@
     L.clearNode(box);
     if (!inMonth.length) box.appendChild(L.el("p", "empty-note", "Ei valittujen ryhmien kisoja tässä kuussa."));
     inMonth.forEach((c) => box.appendChild(compRow(c.row, c, list)));
-
-    const today = dayNo(todayIso());
-    const free = $("calFree");
-    L.clearNode(free);
-    months.forEach((m) => {
-      const line = L.el("div", "cal-free-row");
-      line.appendChild(L.el("strong", "", monthName(m)));
-      const days = L.el("div");
-      for (let no = monthStart(m); no <= monthEnd(m); no++) {
-        if (weekday(no) !== 5 || no + 1 < today || onDay(list, no).length || onDay(list, no + 1).length) continue;
-        const sat = isoOf(no);
-        const chip = L.el("button", "filter-btn", L.formatDateRangeFi(sat, isoOf(no + 1)).replace(/\d{4}$/, ""));
-        chip.type = "button";
-        chip.addEventListener("click", () => {
-          goTo(m, sat);
-          $("calTitle").scrollIntoView({ block: "center" });
-          const cell = $("calGrid").querySelector(`[data-day="${sat}"]`);
-          if (cell) cell.focus({ preventScroll: true });
-        });
-        days.appendChild(chip);
-      }
-      if (!days.childNodes.length) days.appendChild(L.el("span", "cal-note", "Ei vapaita viikonloppuja"));
-      line.appendChild(days);
-      free.appendChild(line);
-    });
   }
 
   function renderOpen() {

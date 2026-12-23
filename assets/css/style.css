@@ -2882,24 +2882,6 @@ a.cal-line-name:hover {
 .cal-add-menu > *:hover {
   background: var(--sage);
 }
-.cal-free {
-  display: grid;
-  gap: 10px;
-}
-.cal-free-row {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-}
-.cal-free-row > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.cal-free-row strong::first-letter {
-  text-transform: uppercase;
-}
 @media (min-width: 981px) {
   .cal-side {
     align-self: start;
@@ -2960,9 +2942,5 @@ a.cal-line-name:hover {
   }
   .cal-actions {
     flex-wrap: wrap;
-  }
-  .cal-free-row {
-    grid-template-columns: 1fr;
-    gap: 4px;
   }
 }
