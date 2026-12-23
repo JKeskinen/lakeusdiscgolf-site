@@ -37,8 +37,7 @@ Päivityksiä tähän mennessä.
 -Hanke on hyväksyttynä Leaderin toimesta. Odotamme päätöstä Ruokavirastolta.  
 -17 ja 18 väylille on ilmestynyt kunnan paperinauhoja, jotka kertovat uudesta tielinjauksesta. Mahdolliset puunkaadot talvella 2024. Rata menee käyttökieltoon kun puiden kaatoa tehdään.  
 12.4.2023  
-Ilmajoen kunta on myöntänyt maa-alueen vuokralle 10 vuoden ajaksi. Seuraavaksi haetaan leader-rahoitusta.  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Ilmajoen kunta on myöntänyt maa-alueen vuokralle 10 vuoden ajaksi. Seuraavaksi haetaan leader-rahoitusta.
 
 ## /valikko/jäsenedut
 
@@ -127,8 +126,7 @@ Kiitos tuestasi toimintamme mahdollistamiseksi ja radan ylläpitämiseksi.
 Maksun saaja: Lakeus Disc Golf ry  
 Viesti: Kannatusjäsenyys  
 Tilinumero: FI4547470010174407  
-Seuran säännöt:  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Seuran säännöt:
 
 ## /valikko/lajiopastuksettyky
 
@@ -169,8 +167,7 @@ Voit kätevästi maksaa maksuja liikuntaeduilla tai mobilepaylla! Klikkaa linkki
 Mobilepay  
 Edenred  
 Smartum  
-Epassi  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Epassi
 
 ## /valikko/maksuohjeita/edenred
 
@@ -188,8 +185,7 @@ Hae jäseneksi SuomiSport-kutsulinkillä: [Aikuisjäsenyys](https://seurat.suomi
 Kirjoita viestikenttään Lakeus kausimaksu  
 Ilmoita maksustasi ja kutsustasi jäsenvastaavalle osoitteeseen jasenvastaava@lakeusdiscgolf.com  
 Nähdään radalla!  
-[Edenred](https://myedenred.fi/affiliate-payment/dcee1775-d7b4-4207-ac84-79dc919b4dd0)  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+[Edenred](https://myedenred.fi/affiliate-payment/dcee1775-d7b4-4207-ac84-79dc919b4dd0)
 
 ## /valikko/maksuohjeita/epassi
 
@@ -203,8 +199,7 @@ Lakeus Disc Golf ry:n kannatusjäsenen kausimaksu 20€
 Hae jäseneksi SuomiSport-kutsulinkillä: [Aikuisjäsenyys](https://seurat.suomisport.fi/invite/76d51204-c86f-4926-90c3-8a2225e839ac)  
 Valitse vaihtoehto 2 Epassin maksuvalikosta. (LAKEUSDG kausimaksu 27€)  
 Ilmoita maksustasi jäsenvastaavalle osoitteeseen jasenvastaava@lakeusdiscgolf.com  
-Nähdään radalla!  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Nähdään radalla!
 
 ## /valikko/maksuohjeita/mobilepay
 
@@ -221,8 +216,7 @@ Seuran tapahtumat/treenit
 Vapaaehtoinen ratamaksu  
 85385  
 Löytökiekkomyynti  
-88816  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+88816
 
 ## /valikko/maksuohjeita/smartum
 
@@ -238,8 +232,7 @@ Tapahtumien maksut (yhteiset hallitreenit esimerkiksi)
 Hae jäseneksi SuomiSport-kutsulinkillä: [Aikuisjäsenyys](https://seurat.suomisport.fi/invite/76d51204-c86f-4926-90c3-8a2225e839ac)  
 Kirjoita viestikenttään Lakeus kausimaksu  
 Ilmoita maksustasi ja kutsustasi jäsenvastaavalle osoitteeseen jasenvastaava@lakeusdiscgolf.com  
-Nähdään radalla!  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Nähdään radalla!
 
 ## /valikko/ratainfo
 
@@ -253,8 +246,87 @@ Junnurata on helpompi, jossa kaikki väylät ovat PAR3.
 Parkkipaikka Käpälämäentien päässä oikealla puolen. Autoja mahtuu noin 30.  
 1 väylä on elämysreitin välittömässä läheisyydessä noin 200m parkkipaikasta koilliseen ja siellä on löytölaatikko, lämmittelykori ja -verkko. Radalla on roskiksia sijoiteltuna väylille 1, 5, 15, 10. Roskat roskikseen, ei luontoon. Muista että sen minkä jaksat kantaa radalle, jaksat viedä kotiin tai roskikseen. Pidetään alue siistinä.  
 [Ahonkylä Frisbeegolf – Teron Kierros](https://frisbeegolfradat.fi/rata/ahonkyla-frisbeegolf-teron-kierros/)  
-Rakentamisessa olivat mukana:  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Rakentamisessa olivat mukana:
+
+## /valikko/ratakumppanit
+
+Väyläisännät jotka ovat lunastaneet radalta mainospaikat ratakartasta, väyläopasteesta sekä koripannasta 360 asteen näkyvyydellä.  
+Jos haluat saada näkyvyyttä parhaalta paikalta tuhansille silmäpareille kuukausittain, ota yhteyttä info@lakeusdiscgolf.com. Räätälöidään sinulle sopiva näkyvyys.  
+VÄYLÄ 1  
+Ilmajoen kunta  
+VÄYLÄ 2  
+Grillisepät  
+VÄYLÄ 3  
+POP Pankki Lakeus  
+VÄYLÄ 4  
+Hautala Service  
+VÄYLÄ 5  
+Ideapark Seinäjoki  
+VÄYLÄ 6  
+Stark Seinäjoki  
+#7  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 7  
+Vapaana  
+#8  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 8  
+Vapaana  
+#9  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 9  
+Vapaana  
+VÄYLÄ 10  
+Kaivinkoneurakointi Juha Ylinen  
+#11  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 11  
+Vapaana  
+VÄYLÄ 12  
+Palon Katsastus & Lännen Autokatsastus  
+#13  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 13  
+Vapaana  
+#14  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 14  
+Vapaana  
+#15  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 15  
+Vapaana  
+#16  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 16  
+Vapaana  
+#17  
+VÄYLÄ  
+Yrityksesi logo ja mainos tähän?  
+Ota yhteyttä  
+VÄYLÄ 17  
+Vapaana  
+VÄYLÄ 18  
+Lakka  
+Kiinnostuitko paikasta?  
+Vapaita väyliä on vielä jäljellä.  
+info@lakeusdiscgolf.com
 
 ## /valikko/seura
 
@@ -265,8 +337,7 @@ Tarkoitustaan Lakeus Disc Golf toteuttaa ylläpitämällä Ahonkylän frisbeegol
 Jäsenmäärät vuonna 2024:  
 Aikuisjäseniä 89  
 Junioreita 31  
-Yhteensä 101  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Yhteensä 101
 
 ## /valikko/seura/hallitus
 
@@ -282,8 +353,7 @@ Tommi Prusti
 Jirko Silvonen  
 email: info@ lakeusdiscgolf.com  
 tai henkilökohtaiset viestit:  
-etunimi.sukunimi@lakeusdiscgolf.com  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+etunimi.sukunimi@lakeusdiscgolf.com
 
 ## /valikko/seuranmestarit
 
@@ -309,8 +379,7 @@ Luokkien voittajat:
 900+: Jani Syrjänen  
 851-899: Severi Tuominen  
 <850: Janne Fränti  
-Juniorit: Onni Mäläskä  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Juniorit: Onni Mäläskä
 
 ## /valikko/tapahtumat
 
@@ -320,15 +389,13 @@ Opettajien SM-kisat Ahonkylän frisbeegolf-radalla. Rata suljettu muilta kuin ki
 Linkki uutiseen: [www.kll.fi/tapahtumat/opettajien-frisbeegolf/](https://www.kll.fi/tapahtumat/opettajien-frisbeegolf/)  
 Kilpailukutsu: [https://discgolfmetrix.com/2433299](https://discgolfmetrix.com/2433299)  
 5.3.2025  
-Tässä kohtaa oli arvontapaikka. Voittajiin olemme olleet yhteydessä.  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Tässä kohtaa oli arvontapaikka. Voittajiin olemme olleet yhteydessä.
 
 ## /valikko/vaatetilaukset
 
 UUTTA VUODELLE 2024!  
 Fuzzyeagle on suunnitellut seuravaatteet. Pääset ostamaan niitä osoitteesta:  
-[https://fuzzyeagle.com/fi/collections/lakeus-disc-golf-ry](https://fuzzyeagle.com/fi/collections/lakeus-disc-golf-ry)  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+[https://fuzzyeagle.com/fi/collections/lakeus-disc-golf-ry](https://fuzzyeagle.com/fi/collections/lakeus-disc-golf-ry)
 
 ## /valikko/viikkokisat
 
@@ -341,5 +408,4 @@ Viikkokisat sunnuntaisin pääosin klo 18 (kesäaika) ja klo 12 (talviaika)
 Ilmottautumiset [metrixissä](http://www.discgolfmetrix.com), kellonajat voivat vaihdella. Kisakutsut ilmoitetaan sosiaalisessa mediassa ja Lakeus Disc Golf whatsapp-ryhmässä.  
 Mobilepay: Hinta 4€.  
 Lisäksi varatkaa 1€ kolikko holaripottia varten.  
-Maksut voi hoitaa Mobilepayllä ja liikuntaeduilla: Smartum, Epassi, Edenred.  
-<span jsslot class="z80M1 FeRvI" jsaction="click:o6ZaF(preventDefault=true); mousedown:lAhnzb; mouseup:Osgxgf; mouseenter:SKyDAe; mouseleave:xq3APb;touchstart:jJiBRc; touchmove:kZeBdd; touchend:VfAz8" jsname="j7LFlb" aria-label="
+Maksut voi hoitaa Mobilepayllä ja liikuntaeduilla: Smartum, Epassi, Edenred.

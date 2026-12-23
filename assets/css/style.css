@@ -1142,7 +1142,6 @@ section.alt-bg {
 .hole-stage.fading {
   opacity: 0;
   transform: translateY(8px);
-  pointer-events: none;
 }
 .hole-head {
   display: flex;
@@ -1221,7 +1220,7 @@ section.alt-bg {
 /* Opaste ja video (pystyvideo 9:16) ovat aina vierekkäin ja yhtä korkeat. Korkeus
    rajataan ikkunan kokoon, jotta koko väylä näkyy kerralla. */
 .hole-media {
-  --sign-h: clamp(230px, calc(100vh - 420px), 460px);
+  --sign-h: clamp(230px, min(calc(100vh - 420px), calc((100vw - 160px) * 0.79)), 460px);
   display: flex;
   justify-content: center;
   gap: 18px;
@@ -1410,6 +1409,7 @@ button.hole-video {
   }
   .hole-strip {
     display: flex;
+    gap: 2px;
     margin-bottom: 14px;
   }
   .hole-pill {

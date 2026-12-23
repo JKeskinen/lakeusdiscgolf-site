@@ -47,7 +47,7 @@ Staattinen HTML, CSS ja JavaScript. Ei kehystä, ei käännösvaihetta, ei riipp
 | `assets/js/api.js` | Tietojen haku ja yhteiset apufunktiot, `window.LDG`. |
 | `assets/js/site.js` | Valikko, vierityspalkki ja `.reveal`-siirtymät. |
 | `assets/js/lightbox.js` | Kuvan ja videon suurennus: `LDG.openLightbox([{src, alt}], indeksi, painike)`, videolle `{video, alt}`. |
-| `assets/js/home.js`, `news.js`, `caddiebook.js`, `visits.js` ym. | Yhden sivun oma koodi. |
+| `assets/js/home.js`, `news.js`, `caddiebook.js`, `kierroslaskuri.js`, `loytokiekot.js`, `palkintolaskuri.js`, `saastolaskuri.js` | Yhden sivun oma koodi. |
 | `data/vaylat.json` | Väylien varatiedot, jotka näkyvät heti ja myös ilman taulukkoa. |
 | `data/uutiset-arkisto.json` | 25 vanhaa uutista vuosilta 2022–2026. |
 | `docs/vanhat-sivut.md` | Vanhan sivuston tekstit lähteeksi uusille sivuille. |
@@ -62,12 +62,16 @@ LakeusBotti (repo `JKeskinen/DiscordBot`) → Google-taulukko LakeusSiteData →
 |---|---|
 | `tila` | Yksi olio: `rata_tila`, `rata_tila_syy`, `saa_*`, `rataennatys_*`, `kausi_vuosi`, `jasenmaksu_aikuinen`, `jasenmaksu_juniori`, `jasenmaksu_kannatus`, `viikkokisa_hinta_jasen`, `viikkokisa_hinta_muut`, `yhteys_email`, `suomisport_aikuinen`, `suomisport_juniori` |
 | `vaylat` | 18 riviä: `vayla`, `par`, `pituus_m`, `youtube_id`, `isanta`, `logo_tiedosto`, `opaste_tiedosto`, `kuvaus_2027` |
-| `raportit` | Uutiset ja viikkariraportit: `id`, `pvm`, `tyyppi`, `otsikko`, `tiivistelma`, `teksti`, `kuvat`, `tulokset_json`, `isanta`, `metrix_url`, `julkaistu` |
-| `kisat` | `metrix_id`, `pvm`, `loppu_pvm`, `kello`, `nimi`, `kategoria`, `rata`, `ilmoittautuneet`, `maksimi`, `paivitetty`, `metrix_url` |
-| `loytokiekot` | Löytökiekot. Lista on toistaiseksi tyhjä. |
-| `kavijat` | `jakso`, `label`, `kavijat`, `ennatys`, `paivitetty` |
+| `raportit` | Uutiset ja viikkariraportit: `id`, `pvm`, `tyyppi`, `otsikko`, `tiivistelma`, `teksti`, `kuvat`, `tulokset_json`, `isanta`, `metrix_url`, `julkaistu`. `tyyppi` on `uutinen`, `viikkari` tai `tapahtuma`. `julkaistu` = FALSE piilottaa rivin. |
+| `kisat` | `metrix_id`, `pvm`, `loppu_pvm`, `kello`, `nimi`, `kategoria`, `rata`, `ilmoittautuneet`, `maksimi`, `paivitetty`, `metrix_url`. `kategoria` on `koti`, `isot`, `pdga` tai `viikkarit`. Jos `metrix_id` ei ole pelkkä numero, kisa on käsin lisätty suunniteltu kisa. |
+| `loytokiekot` | `valmistaja_malli`, `vari`, `vayla`, `pvm`. Lista on toistaiseksi tyhjä. |
+| `kavijat` | `jakso`, `label`, `kavijat`, `ennatys`, `paivitetty`. `jakso` on `kpi` tai `viikko`. |
 
-Taulukon välilehdellä `Tila_ja_Asetukset` on sarakkeet `avain`, `arvo`, `paivitetty`, `lahde`, `kuvaus`. Botti päivittää vain rivit, joiden `lahde` on `bot`. Rivejä, joiden `lahde` on `hallitus`, Juho muokkaa itse, ja ne tulevat sivulle `tila`-olion avaimina ilman koodimuutosta.
+Taulukon tarkat säännöt ovat bottirepon tiedostossa `docs/SIVUSTO.md`.
+
+**Poikkeus:** `kierroslaskuri.js` lukee ohitukset suoraan toisesta Google-taulukosta (`docs.google.com`, gviz-haku). Kävijämäärä on ohitukset jaettuna kahdella.
+
+Taulukon välilehdellä `Tila_ja_Asetukset` on sarakkeet `avain`, `arvo`, `paivitetty`, `lahde`, `kuvaus`. Botti päivittää vain rivit, joiden `lahde` on `bot`. Rivejä, joiden `lahde` on `hallitus`, Juho muokkaa itse, ja ne tulevat sivulle `tila`-olion avaimina. Tarkista ensimmäisen uuden rivin kohdalla, että se näkyy JSON-vastauksessa.
 
 ### Koodin säännöt
 
@@ -123,7 +127,7 @@ Juhon vahvistamat tiedot 23.12.2026:
 - **Jäsenmäärä:** 88 (vuosi 2026, vahvistettu syyskokouksessa).
 - **Jäsenmaksut 2027:** aikuinen 27 €, juniori 15 €. Liittyminen Suomisport-linkeistä (`tila.suomisport_aikuinen`, `tila.suomisport_juniori`).
 - **Kannatusjäsenyys 20 €** säilyy. Kannatusjäsen ei saa jäsenetuja. Hänellä on kokouksessa läsnäolo- ja puheoikeus mutta ei äänioikeutta. Tilinumero on tiedostossa `docs/vanhat-sivut.md`.
-- **Jäsenedut nyt:** Prisma (Hyllykallio), Powergrip, Discraftstore, Discsport, Rocketdiscs, Palon Katsastus ja Lännen Autokatsastus, Discgolfmonster (−10 %), Elonen (Ideapark). Muut vanhan sivun edut eivät ole enää voimassa. Linkit ovat tiedostossa `docs/vanhat-sivut.md`.
+- **Jäsenedut nyt:** Prisma (Hyllykallio), Powergrip, Discraftstore, Discsport, Rocketdiscs, Palon Katsastus ja Lännen Autokatsastus, Discgolfmonster (−10 %), Elonen (Ideapark). Muut vanhan sivun edut eivät ole enää voimassa. Linkit ovat tiedostossa `docs/vanhat-sivut.md`, mutta osa on `http://`-muodossa: vaihda ne `https://`-muotoon ja testaa. Discgolfmonsterille (discgolfmonster.fi) ja Lännen Autokatsastukselle ei ole siellä linkkiä.
 - **Viikkokisat:** jäsen 3 €, muut 5 €, liikuntaedulla maksettuna 4 € ja 6 €, pelaaja ilman ratingia (0-rating) 0 €. Vanhan sivun 4 €:n hinta on vanhentunut.
 - **MobilePay:** viikkarit 95397, tapahtumat ja treenit 29300, vapaaehtoinen ratamaksu 85385, löytökiekot 88816.
 - **Yhteys:** info@lakeusdiscgolf.com, jäsenasiat jasenvastaava@lakeusdiscgolf.com. Y-tunnus 3314803-6, perustettu 2022.
@@ -140,11 +144,11 @@ Ehdotetut uudet rivit välilehdelle `Tila_ja_Asetukset`, `lahde` = `hallitus`. A
 | `hallitus_jasenet` | `Jani Jussinmäki\|Jukka Harjula\|Mika Pakkala\|Tommi Prusti\|Miikka Vuorenmaa` |
 | `jasenedut` | `Prisma\|Powergrip\|Discraftstore\|Discsport\|Rocketdiscs\|Palon/Lännen katsastus\|Discgolfmonster −10 %\|Elonen` |
 
-Taulukossa erotin on pelkkä pystyviiva ilman kenoviivaa.
+Taulukossa erotin on pelkkä pystyviiva ilman kenoviivaa. Pidä etujen linkit koodissa nimen mukaan (nimi → https-osoite), jolloin tunnettu etu saa linkin ja uusi etu näkyy tekstinä.
 
 ### 6.2 Väyläisännät ja kumppanit: `/kumppanit/`
 
-Väyläisännät väylän mukaan järjestettynä logoineen, vapaat väylät (7, 8, 9, 11, 13–17) ja yhteydenotto osoitteeseen info@lakeusdiscgolf.com. Käytä logoja kansiosta `assets/img/sponsors/`. Linkitä isäntä caddiebookiin (`/caddiebook/#vayla-N`). Hintoja ei näytetä. Isännät: 1 Ilmajoen kunta, 2 Grillisepät, 3 POP Pankki Lakeus, 4 Hautala Service, 5 Ideapark Seinäjoki, 6 Stark Seinäjoki, 10 Kaivinkoneurakointi Juha Ylinen, 12 Lännen Autokatsastus ja Palon Katsastus, 18 Lakka.
+Väyläisännät väylän mukaan järjestettynä logoineen, vapaat väylät (7, 8, 9, 11, 13–17) ja yhteydenotto osoitteeseen info@lakeusdiscgolf.com. Käytä logoja kansiosta `assets/img/sponsors/`. Linkitä isäntä caddiebookiin (`/caddiebook/#vayla-N`). Hintoja ei näytetä. Vanhan sivun teksti siitä, mitä väyläisäntä saa, on tiedostossa `docs/vanhat-sivut.md`. Isännät: 1 Ilmajoen kunta, 2 Grillisepät, 3 POP Pankki Lakeus, 4 Hautala Service, 5 Ideapark Seinäjoki, 6 Stark Seinäjoki, 10 Kaivinkoneurakointi Juha Ylinen, 12 Lännen Autokatsastus ja Palon Katsastus, 18 Lakka.
 
 ### 6.3 Muu vanha sisältö
 
@@ -160,7 +164,7 @@ Vaihda kaikilta sivuilta valikon linkit `#kumppanit` ja `#liity` uusiin sivuihin
 | `/uutiset/` | `/valikko/uutiset` (tehty), `/valikko/viikkokisat`, `/valikko/tapahtumat` |
 | `/palkintolaskuri/` | `/valikko/palkintolaskuri` (tehty) |
 | `/caddiebook/` | `/valikko/ratainfo` |
-| `/seura/` | `/valikko/seura`, `/valikko/seura/hallitus`, `/valikko/jäsenhakemus`, `/valikko/jäsenedut`, `/valikko/maksuohjeita` ja sen alasivut `mobilepay`, `edenred`, `epassi`, `smartum`, `/valikko/seuranmestarit`, `/valikko/lajiopastuksettyky`, `/valikko/vaatetilaukset`, `/valikko/hanke2023-2025` ja `/talkoot` |
+| `/seura/` | `/valikko/seura`, `/valikko/seura/hallitus`, `/valikko/jäsenhakemus`, `/valikko/jäsenedut`, `/valikko/maksuohjeita` ja sen alasivut `mobilepay`, `edenred`, `epassi`, `smartum`, `/valikko/seuranmestarit`, `/valikko/lajiopastuksettyky`, `/valikko/vaatetilaukset`, `/valikko/hanke2023-2025`, `/valikko/hanke2023-2025/talkoot` |
 | `/kumppanit/` | `/valikko/ratakumppanit`, `/valikko/kumppanuustoiminta` |
 | `/uutiset/` | `/valikko/kuvia` |
 
@@ -175,7 +179,7 @@ Viimeinen vaihe, vain Juhon erillisellä luvalla: `CNAME`-tiedosto, DNS-tietueet
 1. Leveydet 320, 360, 390, 768, 820, 1000, 1280, 1366 ja 1440 px sekä puhelin vaakana (844×390): ei vaakavieritystä, mikään ei leikkaudu.
 2. Selaimen konsolissa ei virheitä.
 3. Luvut ja nimet täsmäävät taulukon JSON-vastaukseen.
-4. Sivu toimii, kun `API_URL` ei vastaa. Testaa estämällä `script.google.com` selaimen kehittäjätyökaluissa.
+4. Sivu toimii, kun `API_URL` ei vastaa. Testaa estämällä `script.google.com` (kierroslaskurissa `docs.google.com`) selaimen kehittäjätyökaluissa.
 5. Näppäimistö: Tab, Enter, Esc ja nuolet toimivat, ja kohdistus näkyy.
 6. Muut sivut näyttävät samalta kuin ennen, jos muutit yhteistä CSS:ää tai skriptiä.
 7. Valikko ja alatunniste ovat samat kaikilla sivuilla.

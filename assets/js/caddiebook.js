@@ -137,7 +137,7 @@
     sign.append(picture(signPic(h).src, ""));
     sign.addEventListener("click", () => {
       const all = [...holes.values()];
-      L.openLightbox(all.map(signPic), all.indexOf(holes.get(h.vayla)), sign);
+      L.openLightbox(all.map(signPic), all.indexOf(holes.get(current)), sign);
     });
     return sign;
   }

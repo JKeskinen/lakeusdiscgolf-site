@@ -73,7 +73,10 @@
 
   function closeLightbox() {
     if (!isOpen()) return;
-    if (openerBtn) openerBtn.focus();
+    // Avannut painike on voitu rakentaa uudelleen sillä välin
+    const part = openerBtn && !openerBtn.isConnected && openerBtn.dataset.part;
+    const target = part ? document.querySelector(`[data-part="${part}"]`) : openerBtn;
+    if (target) target.focus();
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     lightboxImg.removeAttribute("src");
