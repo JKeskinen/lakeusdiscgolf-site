@@ -113,7 +113,8 @@
 
   // Kisan viimeinen päivä on mennyt (Suomen aikaa)
   function isPastComp(comp) {
-    const last = String(comp.loppu_pvm || comp.pvm || "").trim();
+    const last = String(comp.loppu_pvm || comp.pvm || "").trim()
+      .replace(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/, (_, d, m, y) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`); // käsin lisätty rivi
     if (!/^\d{4}-\d{2}-\d{2}/.test(last)) return false;
     const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" }).format(new Date());
     return last.slice(0, 10) < today;

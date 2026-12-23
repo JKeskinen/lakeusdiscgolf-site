@@ -74,8 +74,12 @@
     comps.sort((a, b) => a.start - b.start || b.end - a.end || String(a.row.kello).localeCompare(String(b.row.kello)));
     if (!comps.length) return;
     months = [];
+    const first = isoOf(comps[0].start).slice(0, 7);
+    const limit = monthEnd(addMonth(first, 23)); // enintään kaksi vuotta, jotta väärin kirjoitettu vuosi ei venytä kalenteria
+    comps = comps.filter((c) => c.end <= limit);
+    if (!comps.length) return;
     const last = isoOf(Math.max(...comps.map((c) => c.end))).slice(0, 7);
-    for (let m = isoOf(comps[0].start).slice(0, 7); m <= last && months.length < 12; m = addMonth(m, 1)) months.push(m);
+    for (let m = first; m <= last; m = addMonth(m, 1)) months.push(m);
   }
 
   const shown = () => comps.filter((c) => groupOf(c.group).on);
@@ -280,14 +284,14 @@
     const a = monthStart(month);
     const b = monthEnd(month);
     const done = new Set();
-    let count = 0;
+    const together = new Set();
     const box = L.el("div", "cal-clashes");
     GROUPS.forEach((g) =>
       list.filter((c) => c.group === g.key && c.start <= b && c.end >= a).forEach((c) => {
         done.add(c);
         const others = clashesOf(list, c).filter((o) => !done.has(o) && Math.max(o.start, c.start) <= b && Math.min(o.end, c.end) >= a);
         if (!others.length) return;
-        count++;
+        [c, ...others].forEach((o) => together.add(o));
         const item = L.el("div", "cal-clash");
         item.appendChild(compLine(c));
         item.appendChild(L.el("div", "cal-with", "samaan aikaan"));
@@ -295,8 +299,8 @@
         box.appendChild(item);
       })
     );
-    side.appendChild(L.el("p", "cal-note", count
-      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${count} ${count === 1 ? "kisa osuu" : "kisaa osuu"} samaan aikaan toisen kisan kanssa.`
+    side.appendChild(L.el("p", "cal-note", together.size
+      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${together.size} kisaa osuu samaan aikaan toisen ryhmän kisan kanssa.`
       : `Ei päällekkäisiä kisoja ${monthName(month)}ssa.`));
     side.appendChild(box);
   }
@@ -304,7 +308,7 @@
   // --- Lisää kalenteriin ---
   function calendarTimes(c) {
     const compact = (iso) => iso.replace(/-/g, "");
-    const m = String(c.row.kello || "").match(/^(\d{1,2}):(\d{2})/);
+    const m = String(c.row.kello || "").match(/^(\d{1,2})[:.](\d{2})/);
     if (c.end > c.start || !m) return { from: compact(isoOf(c.start)), to: compact(isoOf(c.end + 1)), allDay: true };
     const mins = +m[1] * 60 + +m[2] + 180; // kesto 3 h, sama oletus kuin botin kalentereissa
     const two = (n) => String(n).padStart(2, "0");
@@ -431,6 +435,8 @@
         chip.addEventListener("click", () => {
           goTo(m, sat);
           $("calTitle").scrollIntoView({ block: "center" });
+          const cell = $("calGrid").querySelector(`[data-day="${sat}"]`);
+          if (cell) cell.focus({ preventScroll: true });
         });
         days.appendChild(chip);
       }
@@ -456,10 +462,13 @@
   function render() {
     const list = shown();
     const i = months.indexOf(month);
+    const active = document.activeElement;
     $("calPrev").disabled = i <= 0;
     $("calNext").disabled = i >= months.length - 1;
     $("calTitle").textContent = `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)} ${month.slice(0, 4)}`;
     renderSeason(list);
+    // Reunakuukaudessa nuoli lukittuu: kohdistus siirtyy kuukauden painikkeeseen
+    if (active && active.disabled) $("calMonths").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     renderGrid(list);
     renderSide(list);
     renderLists(list);

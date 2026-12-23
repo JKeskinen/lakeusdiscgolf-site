@@ -47,7 +47,7 @@ Staattinen HTML, CSS ja JavaScript. Ei kehystä, ei käännösvaihetta, ei riipp
 | `assets/js/api.js` | Tietojen haku ja yhteiset apufunktiot, `window.LDG`. |
 | `assets/js/site.js` | Valikko, vierityspalkki ja `.reveal`-siirtymät. |
 | `assets/js/lightbox.js` | Kuvan ja videon suurennus: `LDG.openLightbox([{src, alt}], indeksi, painike)`, videolle `{video, alt}`. |
-| `assets/js/home.js`, `news.js`, `caddiebook.js`, `kierroslaskuri.js`, `loytokiekot.js`, `palkintolaskuri.js`, `saastolaskuri.js` | Yhden sivun oma koodi. |
+| `assets/js/home.js`, `news.js`, `caddiebook.js`, `kisat.js`, `kierroslaskuri.js`, `loytokiekot.js`, `palkintolaskuri.js`, `saastolaskuri.js` | Yhden sivun oma koodi. |
 | `data/vaylat.json` | Väylien varatiedot, jotka näkyvät heti ja myös ilman taulukkoa. |
 | `data/uutiset-arkisto.json` | 25 vanhaa uutista vuosilta 2022–2026. |
 | `docs/vanhat-sivut.md` | Vanhan sivuston tekstit lähteeksi uusille sivuille. |
@@ -97,7 +97,7 @@ Vaalea, ilmava ja eloisa pohjoismainen ilme. Ei tumma eikä yleinen mallipohja. 
 
 ## 5. Valmiit sivut
 
-`/`, `/uutiset/`, `/caddiebook/`, `/kierroslaskuri/`, `/loytokiekot/`, `/palkintolaskuri/`, `/saastolaskuri/`.
+`/`, `/uutiset/`, `/caddiebook/`, `/kisat/`, `/kierroslaskuri/`, `/loytokiekot/`, `/palkintolaskuri/`, `/saastolaskuri/`.
 
 ### Caddiebook
 
@@ -107,6 +107,12 @@ Vaalea, ilmava ja eloisa pohjoismainen ilme. Ei tumma eikä yleinen mallipohja. 
 - `assets/img/caddiebook/vayla_N_isanta.jpg` = Geminin tekemä opaste, jossa isännän logo on "mainos tähän" -ruudussa. `vayla_N.jpg` = sama opaste ilman logoa. Väylän 1 vihreä oli Geminin kuvassa vääristynyt, joten siihen siirrettiin logo oikean väriseen opasteeseen.
 - Isännät ja logot ovat `caddiebook.js`-tiedoston taulukossa `HOST_ART`. Jos isännän nimi taulukossa muuttuu, sivu näyttää tyhjän opasteen, jotta väärä logo ei jää näkyviin. Uusi isäntä vaatii siis neljä asiaa: nimi taulukkoon, uusi `vayla_N_isanta.jpg` (576×820, logo ruutuun x 29–249, y 663–789), logo kansioon `assets/img/sponsors/` ja rivi `HOST_ART`-taulukkoon. Päivitä samalla etusivun kumppanilogot ja `data/vaylat.json`.
 - Taulukon `kuvaus_2027` ja mockupin väyläkuvaukset jätettiin pois, koska osa on keskeneräisiä suunnitelmia ja osa Geminin keksimää tekstiä. Kysy Juholta oikeat tekstit, jos kuvaukset halutaan.
+
+### Kisakalenteri
+
+- `/kisat/` näyttää taulukon `Kisat`-välilehden kisat neljässä ryhmässä: `koti`, `pdga`, `viikkarit` (oletuksena pois) ja `isot`. Päivä merkitään päällekkäiseksi, kun sille osuu kisa vähintään kahdesta valitusta ryhmästä.
+- Kisa ilman tarkkaa päivää (esim. "Elokuussa") näkyy vain osiossa Ajankohta avoin.
+- Seurojen kisavaraukset ovat erillisessä taulukossa eivätkä kuulu tälle sivulle.
 
 ### Laskurit
 
@@ -161,7 +167,8 @@ Vaihda kaikilta sivuilta valikon linkit `#kumppanit` ja `#liity` uusiin sivuihin
 | Uusi sivu | Vanhat osoitteet |
 |---|---|
 | `/` | `/etusivu` (tehty) |
-| `/uutiset/` | `/valikko/uutiset` (tehty), `/valikko/viikkokisat`, `/valikko/tapahtumat` |
+| `/uutiset/` | `/valikko/uutiset` (tehty) |
+| `/kisat/` | `/valikko/viikkokisat`, `/valikko/tapahtumat` (tehty) |
 | `/palkintolaskuri/` | `/valikko/palkintolaskuri` (tehty) |
 | `/caddiebook/` | `/valikko/ratainfo` |
 | `/seura/` | `/valikko/seura`, `/valikko/seura/hallitus`, `/valikko/jäsenhakemus`, `/valikko/jäsenedut`, `/valikko/maksuohjeita` ja sen alasivut `mobilepay`, `edenred`, `epassi`, `smartum`, `/valikko/seuranmestarit`, `/valikko/lajiopastuksettyky`, `/valikko/vaatetilaukset`, `/valikko/hanke2023-2025`, `/valikko/hanke2023-2025/talkoot` |
