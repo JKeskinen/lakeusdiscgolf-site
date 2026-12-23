@@ -454,10 +454,8 @@ section.alt-bg {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 .hero-badge img {
-  /* Kuvatiedostossa on logon ympärillä leveät tyhjät reunat, jotka jäävät näkyvän alueen ulkopuolelle */
-  width: 160px;
-  height: 42px;
-  object-fit: cover;
+  width: 220px;
+  height: auto;
   flex-shrink: 0;
   display: block;
 }
