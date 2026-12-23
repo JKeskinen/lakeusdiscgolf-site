@@ -148,7 +148,7 @@
     months.forEach((m) => {
       const name = monthName(m).slice(0, -3);
       const btn = L.el("button", "", name[0]);
-      btn.appendChild(L.el("span", months.length > 6 ? "cal-rest" : "", name.slice(1)));
+      if (months.length <= 12) btn.appendChild(L.el("span", months.length > 6 ? "cal-rest" : "", name.slice(1)));
       btn.type = "button";
       btn.style.width = pct(monthEnd(m) - monthStart(m) + 1);
       btn.setAttribute("aria-label", `${monthName(m)} ${m.slice(0, 4)}`);
@@ -251,7 +251,7 @@
       const today = onDay(list, no);
       const name = DAY_NAMES[weekday(no)];
       side.appendChild(L.el("h2", "", `${name[0].toUpperCase()}${name.slice(1)} ${shortDay(selectedDay)}`));
-      if (!today.length) side.appendChild(L.el("p", "cal-note", "Ei kisoja."));
+      if (!today.length) side.appendChild(L.el("p", "cal-note", GROUPS.every((g) => g.on) ? "Ei kisoja." : "Ei valittujen ryhmien kisoja."));
       today.forEach((c) => side.appendChild(compLine(c)));
       const back = L.el("button", "btn-soft cal-back", "Näytä seuraavat kisat");
       back.type = "button";
@@ -386,7 +386,7 @@
     $("calListTitle").textContent = `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}n kisat`;
     const box = $("calList");
     L.clearNode(box);
-    if (!inMonth.length) box.appendChild(L.el("p", "empty-note", "Ei kisoja tässä kuussa."));
+    if (!inMonth.length) box.appendChild(L.el("p", "empty-note", GROUPS.every((g) => g.on) ? "Ei kisoja tässä kuussa." : "Ei valittujen ryhmien kisoja tässä kuussa."));
     inMonth.forEach((c) => box.appendChild(compRow(c.row, c)));
   }
 
