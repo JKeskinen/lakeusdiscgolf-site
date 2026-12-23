@@ -6,10 +6,19 @@
   // Järjestys = kumpi kisa nostetaan päällekkäisyyden otsikoksi (oma kisa ensin)
   const GROUPS = [
     { key: "koti", name: "Ahonkylä", on: true },
+    { key: "varaus", name: "Seurojen varaukset", on: true },
     { key: "pdga", name: "PDGA lähialueella", on: true },
     { key: "viikkarit", name: "Lähialueen viikkarit", on: false },
     { key: "isot", name: "Isot kisat", on: true },
   ];
+  // Botin päivittämät julkiset Google-kalenterit (bottirepo: asetukset.env, GOOGLE_CALENDARS)
+  const CALENDARS = {
+    koti: "c_1124750c4323547a81096fd4173861d50010e3fb24b3a38e3333b42c54fa5963@group.calendar.google.com",
+    pdga: "c_0590918933ea2f54add7f61a32fdb1c22d5bf24691de9feface42347caba016c@group.calendar.google.com",
+    viikkarit: "c_29c7e0d537f411e9a26c1dcfa26231cc4692e626d797ec3a678982749fe2d298@group.calendar.google.com",
+    isot: "c_0b8537e98152989b081d3bfb9632344aa60efaa9fe277b8ccd9f5f3c40efebd2@group.calendar.google.com",
+  };
+  const STATUSES = ["suunniteltu", "haettu", "hyväksytty"];
   const MONTHS = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"];
   const DAY_NAMES = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"];
   const DAY_MS = 86400000;
@@ -61,7 +70,8 @@
         return;
       }
       const end = isoDate(k.loppu_pvm);
-      comps.push({ row: k, group, start: dayNo(start), end: Math.max(dayNo(start), end ? dayNo(end) : 0), startIso: start });
+      const status = String(k.status || "").trim().toLowerCase();
+      comps.push({ row: k, group, status: STATUSES.includes(status) ? status : "", start: dayNo(start), end: Math.max(dayNo(start), end ? dayNo(end) : 0), startIso: start });
     });
     comps.sort((a, b) => a.start - b.start || b.end - a.end || String(a.row.kello).localeCompare(String(b.row.kello)));
     if (!comps.length) return;
@@ -72,8 +82,11 @@
 
   const shown = () => comps.filter((c) => groupOf(c.group).on);
   const onDay = (list, no) => list.filter((c) => c.start <= no && no <= c.end);
-  const isClashDay = (list, no) => new Set(onDay(list, no).map((c) => c.group)).size > 1;
-  const clashesOf = (list, c) => list.filter((o) => o.group !== c.group && o.start <= c.end && c.start <= o.end);
+  // Eri ryhmien kisat ovat päällekkäin, samoin kahden eri seuran varaukset
+  const differs = (a, b) => a.group !== b.group || (a.group === "varaus" && a.row.jarjestaja !== b.row.jarjestaja);
+  const isClashDay = (list, no) => onDay(list, no).some((c, i, day) => day.slice(i + 1).some((o) => differs(c, o)));
+  const clashesOf = (list, c) => list.filter((o) => o !== c && differs(o, c) && o.start <= c.end && c.start <= o.end);
+  const statusClass = (c) => (c.status ? ` s-${STATUSES.indexOf(c.status)}` : "");
 
   // --- Osat ---
   function dateText(c) {
@@ -81,7 +94,7 @@
   }
 
   function compLine(c) {
-    const line = L.el("div", `cal-line g-${c.group}`);
+    const line = L.el("div", `cal-line g-${c.group}${statusClass(c)}`);
     const safe = L.isPlannedComp(c.row) ? "" : L.safeHttpsUrl(c.row.metrix_url);
     const name = L.el(safe ? "a" : "strong", "cal-line-name", c.row.nimi || "Kilpailu");
     if (safe) {
@@ -91,7 +104,7 @@
     }
     line.appendChild(name);
     const time = c.end === c.start && c.row.kello ? ` klo ${c.row.kello}` : "";
-    line.appendChild(L.el("span", "cal-line-meta", [dateText(c) + time, c.row.rata].filter(Boolean).join(", ")));
+    line.appendChild(L.el("span", "cal-line-meta", [dateText(c) + time, c.row.jarjestaja, c.row.rata, c.status].filter(Boolean).join(", ")));
     return line;
   }
 
@@ -100,6 +113,7 @@
     L.clearNode(box);
     GROUPS.forEach((g) => {
       const count = comps.filter((c) => c.group === g.key).length;
+      if (g.key === "varaus" && !count) return;
       const btn = L.el("button", `cal-group g-${g.key}`);
       btn.type = "button";
       btn.setAttribute("aria-pressed", String(g.on));
@@ -112,6 +126,32 @@
         render();
       });
       box.appendChild(btn);
+    });
+    const used = STATUSES.filter((s) => comps.some((c) => c.status === s));
+    const key = $("calStatuses");
+    L.clearNode(key);
+    key.hidden = !used.length;
+    if (used.length) key.appendChild(L.el("span", "", "Varauksen status:"));
+    used.forEach((s) => {
+      const item = L.el("span", `cal-tag g-varaus s-${STATUSES.indexOf(s)}`);
+      item.append(L.el("span", "cal-swatch"), s);
+      key.appendChild(item);
+    });
+  }
+
+  function renderSubscribe() {
+    const box = $("calSubscribe");
+    L.clearNode(box);
+    GROUPS.forEach((g) => {
+      if (!CALENDARS[g.key] && !comps.some((c) => c.group === g.key)) return;
+      const a = L.el(CALENDARS[g.key] ? "a" : "span", `cal-group g-${g.key}`);
+      a.append(L.el("span", "cal-swatch"), L.el("span", "", CALENDARS[g.key] ? `${g.name} ↗` : `${g.name} (kalenteri luodaan)`));
+      if (CALENDARS[g.key]) {
+        a.href = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CALENDARS[g.key])}&ctz=Europe%2FHelsinki`;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      box.appendChild(a);
     });
   }
 
@@ -149,7 +189,7 @@
     GROUPS.filter((g) => g.on).forEach((g) => {
       const lane = L.el("div", `cal-lane g-${g.key}`);
       list.filter((c) => c.group === g.key).forEach((c) => {
-        const mark = L.el("i");
+        const mark = L.el("i", statusClass(c).trim());
         mark.style.left = pct(c.start - first);
         mark.style.width = pct(c.end - c.start + 1);
         lane.appendChild(mark);
@@ -203,7 +243,7 @@
             for (let d = from; d <= to; d++) more[d]++;
             return;
           }
-          const bar = L.el("span", `cal-bar g-${c.group}`, c.row.nimi || "Kilpailu");
+          const bar = L.el("span", `cal-bar g-${c.group}${statusClass(c)}`, c.row.nimi || "Kilpailu");
           if (c.start < mon) bar.classList.add("from-prev");
           if (c.end > mon + 6) bar.classList.add("to-next");
           bar.style.gridColumn = `${from + 2} / ${to + 3}`;
@@ -236,7 +276,7 @@
       side.appendChild(L.el("h2", "", `${name[0].toUpperCase()}${name.slice(1)} ${shortDay(selectedDay)}`));
       side.appendChild(L.el("p", "cal-note", !today.length
         ? "Ei valittujen ryhmien kisoja. Päivä on vapaa."
-        : isClashDay(list, no) ? "Samana päivänä on kisoja eri ryhmistä." : "Ei päällekkäisyyttä valittujen ryhmien kesken."));
+        : isClashDay(list, no) ? "Samana päivänä on päällekkäisiä kisoja." : "Ei päällekkäisyyttä valittujen ryhmien kesken."));
       today.forEach((c) => side.appendChild(compLine(c)));
       const back = L.el("button", "btn-soft cal-back", "Näytä koko kuukausi");
       back.type = "button";
@@ -251,7 +291,7 @@
       return;
     }
     side.appendChild(L.el("h2", "", "Päällekkäin"));
-    if (GROUPS.filter((g) => g.on).length < 2) {
+    if (GROUPS.filter((g) => g.on).length < 2 && !groupOf("varaus").on) {
       side.appendChild(L.el("p", "cal-note", "Valitse vähintään kaksi ryhmää, niin näet päällekkäiset kisat."));
       return;
     }
@@ -274,7 +314,7 @@
       })
     );
     side.appendChild(L.el("p", "cal-note", count
-      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${count} ${count === 1 ? "kisa osuu" : "kisaa osuu"} samaan aikaan toisen ryhmän kisan kanssa.`
+      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${count} ${count === 1 ? "kisa osuu" : "kisaa osuu"} samaan aikaan toisen kisan kanssa.`
       : `Ei päällekkäisiä kisoja ${monthName(month)}ssa.`));
     side.appendChild(box);
   }
@@ -354,7 +394,9 @@
     const tag = L.el("span", `cal-tag g-${key}`);
     tag.append(L.el("span", "cal-swatch"), groupOf(key).name);
     meta.appendChild(tag);
+    if (k.jarjestaja) meta.appendChild(L.el("span", "", String(k.jarjestaja)));
     if (k.rata) meta.appendChild(L.el("span", "", String(k.rata)));
+    if (c && c.status) meta.appendChild(L.el("span", `cal-status g-varaus s-${STATUSES.indexOf(c.status)}`, c.status));
     const planned = L.isPlannedComp(k);
     if (!planned && k.ilmoittautuneet !== "" && k.ilmoittautuneet !== undefined && k.ilmoittautuneet !== null) {
       meta.appendChild(L.el("span", "", `Ilmoittautuneita: ${k.ilmoittautuneet}${k.maksimi ? ` / ${k.maksimi}` : ""}`));
@@ -443,6 +485,7 @@
   function show(rows, startMonth) {
     readComps(rows);
     renderGroups();
+    renderSubscribe();
     const empty = !comps.length;
     $("calStatus").hidden = !empty;
     $("calView").hidden = empty;

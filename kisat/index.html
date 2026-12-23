@@ -44,13 +44,14 @@
     <section class="page-hero cal-hero">
       <div class="wrap">
         <h1>Kisakalenteri</h1>
-        <p class="lead">Valitse ryhmät, joita haluat verrata. Kalenteri merkitsee päivät, joille osuu kisa kahdesta tai useammasta valitusta ryhmästä.</p>
+        <p class="lead">Valitse ryhmät, joita haluat verrata. Kalenteri merkitsee päivät, joille osuu kisa kahdesta ryhmästä tai kahden seuran varaus.</p>
       </div>
     </section>
 
     <section class="compact">
       <div class="wrap">
         <div class="cal-groups" id="calGroups" role="group" aria-label="Näytettävät kisaryhmät"></div>
+        <p class="cal-statuses" id="calStatuses" hidden></p>
         <p class="empty-note" id="calStatus" role="status">Ladataan kisoja…</p>
 
         <div id="calView" hidden>
@@ -83,6 +84,10 @@
           <h2 class="section-title cal-sub">Vapaat viikonloput</h2>
           <p class="cal-note">Viikonloput, joille ei osu yhtään valittujen ryhmien tiedossa olevaa kisaa.</p>
           <div class="cal-free" id="calFree"></div>
+
+          <h2 class="section-title cal-sub">Tilaa omaan kalenteriin</h2>
+          <p class="cal-note">Tilattu kalenteri päivittyy itsestään. Avaa ryhmä ja valitse oikeasta alakulmasta + Google-kalenteri.</p>
+          <div class="cal-groups" id="calSubscribe"></div>
         </div>
       </div>
     </section>

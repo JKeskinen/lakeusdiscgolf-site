@@ -2501,9 +2501,12 @@ button[hidden] {
   --g-viikkarit-bg: #EEE8DA;
   --g-isot: #E6A800;
   --g-isot-bg: #FBEBB9;
+  --g-varaus: #7A4B9A;
+  --g-varaus-bg: #EBE0F3;
   --clash: #C2402F;
 }
 .g-koti { --g: var(--g-koti); --g-bg: var(--g-koti-bg); }
+.g-varaus { --g: var(--g-varaus); --g-bg: var(--g-varaus-bg); }
 .g-pdga { --g: var(--g-pdga); --g-bg: var(--g-pdga-bg); }
 .g-viikkarit { --g: var(--g-viikkarit); --g-bg: var(--g-viikkarit-bg); }
 .g-isot { --g: var(--g-isot); --g-bg: var(--g-isot-bg); }
@@ -2568,6 +2571,39 @@ button[hidden] {
   background: none;
   box-shadow: inset 0 0 0 2px var(--g);
 }
+/* Varauksen status: suunniteltu = katkoviiva, haettu = raidat, hyväksytty = täysi väri */
+.cal-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cal-statuses[hidden] {
+  display: none;
+}
+.s-0 .cal-swatch,
+.cal-lane i.s-0 {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--g);
+}
+.s-1 .cal-swatch,
+.cal-lane i.s-1 {
+  background: repeating-linear-gradient(135deg, var(--g) 0 2px, #FFFFFF 2px 4px);
+  box-shadow: inset 0 0 0 1.5px var(--g);
+}
+.cal-status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--g);
+  color: #573070;
+  font-weight: 600;
+}
+.cal-status.s-0 { border-style: dashed; }
+.cal-status.s-1 { background: repeating-linear-gradient(135deg, var(--g-bg) 0 5px, #FFFFFF 5px 10px); }
+.cal-status.s-2 { background: var(--g); color: #FFFFFF; }
+.cal-line.s-0 { border-left-style: dashed; }
 .cal-count {
   font-weight: 500;
   color: var(--muted);
@@ -2741,6 +2777,18 @@ button[hidden] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.cal-bar.s-0 {
+  background: var(--surface);
+  border: 1.5px dashed var(--g);
+  line-height: 17px;
+}
+.cal-bar.s-1 {
+  background: repeating-linear-gradient(135deg, var(--g-bg) 0 6px, #FFFFFF 6px 12px);
+}
+.cal-bar.s-2 {
+  background: var(--g);
+  color: #FFFFFF;
 }
 .cal-bar.from-prev {
   margin-left: 0;
@@ -2932,6 +2980,14 @@ a.cal-line-name:hover {
     background: var(--g);
     font-size: 0;
     line-height: 6px;
+  }
+  .cal-bar.s-0 {
+    background: var(--surface);
+    border: 1.5px solid var(--g);
+  }
+  .cal-bar.s-1 {
+    background: repeating-linear-gradient(135deg, var(--g) 0 3px, #FFFFFF 3px 6px);
+    box-shadow: inset 0 0 0 1px var(--g);
   }
   .cal-more {
     font-size: 10px;
