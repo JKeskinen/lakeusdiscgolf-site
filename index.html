@@ -14,6 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
   <body>
@@ -66,7 +67,7 @@
       <!-- Hero -->
       <section class="hero-section">
         <div class="wrap">
-          <div class="hero-top">
+          <div class="hero-top" data-pop>
             <div>
               <span class="eyebrow">Ilmajoki · Ahonkylä Disc Golf</span>
               <h1>Frisbeegolfia Pohjanmaan sydämessä.</h1>
@@ -86,7 +87,7 @@
             </div>
           </div>
 
-          <div class="hero-visual">
+          <div class="hero-visual reveal">
             <img
               src="./assets/img/hero-ahonkyla.jpg"
               alt="Ahonkylä Disc Golf -rata Ilmajoella"
@@ -106,7 +107,7 @@
           </div>
 
           <!-- Live Status Strip (hydrates from LakeusSiteData v2.0 API) -->
-          <div class="status-grid" aria-label="Radan ajantasainen tilanne">
+          <div class="status-grid" data-pop aria-label="Radan ajantasainen tilanne">
             <div class="status-card">
               <div class="status-label">
                 <span>Kotiradan tila</span>
@@ -162,8 +163,8 @@
 
       <!-- Latest News & Weekly Reports (3-4 newest) -->
       <section class="alt-bg" id="uutiset">
-        <div class="wrap reveal">
-          <div class="section-head">
+        <div class="wrap">
+          <div class="section-head reveal">
             <div>
               <span class="eyebrow">Ajankohtaista</span>
               <h2 class="section-title">
@@ -175,7 +176,7 @@
             >
           </div>
 
-          <div class="news-grid" id="homeNewsGrid">
+          <div class="news-grid" data-pop id="homeNewsGrid">
             <!-- Perussisältö näkyy heti ennen rajapinnan vastausta -->
             <article class="card news-card">
               <div class="news-card-meta">
@@ -218,8 +219,8 @@
 
       <!-- Upcoming Competitions -->
       <section id="kisat">
-        <div class="wrap reveal">
-          <div class="section-head">
+        <div class="wrap">
+          <div class="section-head reveal">
             <div>
               <span class="eyebrow">Kilpailukalenteri</span>
               <h2 class="section-title">Tulevat kilpailut</h2>
@@ -238,7 +239,7 @@
           </div>
 
           <div
-            class="filter-bar"
+            class="filter-bar reveal"
             id="compFilters"
             role="group"
             aria-label="Suodata kilpailuryhmän mukaan"
@@ -285,7 +286,7 @@
             </button>
           </div>
 
-          <div class="comp-list" id="compList">
+          <div class="comp-list" data-pop id="compList">
             <div class="comp-row">
               <div>
                 <div class="comp-date">4.5.2027</div>
@@ -313,8 +314,8 @@
 
       <!-- Visitors Summary -->
       <section class="alt-bg" id="kavijat">
-        <div class="wrap reveal">
-          <div class="section-head">
+        <div class="wrap">
+          <div class="section-head reveal">
             <div>
               <span class="eyebrow">Kävijäseuranta</span>
               <h2 class="section-title">Ahonkylän kierrosmäärät</h2>
@@ -327,7 +328,7 @@
             >
           </div>
 
-          <div class="kpi-grid" id="visitorKpis">
+          <div class="kpi-grid" id="visitorKpis" data-pop data-count>
             <div class="kpi-card record">
               <div class="kpi-num">9 222</div>
               <div class="kpi-label">Vuosi 2026</div>
@@ -346,7 +347,7 @@
             </div>
           </div>
 
-          <div class="chart-card" id="visitorChart" hidden>
+          <div class="chart-card reveal" id="visitorChart" hidden>
             <div
               class="status-label"
               style="margin-bottom: 10px; flex-wrap: wrap; gap: 8px"
@@ -368,8 +369,8 @@
 
       <!-- Course Sponsors (original logos untouched) -->
       <section id="kumppanit">
-        <div class="wrap reveal">
-          <div class="section-head">
+        <div class="wrap">
+          <div class="section-head reveal">
             <div>
               <span class="eyebrow">Väyläisännät</span>
               <h2 class="section-title">Radan mahdollistajat</h2>
@@ -383,7 +384,7 @@
             >
           </div>
 
-          <div class="sponsor-grid">
+          <div class="sponsor-grid" data-pop>
             <div class="sponsor-tile">
               <img
                 src="./assets/img/sponsors/s_1_ilmajoki.png"
@@ -470,8 +471,8 @@
 
       <!-- Join Membership Callout -->
       <section class="compact" id="liity">
-        <div class="wrap reveal">
-          <div class="join-band">
+        <div class="wrap">
+          <div class="join-band reveal">
             <div>
               <span class="eyebrow" style="color: var(--sun)"
                 >Lakeus Disc Golf ry · Kausi 2027</span
@@ -575,7 +576,7 @@
     </footer>
 
     <script src="./assets/js/api.js" defer></script>
-    <script src="./assets/js/site.js" defer></script>
+    <script src="./assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
     <script src="./assets/js/home.js" defer></script>
   </body>
 </html>

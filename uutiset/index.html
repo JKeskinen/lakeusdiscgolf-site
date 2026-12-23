@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -18,7 +19,6 @@
       <a class="brand-link" href="../" aria-label="Lakeus Disc Golf ry — Etusivu">
         <img src="../assets/img/lakeus-logo-black.png" alt="Lakeus Disc Golf logo">
         <span class="brand-meta">
-          <span class="brand-name">Lakeus Disc Golf</span>
           <span class="brand-sub">Ilmajoki · Ahonkylä</span>
         </span>
       </a>
@@ -43,7 +43,7 @@
 
   <main>
     <section class="page-hero">
-      <div class="wrap">
+      <div class="wrap" data-pop>
         <span class="eyebrow">Lakeus Disc Golf ry · Ilmajoki</span>
         <h1>Uutiset ja viikkokisaraportit</h1>
         <p class="lead">Seuran ajankohtaiset tiedotteet, Ahonkylän viikkokisojen tulokset luokkakohtaisine palkintopalleineen sekä koko uutisarkisto vuodesta 2022 alkaen.</p>
@@ -52,7 +52,7 @@
 
     <section class="compact">
       <div class="wrap">
-        <div class="archive-controls">
+        <div class="archive-controls reveal">
           <div class="filter-bar" id="newsTypeFilters" style="margin-bottom: 0;" role="group" aria-label="Suodata julkaisutyypin mukaan">
             <button class="filter-btn active" type="button" data-type="all" aria-pressed="true">Kaikki</button>
             <button class="filter-btn" type="button" data-type="uutinen" aria-pressed="false">Uutiset</button>
@@ -71,7 +71,7 @@
           </div>
         </div>
 
-        <div class="article-list" id="articleList" aria-live="polite">
+        <div class="article-list" data-pop id="articleList" aria-live="polite">
           <div class="empty-note">Ladataan uutisia ja raportteja…</div>
         </div>
       </div>
@@ -115,7 +115,7 @@
   </footer>
 
   <script src="../assets/js/api.js" defer></script>
-  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="../assets/js/lightbox.js" defer></script>
   <script src="../assets/js/news.js" defer></script>
 </body>

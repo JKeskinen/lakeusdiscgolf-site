@@ -149,12 +149,6 @@ select:focus-visible {
   flex-direction: column;
   line-height: 1.15;
 }
-.brand-name {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--pine);
-}
 .brand-sub {
   font-size: 11px;
   font-weight: 600;
@@ -273,9 +267,6 @@ select:focus-visible {
   }
   .brand-link img {
     height: 36px;
-  }
-  .brand-name {
-    font-size: 16px;
   }
   .brand-sub {
     font-size: 10px;
@@ -409,6 +400,7 @@ section.alt-bg {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
+  overflow: clip; /* hidden estäisi pääkuvan vieritysanimaation */
   box-shadow: 0 24px 60px rgba(23, 51, 38, 0.14);
   aspect-ratio: 16 / 9;
   max-height: 540px;
@@ -1842,15 +1834,69 @@ button[hidden] {
   color: rgba(244, 247, 245, 0.65);
 }
 
-/* Scroll Reveal */
-.reveal {
+/* Esiintulo vierittäessä (site.js). Ilman JavaScriptiä kaikki näkyy heti. */
+.js .reveal:not(.visible):not(:focus-within),
+.js [data-pop] > :not(.visible):not(.settled):not(:focus-within) {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.js .reveal.visible,
+.js [data-pop] > .visible {
+  animation: pop-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0ms) backwards;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.012);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.js .chart-card.visible .bar-fill {
+  transform-origin: bottom;
+  animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--i, 0) * 35ms) backwards;
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.sponsor-tile,
+.status-card,
+.kpi-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.sponsor-tile:hover,
+.status-card:hover,
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+/* Pääkuva lähenee hieman vierittäessä (selaimet, jotka tukevat vieritysanimaatiota) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-visual > img {
+      animation: hero-zoom linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes hero-zoom {
+  to {
+    scale: 1.12;
+  }
+}
+@media print {
+  .js .reveal,
+  .js [data-pop] > * {
+    opacity: 1 !important;
+  }
 }
 
 /* Accessibility: Reduced Motion */
@@ -1861,12 +1907,22 @@ button[hidden] {
   .scroll-progress {
     transition: none;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .js .reveal.visible,
+  .js [data-pop] > .visible,
+  .js .chart-card.visible .bar-fill {
+    animation: none;
+  }
+  .js .reveal:not(.visible),
+  .js [data-pop] > :not(.visible) {
+    opacity: 1 !important;
   }
   .card,
+  .sponsor-tile,
+  .sponsor-tile:hover,
+  .status-card,
+  .status-card:hover,
+  .kpi-card,
+  .kpi-card:hover,
   .btn-main,
   .btn-soft,
   .nav-cta,

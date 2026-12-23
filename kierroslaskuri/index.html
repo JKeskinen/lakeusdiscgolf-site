@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -18,7 +19,6 @@
       <a class="brand-link" href="../" aria-label="Lakeus Disc Golf ry — Etusivu">
         <img src="../assets/img/lakeus-logo-black.png" alt="Lakeus Disc Golf logo">
         <span class="brand-meta">
-          <span class="brand-name">Lakeus Disc Golf</span>
           <span class="brand-sub">Ilmajoki · Ahonkylä</span>
         </span>
       </a>
@@ -43,7 +43,7 @@
 
   <main>
     <section class="page-hero">
-      <div class="wrap">
+      <div class="wrap" data-pop>
         <span class="eyebrow">Ahonkylä Disc Golf · Ilmajoki</span>
         <h1>Kierroslaskuri</h1>
         <p class="lead">Ahonkylän radan kävijät. Luvut tulevat radan kävijälaskurista ja päivittyvät automaattisesti.</p>
@@ -52,7 +52,7 @@
 
     <section class="compact">
       <div class="wrap">
-        <div class="calc-bar">
+        <div class="calc-bar reveal">
           <div class="filter-bar" id="rangeButtons" role="group" aria-label="Aikaväli">
             <button class="filter-btn" type="button" data-range="viikko">Viikko</button>
             <button class="filter-btn" type="button" data-range="kuukausi">Kuukausi</button>
@@ -73,25 +73,25 @@
 
         <div class="empty-note" id="visitorStatus">Ladataan kävijätietoja…</div>
         <div id="visitorView" hidden>
-          <div class="kpi-grid" id="rangeKpis"></div>
-          <div class="chart-card">
+          <div class="kpi-grid" id="rangeKpis" data-pop></div>
+          <div class="chart-card reveal">
             <h2 class="chart-title" id="mainChartTitle"></h2>
             <div id="mainChart"></div>
           </div>
           <div class="chart-pair">
-            <div class="chart-card">
+            <div class="chart-card reveal">
               <h2 class="chart-title">Kellonajat</h2>
               <p class="chart-note">Kävijöitä keskimäärin tunnissa</p>
               <div id="hourChart"></div>
             </div>
-            <div class="chart-card">
+            <div class="chart-card reveal">
               <h2 class="chart-title">Viikonpäivät</h2>
               <p class="chart-note">Kävijöitä keskimäärin päivässä</p>
               <div id="weekdayChart"></div>
             </div>
           </div>
           <h2 class="section-title calc-sub">Ennätykset</h2>
-          <div class="kpi-grid" id="recordKpis"></div>
+          <div class="kpi-grid" id="recordKpis" data-pop></div>
           <p class="chart-note" id="visitorSource"></p>
         </div>
       </div>
@@ -135,7 +135,7 @@
   </footer>
 
   <script src="../assets/js/api.js" defer></script>
-  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="../assets/js/kierroslaskuri.js" defer></script>
 </body>
 </html>

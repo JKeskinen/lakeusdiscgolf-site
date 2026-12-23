@@ -268,7 +268,7 @@
       const weekNo = (w) => String(w.label || "").replace(/^\s*(vko|vk|v)\.?\s*/i, "");
       setText("visitorWeeks", `(vko ${weekNo(weeks[0])}–${weekNo(weeks[weeks.length - 1])})`);
       const maxVal = Math.max(...weeks.map((w) => Number(w.kavijat) || 0), 1);
-      weeks.forEach((w) => {
+      weeks.forEach((w, i) => {
         const val = Number(w.kavijat) || 0;
         const pct = Math.max(4, Math.round((val / maxVal) * 100));
         const isRec = String(w.ennatys).toUpperCase() === "TRUE";
@@ -277,6 +277,7 @@
         col.appendChild(L.el("span", "bar-val", L.formatNumberFi(val)));
         const fill = L.el("div", isRec ? "bar-fill record" : "bar-fill");
         fill.style.height = `calc((100% - 48px) * ${pct / 100})`; // 48 px = luku ja viikon numero
+        fill.style.setProperty("--i", i); // pylväät kasvavat vuorotellen
         fill.setAttribute("title", `${w.label}: ${L.formatNumberFi(val)} kävijää`);
         col.appendChild(fill);
         col.appendChild(L.el("span", "bar-lbl", weekNo(w)));
