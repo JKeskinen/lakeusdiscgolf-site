@@ -18,7 +18,6 @@
       <a class="brand-link" href="../" aria-label="Lakeus Disc Golf ry — Etusivu">
         <img src="../assets/img/lakeus-logo-black.png" alt="Lakeus Disc Golf logo">
         <span class="brand-meta">
-          <span class="brand-name">Lakeus Disc Golf</span>
           <span class="brand-sub">Ilmajoki · Ahonkylä</span>
         </span>
       </a>
@@ -74,24 +73,24 @@
         <div class="empty-note" id="visitorStatus">Ladataan kävijätietoja…</div>
         <div id="visitorView" hidden>
           <div class="kpi-grid" id="rangeKpis"></div>
-          <div class="chart-card">
+          <div class="chart-card reveal">
             <h2 class="chart-title" id="mainChartTitle"></h2>
             <div id="mainChart"></div>
           </div>
           <div class="chart-pair">
-            <div class="chart-card">
+            <div class="chart-card reveal">
               <h2 class="chart-title">Kellonajat</h2>
               <p class="chart-note">Kävijöitä keskimäärin tunnissa</p>
               <div id="hourChart"></div>
             </div>
-            <div class="chart-card">
+            <div class="chart-card reveal">
               <h2 class="chart-title">Viikonpäivät</h2>
               <p class="chart-note">Kävijöitä keskimäärin päivässä</p>
               <div id="weekdayChart"></div>
             </div>
           </div>
           <h2 class="section-title calc-sub">Ennätykset</h2>
-          <div class="kpi-grid" id="recordKpis"></div>
+          <div class="kpi-grid" id="recordKpis" data-pop></div>
           <p class="chart-note" id="visitorSource"></p>
         </div>
       </div>
