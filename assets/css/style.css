@@ -1864,6 +1864,31 @@ button[hidden] {
   font-weight: 700;
   cursor: pointer;
 }
+/* Nuolet eivät saa peittää kuvaa: leveällä näytöllä kuvan sivuilla, kapealla sen alla */
+.lightbox.has-nav img {
+  max-width: calc(100vw - 150px);
+}
+@media (max-width: 780px) {
+  .lightbox.has-nav {
+    padding: 72px 12px 84px;
+  }
+  .lightbox.has-nav img {
+    max-width: 92vw;
+    max-height: calc(100vh - 216px);
+    max-height: calc(100dvh - 216px);
+  }
+  .lightbox-nav {
+    top: auto;
+    bottom: 22px;
+    transform: none;
+  }
+  .lightbox-nav.prev {
+    left: calc(50% - 62px);
+  }
+  .lightbox-nav.next {
+    right: calc(50% - 62px);
+  }
+}
 
 /* Empty / Info Notice */
 .empty-note {
