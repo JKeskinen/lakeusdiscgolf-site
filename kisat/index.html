@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kisakalenteri — Lakeus Disc Golf ry</title>
+  <meta name="description" content="Ahonkylän, lähialueen ja koko Suomen isot frisbeegolfkisat samassa kalenterissa. Näet heti, mitkä kisat osuvat samalle päivälle.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="nav-wrap" id="navWrap">
+    <div class="nav-inner">
+      <a class="brand-link" href="../" aria-label="Lakeus Disc Golf ry — Etusivu">
+        <img src="../assets/img/lakeus-logo-black.png" alt="Lakeus Disc Golf logo">
+        <span class="brand-meta">
+          <span class="brand-sub">Ilmajoki · Ahonkylä</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Päävalikko">
+        <a href="../">Etusivu</a>
+        <a href="../uutiset/">Uutiset</a>
+        <a href="../caddiebook/">Caddiebook</a>
+        <a href="./" aria-current="page">Kisat</a>
+        <a href="../kierroslaskuri/">Kävijät</a>
+        <a href="../loytokiekot/">Löytökiekot</a>
+        <a href="../kumppanit/">Kumppanit</a>
+        <a href="../seura/">Seura</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="../seura/#liity">Liity jäseneksi</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cal-page">
+    <section class="page-hero cal-hero">
+      <div class="wrap">
+        <h1>Kisakalenteri</h1>
+        <p class="lead">Valitse ryhmät, joita haluat verrata. Kalenteri merkitsee päivät, joille osuu kisa vähintään kahdesta ryhmästä.</p>
+      </div>
+    </section>
+
+    <section class="compact">
+      <div class="wrap">
+        <div class="cal-groups" id="calGroups" role="group" aria-label="Näytettävät kisaryhmät"></div>
+        <p class="empty-note" id="calStatus" role="status">Ladataan kisoja…</p>
+
+        <div id="calView" hidden>
+          <div class="cal-card cal-season">
+            <div class="cal-months" id="calMonths" role="group" aria-label="Kuukausi"></div>
+            <div class="cal-lanes" id="calLanes" aria-hidden="true"></div>
+          </div>
+
+          <div class="cal-main">
+            <div class="cal-card">
+              <div class="cal-head">
+                <button class="cal-step" type="button" id="calPrev" aria-label="Edellinen kuukausi">‹</button>
+                <h2 id="calTitle" aria-live="polite"></h2>
+                <button class="cal-step" type="button" id="calNext" aria-label="Seuraava kuukausi">›</button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true"><span></span><span>ma</span><span>ti</span><span>ke</span><span>to</span><span>pe</span><span>la</span><span>su</span></div>
+              <div id="calGrid"></div>
+            </div>
+            <aside class="cal-card cal-side" id="calSide" aria-live="polite"></aside>
+          </div>
+
+          <h2 class="section-title cal-sub" id="calListTitle"></h2>
+          <div class="comp-list" id="calList"></div>
+
+          <h2 class="section-title cal-sub">Vapaat viikonloput</h2>
+          <p class="cal-note">Viikonloput, joille ei osu yhtään valittujen ryhmien tiedossa olevaa kisaa.</p>
+          <div class="cal-free" id="calFree"></div>
+
+          <h2 class="section-title cal-sub">Tilaa omaan kalenteriin</h2>
+          <p class="cal-note">Tilattu kalenteri päivittyy itsestään. Avaa ryhmä ja valitse oikeasta alakulmasta + Google-kalenteri.</p>
+          <div class="cal-groups" id="calSubscribe"></div>
+        </div>
+
+        <div id="calOpenWrap" hidden>
+          <h2 class="section-title cal-sub">Ajankohta avoin</h2>
+          <div class="comp-list" id="calOpen"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="../assets/img/lakeus-logo-white.png" alt="Lakeus Disc Golf ry">
+          <p>Lakeus Disc Golf ry on ilmajokelainen frisbeegolfseura. Kotiratamme Ahonkylä Disc Golf sijaitsee Ilmajoen Ahonkylässä.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/lakeusdiscgolf/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>Seuran Instagram</a>
+            <a href="https://www.instagram.com/ahonkyladiscgolf/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>Radan Instagram</a>
+            <a href="https://www.facebook.com/groups/581751429427821" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>Facebook</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Sivusto</h4>
+          <ul>
+            <li><a href="../">Etusivu</a></li>
+            <li><a href="../uutiset/">Uutiset &amp; raportit</a></li>
+            <li><a href="../seura/">Seura ja jäsenyys</a></li>
+            <li><a href="../kumppanit/">Väyläisännät ja kumppanit</a></li>
+            <li><a href="../caddiebook/">Caddiebook</a></li>
+            <li><a href="./">Kisakalenteri</a></li>
+            <li><a href="../kierroslaskuri/">Kierroslaskuri</a></li>
+            <li><a href="../loytokiekot/">Löytökiekot</a></li>
+            <li><a href="../palkintolaskuri/">Palkintolaskuri</a></li>
+            <li><a href="../saastolaskuri/">Säästölaskuri</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Yhteystiedot</h4>
+          <ul>
+            <li><a href="mailto:info@lakeusdiscgolf.com">info@lakeusdiscgolf.com</a></li>
+            <li><a href="mailto:loytokiekot@lakeusdiscgolf.com">loytokiekot@lakeusdiscgolf.com</a></li>
+            <li><a href="https://discgolfmetrix.com/club/2047" target="_blank" rel="noopener noreferrer">Disc Golf Metrix ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Lakeus Disc Golf ry · Ilmajoki</span>
+        <span>Ratatilan lähde: frisbeegolfradat.fi</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/api.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/kisat.js" defer></script>
+</body>
+</html>
