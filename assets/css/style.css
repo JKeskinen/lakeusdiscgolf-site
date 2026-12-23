@@ -1206,6 +1206,26 @@ section.alt-bg {
 .hole-stage {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
+/* Latauksen ajaksi varataan valmiin näkymän korkeus, jotta sivu ei hyppää */
+.hole-strip:empty {
+  min-height: 44px;
+}
+.hole-stage:has(> .empty-note) {
+  min-height: 715px;
+}
+@media (max-width: 640px) {
+  .hole-strip:empty {
+    min-height: 68px;
+  }
+  .hole-stage:has(> .empty-note) {
+    min-height: calc(137px + 79vw);
+  }
+}
+@media (min-width: 961px), (min-width: 760px) and (max-height: 500px) {
+  .hole-stage:has(> .empty-note) {
+    min-height: calc(clamp(230px, min(calc(100vh - 250px), calc((100vw - 482px) * 0.79)), 460px) + 36px);
+  }
+}
 .hole-stage.fading {
   opacity: 0;
   transform: translateY(8px);

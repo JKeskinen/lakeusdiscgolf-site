@@ -242,7 +242,10 @@
     // Väylänäkymä kasvatti sivua: vieritä uudelleen osioon, johon osoite (#hanke) viittaa
     const target = /^#[a-z]+$/.test(window.location.hash) && document.querySelector(window.location.hash);
     const nav = performance.getEntriesByType("navigation")[0]; // paluu ja päivitys: selain palauttaa kohdan itse
-    if (target && (!nav || nav.type === "navigate")) target.scrollIntoView({ behavior: "instant" });
+    if (!target || (nav && nav.type !== "navigate")) return;
+    const show = () => target.scrollIntoView({ behavior: "instant" });
+    show();
+    document.fonts?.ready.then(show); // fontit muuttavat vielä rivien korkeutta
   }
 
   async function init() {
