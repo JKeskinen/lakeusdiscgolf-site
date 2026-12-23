@@ -1,4 +1,5 @@
-/* Kuvan suurennus kaikille sivuille: LDG.openLightbox([{src, alt}], aloituskuva, avannutPainike) */
+/* Kuvan suurennus kaikille sivuille: LDG.openLightbox([{src, alt}], aloituskuva, avannutPainike)
+ * Kuvan tilalla voi olla video: {video: upotusosoite, alt} */
 (function () {
   const L = window.LDG;
   if (!L) return;
@@ -14,8 +15,8 @@
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
   lightbox.setAttribute("aria-hidden", "true");
-  lightbox.setAttribute("aria-label", "Suurennettu kuva");
-  const lightboxClose = navButton("lightbox-close", "Sulje kuva", "×");
+  lightbox.setAttribute("aria-label", "Suurennettu näkymä");
+  const lightboxClose = navButton("lightbox-close", "Sulje", "×");
   const lightboxPrev = navButton("lightbox-nav prev", "Edellinen kuva", "‹");
   const lightboxNext = navButton("lightbox-nav next", "Seuraava kuva", "›");
   const figure = document.createElement("figure");
@@ -30,11 +31,26 @@
   let shownIdx = 0;
   let openerBtn = null;
 
+  function videoFrame(src, title) {
+    const f = document.createElement("iframe");
+    f.src = src;
+    f.title = title;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    return f;
+  }
+
   function showImage(idx) {
     shownIdx = (idx + shown.length) % shown.length;
     const pic = shown[shownIdx];
-    lightboxImg.src = pic.src;
-    lightboxImg.alt = pic.alt;
+    if (pic.video) {
+      figure.firstChild.replaceWith(videoFrame(pic.video, pic.alt));
+    } else {
+      lightboxImg.src = pic.src;
+      lightboxImg.alt = pic.alt;
+      figure.firstChild.replaceWith(lightboxImg);
+    }
     lightboxCaption.textContent =
       shown.length > 1 ? `${pic.alt} (${shownIdx + 1}/${shown.length})` : pic.alt;
   }
@@ -57,10 +73,14 @@
 
   function closeLightbox() {
     if (!isOpen()) return;
-    if (openerBtn) openerBtn.focus();
+    // Avannut painike on voitu rakentaa uudelleen sillä välin
+    const part = openerBtn && !openerBtn.isConnected && openerBtn.dataset.part;
+    const target = part ? document.querySelector(`[data-part="${part}"]`) : openerBtn;
+    if (target) target.focus();
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     lightboxImg.removeAttribute("src");
+    figure.firstChild.replaceWith(lightboxImg); // poistaa videon, jolloin toisto loppuu
   }
 
   lightboxClose.addEventListener("click", closeLightbox);
@@ -76,7 +96,7 @@
     if (e.key === "ArrowRight") showImage(shownIdx + 1);
     if (e.key === "Tab") {
       // Pidä kohdistus avoimen kuvan painikkeissa
-      const btns = [lightboxClose, lightboxPrev, lightboxNext].filter((b) => !b.hidden);
+      const btns = [lightboxClose, lightboxPrev, lightboxNext, figure.querySelector("iframe")].filter((b) => b && !b.hidden);
       const step = e.shiftKey ? -1 : 1;
       const at = btns.indexOf(document.activeElement);
       btns[(at + step + btns.length) % btns.length].focus();
@@ -85,4 +105,5 @@
   });
 
   L.openLightbox = openLightbox;
+  L.videoFrame = videoFrame;
 })();

@@ -1072,12 +1072,268 @@ section.alt-bg {
 }
 
 /* Caddiebook (/caddiebook/) */
-.course-map {
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+.brand-row img {
+  height: 42px;
+  width: auto;
+}
+.brand-row .eyebrow {
+  margin: 0;
+}
+.hole-card {
+  scroll-margin-top: 84px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 26px;
+}
+.hole-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.hole-pill {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.hole-pill:hover {
+  border-color: var(--pine);
+  transform: translateY(-2px);
+}
+.hole-pill[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #FFFFFF;
+}
+/* Keltainen piste: väylällä on isäntä */
+.hole-pill.has-host::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.hole-stage {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.hole-stage.fading {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.hole-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-bottom: 20px;
+}
+.hole-head h2 {
+  font-size: 38px;
+  white-space: nowrap;
+}
+.hole-facts {
+  display: flex;
+  gap: 10px;
+}
+.hole-facts div,
+.hole-host {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px 18px;
+}
+.hole-facts span,
+.hole-host span {
   display: block;
-  margin-bottom: 40px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.hole-facts strong,
+.hole-host strong,
+.hole-host a {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--pine);
+  white-space: nowrap;
+}
+.hole-host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  min-height: 66px;
+}
+.hole-host strong {
+  white-space: normal;
+}
+.hole-host a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hole-logos {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.hole-logos img {
+  display: block;
+  box-sizing: border-box;
+  height: 46px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+/* Opaste ja video (pystyvideo 9:16) ovat aina vierekkäin ja yhtä korkeat. Korkeus
+   rajataan ikkunan kokoon, jotta koko väylä näkyy kerralla. */
+.hole-media {
+  --sign-h: clamp(230px, min(calc(100vh - 420px), calc((100vw - 160px) * 0.79)), 460px);
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  background: var(--sage);
+  border-radius: 20px;
+  padding: 18px;
+}
+.hole-sign,
+.hole-video {
+  display: block;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  height: var(--sign-h);
+  box-shadow: 0 8px 22px rgba(23, 51, 38, 0.14);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+button.hole-sign:hover,
+button.hole-video:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(23, 51, 38, 0.22);
+}
+.hole-sign {
+  flex: none;
+  aspect-ratio: 576 / 820;
+  background: #000000;
+  cursor: zoom-in;
+}
+.hole-video {
+  flex: none;
+  aspect-ratio: 9 / 16;
+  background: var(--pine);
+  color: #FFFFFF;
+}
+button.hole-video {
+  cursor: pointer;
+}
+.hole-sign img,
+.hole-video img,
+.hole-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.hole-video .play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+.hole-video .play::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 27px;
+  border-left: 19px solid var(--pine);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+}
+.hole-video:hover .play {
+  transform: scale(1.1);
+}
+.hole-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hole-foot button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--pine);
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+}
+.hole-foot button:hover {
+  background: var(--sage);
+}
+.course-map {
+  margin-top: 56px;
   font-size: 14px;
   font-weight: 600;
+}
+.course-map h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.course-map button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
 }
 .course-map img {
   display: block;
@@ -1087,124 +1343,169 @@ section.alt-bg {
   box-shadow: var(--shadow-soft);
   margin-bottom: 10px;
 }
-.hole-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 28px;
-}
-.hole {
-  scroll-margin-top: 96px;
-  display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 16px 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-  padding: 24px;
-}
-.hole h2 {
-  font-size: 30px;
-  line-height: 1.15;
-  margin: 0;
-}
-.hole-facts {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.hole-host {
-  align-self: end;
-  font-size: 14px;
-  color: var(--muted);
-}
-.hole-host strong,
-.hole-host a {
-  display: block;
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--pine);
-}
-.hole-host a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.hole-sign,
-.hole-video {
-  display: block;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  position: relative;
-}
-.hole-sign {
-  background: var(--sand);
-  aspect-ratio: 720 / 1025;
-  cursor: zoom-in;
-}
-.hole-sign img,
-.hole-video img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.hole-video {
-  background: var(--pine);
-  cursor: pointer;
-}
-.hole-video[hidden] {
-  display: none;
-}
-.hole-video img {
-  position: absolute;
-  inset: 0;
-}
-.hole-video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.hole-video .play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease;
-}
-.hole-video .play::after {
-  content: "";
-  position: absolute;
-  top: 20px;
-  left: 25px;
-  border-left: 19px solid var(--pine);
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-}
-.hole-video:hover .play {
-  transform: scale(1.08);
-}
-@media (max-width: 860px) {
-  .hole {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 18px;
-    gap: 14px;
+@media (min-width: 961px), (min-width: 760px) and (max-height: 500px) {
+  .hole-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    gap: 16px 28px;
   }
+  .hole-stage > .empty-note {
+    grid-column: 1 / -1;
+  }
+  .hole-head {
+    align-content: start;
+    margin: 6px 0 0;
+  }
+  .hole-head h2 {
+    flex: 1 1 100%;
+    font-size: clamp(34px, 4.4vw, 56px);
+  }
+  .hole-host {
+    padding: 16px 20px;
+  }
+  .hole-logos img {
+    height: 58px;
+    max-width: 170px;
+  }
+  .hole-media {
+    --sign-h: clamp(230px, min(calc(100vh - 250px), calc((100vw - 482px) * 0.79)), 460px);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .hole-foot {
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .hole-foot span {
+    order: -1;
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 960px) {
+  .hole-strip {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 44px));
+    gap: 8px;
+  }
+  .hole-pill {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+@media (min-width: 760px) and (max-height: 500px) {
+  .hole-head h2 {
+    font-size: 30px;
+  }
+  .hole-host {
+    padding: 8px 14px;
+  }
+  .hole-logos img {
+    height: 40px;
+  }
+  .hole-foot span {
+    display: none;
+  }
+  .hole-strip {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 14px;
+  }
+  .hole-pill {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 640px) {
+  .hole-card {
+    scroll-margin-top: 92px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+  .hole-strip {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .hole-pill {
+    font-size: 13px;
+  }
+  .hole-pill.has-host {
+    padding-bottom: 5px;
+  }
+  .hole-pill.has-host::after {
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+  }
+  .hole-head {
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .hole-head h2 {
+    font-size: 28px;
+  }
+  .hole-facts {
+    gap: 6px;
+  }
+  .hole-facts div {
+    padding: 5px 10px;
+  }
+  .hole-facts strong {
+    font-size: 16px;
+  }
+  .hole-host {
+    padding: 8px 12px;
+    min-height: 60px;
+  }
+  .hole-host strong,
+  .hole-host a {
+    font-size: 16px;
+  }
+  .hole-logos {
+    gap: 5px;
+  }
+  .hole-logos img {
+    height: 36px;
+    max-width: 92px;
+    padding: 4px 6px;
+  }
+  .hole-media {
+    gap: 8px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+  .hole-sign,
+  .hole-video {
+    height: auto;
+    border-radius: 10px;
+  }
+  /* Leveydet kuvasuhteiden suhteessa, jolloin korkeudet ovat samat */
   .hole-sign {
-    width: min(100%, 420px);
+    flex: 576 1 0;
   }
   .hole-video {
-    aspect-ratio: 16 / 9;
+    flex: 461.25 1 0;
+  }
+  .hole-video .play {
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+  }
+  .hole-video .play::after {
+    top: 16px;
+    left: 20px;
+    border-left-width: 16px;
+    border-top-width: 10px;
+    border-bottom-width: 10px;
+  }
+  .hole-foot span {
+    display: none;
+  }
+  .course-map {
+    margin-top: 40px;
   }
 }
 
@@ -1425,6 +1726,14 @@ button[hidden] {
   margin: 0;
   text-align: center;
 }
+.lightbox iframe {
+  display: block;
+  height: min(82vh, calc(92vw * 16 / 9)); /* väylävideot ovat pystyvideoita */
+  aspect-ratio: 9 / 16;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: #000000;
+}
 .lightbox figcaption {
   margin-top: 10px;
   color: #FFFFFF;
@@ -1564,7 +1873,14 @@ button[hidden] {
   .btn-soft,
   .nav-cta,
   .hero-visual > img,
-  .bar-fill {
+  .bar-fill,
+  .hole-stage,
+  .hole-pill,
+  .hole-pill:hover,
+  .hole-sign,
+  .hole-video,
+  button.hole-sign:hover,
+  button.hole-video:hover {
     transition: none;
     transform: none;
   }

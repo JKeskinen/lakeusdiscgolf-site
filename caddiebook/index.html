@@ -44,23 +44,32 @@
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <span class="eyebrow">Ahonkylä Disc Golf · Ilmajoki</span>
+        <div class="brand-row">
+          <img src="../assets/img/ahonkyla-logo-vaaka.png" width="480" height="134" alt="Ahonkylä Disc Golf">
+          <span class="eyebrow">Opasteet, videot ja väyläisännät</span>
+        </div>
         <h1>Caddiebook</h1>
-        <p class="lead">Kotiradan väylät yksi kerrallaan: opaste, esittelyvideo ja väyläisäntä. 18 väylää, par 61, yhteensä 2 250 m.</p>
+        <p class="lead">Valitse väylä, katso opaste ja esittelyvideo rinnakkain. 18 väylää, par 61, yhteensä 2 250 m.</p>
       </div>
     </section>
 
     <section class="compact">
       <div class="wrap">
-        <a class="course-map" href="../assets/img/caddiebook/ratakartta.jpg" target="_blank" rel="noopener">
-          <img src="../assets/img/caddiebook/ratakartta.jpg" width="1920" height="918" alt="Ahonkylä Disc Golfin ratakartta: väylät 1–18, puttirata, pysäköintialueet ja OB-alueet">
-          <span>Avaa ratakartta isona ↗</span>
-        </a>
-
-        <ol class="hole-list" id="holeList" aria-label="Väylät">
-          <li class="empty-note">Ladataan väyliä…</li>
-        </ol>
+        <div class="hole-card reveal" id="holeCard">
+          <div class="hole-strip" id="holeStrip" role="group" aria-label="Valitse väylä"></div>
+          <div class="hole-stage" id="holeStage">
+            <p class="empty-note">Ladataan väyliä…</p>
+          </div>
+        </div>
         <noscript><p class="empty-note">Väylien näyttämiseen tarvitaan JavaScript.</p></noscript>
+
+        <div class="course-map reveal">
+          <h2>Ratakartta</h2>
+          <button type="button" id="courseMap" aria-label="Suurenna ratakartta">
+            <img src="../assets/img/caddiebook/ratakartta.jpg" width="1920" height="918" loading="lazy" alt="Ahonkylä Disc Golfin ratakartta: väylät 1–18, puttirata, pysäköintialueet ja OB-alueet">
+          </button>
+          <a href="../assets/img/caddiebook/ratakartta.jpg" target="_blank" rel="noopener">Avaa ratakartta täysikokoisena ↗</a>
+        </div>
       </div>
     </section>
   </main>
