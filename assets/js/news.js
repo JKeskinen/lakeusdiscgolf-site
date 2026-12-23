@@ -152,6 +152,34 @@
         }
       }
 
+      // Video lehden tai seuran Vimeo-tililtä. Soitin ladataan vasta, kun se tulee näkyviin.
+      const videoId = /^https:\/\/player\.vimeo\.com\/video\/(\d+)$/.exec(String(item.video || "").trim());
+      if (videoId) {
+        const title = item.video_otsikko || item.otsikko || "Video";
+        const fig = L.el("figure", "article-video");
+        const frame = document.createElement("iframe");
+        frame.loading = "lazy";
+        frame.title = title;
+        frame.allow = "fullscreen; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.src = `https://player.vimeo.com/video/${videoId[1]}?dnt=1`;
+        fig.append(frame, L.el("figcaption", "", title));
+        art.appendChild(fig);
+      }
+
+      // Linkki lehtijuttuun tai muuhun lähteeseen
+      const safeLink = L.safeHttpsUrl(item.linkki);
+      if (safeLink) {
+        const actions = L.el("div", "article-actions");
+        const link = L.el("a", "btn-soft", `${item.linkki_teksti || "Lue lisää"} ↗`);
+        link.href = safeLink;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        actions.appendChild(link);
+        art.appendChild(actions);
+      }
+
       // Linkki Metrixiin jos olemassa
       const safeMetrix = L.safeHttpsUrl(item.metrix_url);
       if (safeMetrix) {

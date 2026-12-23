@@ -1054,6 +1054,23 @@ section.alt-bg {
 .article-gallery.uncropped img {
   object-fit: contain;
 }
+.article-video {
+  margin: 18px 0 0;
+  max-width: 560px;
+}
+.article-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--pine);
+}
+.article-video figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
 .article-actions {
   display: flex;
   flex-wrap: wrap;
