@@ -28,13 +28,6 @@
     "pikkukuvat": true
   },
   {
-    "id": "2026-06-13-arvonnan-voittajat",
-    "pvm": "2026-06-13",
-    "tyyppi": "uutinen",
-    "otsikko": "Arvonnan voittajat",
-    "teksti": "Avajaisten yhteydessä järjestettiin arvonta.\n\nVoittoarvan osuttua kohdille, laittakaa viestiä osoitteeseen [info@lakeusdiscgolf.com](mailto:info@lakeusdiscgolf.com)"
-  },
-  {
     "id": "2026-05-24-korit-ja-opasteet-ovat-saapuneet",
     "pvm": "2026-05-24",
     "tyyppi": "uutinen",
@@ -246,5 +239,53 @@
     "tyyppi": "uutinen",
     "otsikko": "Jäsenasiat etenevät",
     "teksti": "Jäsenasiat etenee frisbeegolfliiton osalta. Seura hyväksyttäneen 24.11.22 liiton jäsenseuraksi. Jäsenyydet aukeavat piakkoin suomisportin puolella. Lisäksi mobilepay on viimeistelyä vaille valmis, joten otamme käyttöön sen heti kun vain pystymme. Viikkokisamaksut suoritetaan mobilepaylla ja holaripotti kerätään euron kolikkona."
+  },
+  {
+    "id": "lehti-2026-07-07",
+    "pvm": "2026-07-07",
+    "tyyppi": "lehti",
+    "otsikko": "Ilmajoella uudistettiin frisbeegolfrata, ja nyt 2 000 asukkaan kylässä käy 1 000 pelaajaa viikossa",
+    "lehti": "Yle Uutiset",
+    "linkki": "https://yle.fi/a/74-20234380",
+    "linkki_teksti": "Avaa juttu"
+  },
+  {
+    "id": "lehti-2026-06-05",
+    "pvm": "2026-06-05",
+    "tyyppi": "lehti",
+    "otsikko": "35 väylää ja putti-rata odottavat pelaajia – Ahonkylän frisbeegolfrata avataan ison uudistuksen jälkeen",
+    "lehti": "Ilkka-Pohjalainen",
+    "linkki": "https://www.ilkkapohjalainen.fi/35-vaylaa-ja-putti-rata-odottavat-pelaajia-ahonkyl/13521294",
+    "linkki_teksti": "Avaa juttu",
+    "tilaajille": true
+  },
+  {
+    "id": "lehti-2026-04-15",
+    "pvm": "2026-04-15",
+    "tyyppi": "lehti",
+    "otsikko": "Pitkä projekti loppusuoralla",
+    "lehti": "Ilmajoki-lehti",
+    "linkki": "https://www.ilmajoki-lehti.fi/pitka-projekti-loppusuoralla/",
+    "linkki_teksti": "Avaa juttu",
+    "tilaajille": true
+  },
+  {
+    "id": "lehti-2025-10-22",
+    "pvm": "2025-10-22",
+    "tyyppi": "lehti",
+    "otsikko": "Ahonkylän frisbeegolfrata uudistui",
+    "lehti": "Ilmajoki-lehti",
+    "linkki": "https://www.ilmajoki-lehti.fi/ahonkylan-frisbeegolfrata-uudistui/",
+    "linkki_teksti": "Avaa juttu",
+    "tilaajille": true
+  },
+  {
+    "id": "lehti-2024-04-30",
+    "pvm": "2024-04-30",
+    "tyyppi": "lehti",
+    "otsikko": "Ahonkylän frisbeegolfrata uudistuu pian täydellisesti – raivaustyöt aloitetaan toukokuussa",
+    "lehti": "Ilkka-Pohjalainen",
+    "linkki": "https://www.ilkkapohjalainen.fi/ahonkylan-frisbeegolfrata-uudistuu-pian-taydellise/12255501",
+    "linkki_teksti": "Avaa juttu"
   }
 ]

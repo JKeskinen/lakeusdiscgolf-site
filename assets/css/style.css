@@ -534,6 +534,10 @@ section.alt-bg {
   background: var(--sun-soft);
   color: #7D5B00;
 }
+.pill-sand {
+  background: var(--sand);
+  color: var(--pine);
+}
 .pill-sage {
   background: var(--sage);
   color: var(--pine);
@@ -1053,6 +1057,10 @@ section.alt-bg {
 }
 .article-gallery.uncropped img {
   object-fit: contain;
+}
+.article-source {
+  margin-top: 8px;
+  color: var(--muted);
 }
 .article-video {
   margin: 18px 0 0;
