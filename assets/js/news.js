@@ -8,6 +8,9 @@
   let activeYear = "all";
   let searchQuery = "";
   let loadFailed = false;
+  let liveWaiting = false; // taulukon vastausta odotetaan, arkisto on jo näkyvissä
+  let built = new WeakMap(); // uutinen -> kortti
+  const LIVE_WAIT_MS = 1500;
 
   // Päiväämättömällä arkistouutisella on vuosi ja lajittelupäivä erikseen
   function itemYear(item) {
@@ -42,11 +45,25 @@
     });
   }
 
-  function renderArticles() {
+  // Vaihtaa vain muuttuneet kortit, jotta näkyvät kuvat ja videot eivät lataudu uudelleen
+  function placeCards(list, cards) {
+    const keep = new Set(cards);
+    [...list.children].forEach((n) => {
+      if (!keep.has(n)) n.remove();
+    });
+    cards.forEach((card, i) => {
+      if (list.children[i] !== card) list.insertBefore(card, list.children[i] || null);
+    });
+  }
+
+  function renderArticles(keepCards) {
     const list = document.getElementById("articleList");
     const countEl = document.getElementById("articleCount");
     if (!list) return;
-    L.clearNode(list);
+    if (!keepCards) {
+      L.clearNode(list);
+      built = new WeakMap();
+    }
 
     const q = searchQuery.trim().toLowerCase();
     const filtered = allArticles.filter((a) => {
@@ -64,10 +81,11 @@
     });
 
     if (countEl) {
-      countEl.textContent = `${filtered.length} julkaisua`;
+      countEl.textContent = `${filtered.length} julkaisua${liveWaiting ? ", haetaan uusimpia…" : ""}`;
     }
 
     if (!filtered.length) {
+      L.clearNode(list);
       list.appendChild(
         L.el(
           "div",
@@ -80,8 +98,10 @@
       return;
     }
 
-    filtered.forEach((item) => {
+    const cards = filtered.map((item) => {
+      if (built.has(item)) return built.get(item);
       const art = L.el("article", "article-card");
+      built.set(item, art);
       if (item.id) art.id = String(item.id);
 
       const header = L.el("div", "article-header");
@@ -204,8 +224,9 @@
         art.appendChild(actions);
       }
 
-      list.appendChild(art);
+      return art;
     });
+    placeCards(list, cards);
   }
 
   function sortArticles(arr) {
@@ -278,50 +299,82 @@
     }
   }
 
+  // Arkisto ja taulukon uutiset yhteen. Taulukko voittaa saman ID:n.
+  function mergeArticles(archive, live) {
+    const merged = new Map();
+    archive.forEach((item) => {
+      if (item && item.id && String(item.julkaistu).toUpperCase() !== "FALSE") merged.set(String(item.id), item);
+    });
+    (live || []).forEach((item) => {
+      if (item && item.id) merged.set(String(item.id), item);
+    });
+    allArticles = sortArticles([...merged.values()]);
+    populateYearSelect(allArticles);
+    const sel = document.getElementById("yearSelect");
+    if (sel) sel.value = activeYear;
+  }
+
+  // Jos osoitteessa on #id-ankkuri, skrollaa oikeaan uutiseen
+  function scrollToHash() {
+    if (!window.location.hash) return;
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+
+  // Lisää myöhässä tulleet uutiset niin, että luettava kohta pysyy paikallaan
+  function renderLate() {
+    const list = document.getElementById("articleList");
+    const header = document.querySelector("header");
+    const edge = header ? header.getBoundingClientRect().bottom : 0;
+    const reading =
+      list && list.getBoundingClientRect().top < edge
+        ? [...list.children].find((n) => n.getBoundingClientRect().bottom > edge)
+        : null;
+    const before = reading ? reading.getBoundingClientRect().top : 0;
+    const root = document.documentElement;
+    root.style.overflowAnchor = "none"; // selain ei saa korjata samaa siirtymää toiseen kertaan
+    renderArticles(true);
+    if (reading && reading.isConnected) {
+      window.scrollBy({ top: reading.getBoundingClientRect().top - before, behavior: "instant" });
+    }
+    requestAnimationFrame(() => root.style.removeProperty("overflow-anchor"));
+  }
+
   async function init() {
     setupControls();
-    const [liveResult, archiveList] = await Promise.allSettled([
-      L.fetchSiteData(),
-      loadOptionalArchive(),
-    ]);
+    const livePromise = L.fetchSiteData()
+      .then((data) => (data && Array.isArray(data.raportit) ? data.raportit : null))
+      .catch(() => null);
+    const slow = new Promise((resolve) => setTimeout(resolve, LIVE_WAIT_MS, "slow"));
+    const archive = await loadOptionalArchive();
+    let live = await Promise.race([livePromise, slow]);
 
-    const mergedMap = new Map();
-    if (archiveList.status === "fulfilled" && Array.isArray(archiveList.value)) {
-      archiveList.value.forEach((item) => {
-        if (item && item.id && String(item.julkaistu).toUpperCase() !== "FALSE") {
-          mergedMap.set(String(item.id), item);
-        }
-      });
+    // Taulukko vastaa yleensä ajoissa, jolloin kaikki piirretään kerralla. Muuten arkisto näytetään ensin.
+    const archiveFirst = live === "slow" && archive.length > 0;
+    let scrolledTo = 0;
+    if (archiveFirst) {
+      liveWaiting = true;
+      mergeArticles(archive, null);
+      renderArticles();
+      openPressFromHash();
+      scrollToHash();
+      scrolledTo = window.scrollY;
     }
-    if (
-      liveResult.status === "fulfilled" &&
-      liveResult.value &&
-      Array.isArray(liveResult.value.raportit)
-    ) {
-      liveResult.value.raportit.forEach((item) => {
-        if (item && item.id) {
-          mergedMap.set(String(item.id), item); // Live Sheet voittaa saman ID:n
-        }
-      });
+    live = await livePromise;
+    liveWaiting = false;
+    loadFailed = !live;
+    mergeArticles(archive, live);
+    if (!archiveFirst) {
+      renderArticles();
+      openPressFromHash();
+      scrollToHash();
+      return;
     }
-
-    loadFailed =
-      liveResult.status !== "fulfilled" ||
-      !liveResult.value ||
-      !Array.isArray(liveResult.value.raportit);
-    allArticles = sortArticles(Array.from(mergedMap.values()));
-    populateYearSelect(allArticles);
-    renderArticles();
-    openPressFromHash();
-
-    // Jos osoitteessa on #id-ankkuri, skrollaa oikeaan uutiseen
-    if (window.location.hash) {
-      const targetId = decodeURIComponent(window.location.hash.slice(1));
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    }
+    const hashId = decodeURIComponent(window.location.hash.slice(1));
+    const hashMissing = hashId && !document.getElementById(hashId);
+    const stayed = Math.abs(window.scrollY - scrolledTo) < 5;
+    renderLate();
+    if (hashMissing && stayed) scrollToHash(); // linkki uutiseen, joka on vain taulukossa
   }
 
   document.addEventListener("DOMContentLoaded", init);
