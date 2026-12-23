@@ -64,7 +64,7 @@ LakeusBotti (repo `JKeskinen/DiscordBot`) → Google-taulukko LakeusSiteData →
 | `tila` | Yksi olio: `rata_tila`, `rata_tila_syy`, `saa_*`, `rataennatys_*`, `vaylatilastot` (JSON-teksti), `kausi_vuosi`, `jasenmaksu_aikuinen`, `jasenmaksu_juniori`, `jasenmaksu_kannatus`, `viikkokisa_hinta_jasen`, `viikkokisa_hinta_muut`, `yhteys_email`, `suomisport_aikuinen`, `suomisport_juniori` |
 | `vaylat` | 18 riviä: `vayla`, `par`, `pituus_m`, `youtube_id`, `isanta`, `logo_tiedosto`, `opaste_tiedosto`, `kuvaus_2027` |
 | `raportit` | Uutiset ja viikkariraportit: `id`, `pvm`, `tyyppi`, `otsikko`, `tiivistelma`, `teksti`, `kuvat`, `tulokset_json`, `isanta`, `metrix_url`, `julkaistu`. `tyyppi` on `uutinen`, `viikkari` tai `tapahtuma`. Uutinen näkyy myös suodattimessa Viikkokisat, kun otsikossa tai ensimmäisessä kappaleessa mainitaan viikkarit, viikkokisat tai parikisa ja tekstissä on linkki kisaan Metrixissä (`news.js`, `isWeeklyNews`). `julkaistu` = FALSE piilottaa rivin. |
-| `kisat` | `metrix_id`, `pvm`, `loppu_pvm`, `kello`, `nimi`, `kategoria`, `rata`, `ilmoittautuneet`, `maksimi`, `paivitetty`, `metrix_url`. `kategoria` on `koti`, `isot`, `pdga` tai `viikkarit`. Jos `metrix_id` ei ole pelkkä numero, kisa on käsin lisätty suunniteltu kisa. |
+| `kisat` | `metrix_id`, `pvm`, `loppu_pvm`, `kello`, `nimi`, `kategoria`, `rata`, `ilmoittautuneet`, `maksimi`, `paivitetty`, `metrix_url`. `kategoria` on kotiradan kisoilla `koti_viikkarit`, `koti_pdga` tai `koti` (muut), muilla radoilla `pdga`, `isot` tai `viikkarit`. Jos `metrix_id` ei ole pelkkä numero, kisa on käsin lisätty suunniteltu kisa. |
 | `loytokiekot` | `valmistaja_malli`, `vari`, `vayla`, `pvm`. Lista on toistaiseksi tyhjä. |
 | `kavijat` | `jakso`, `label`, `kavijat`, `ennatys`, `paivitetty`. `jakso` on `kpi` tai `viikko`. |
 
@@ -112,7 +112,7 @@ Vaalea, ilmava ja eloisa pohjoismainen ilme. Ei tumma eikä yleinen mallipohja. 
 
 ### Kisakalenteri
 
-- `/kisat/` näyttää taulukon `Kisat`-välilehden kisat neljässä ryhmässä: `koti`, `pdga`, `viikkarit` (oletuksena pois) ja `isot`. Päivä merkitään päällekkäiseksi, kun sille osuu kisa vähintään kahdesta valitusta ryhmästä.
+- `/kisat/` näyttää taulukon `Kisat`-välilehdeltä vain Ahonkylän kisat kolmessa ryhmässä: Viikkokisat, PDGA-kisat ja Muut kisat (`homeGroup` tiedostossa `kisat.js`). Muiden ratojen PDGA-kisat ovat osoitteessa fribakalenteri.fi, johon sivun alusta on linkki.
 - Kisa ilman tarkkaa päivää (esim. "Elokuussa") näkyy vain osiossa Ajankohta avoin.
 - Seurojen kisavaraukset ovat erillisessä taulukossa eivätkä kuulu tälle sivulle.
 

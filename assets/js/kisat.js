@@ -1,22 +1,15 @@
-/* Kisakalenteri (/kisat/): kisaryhmien vertailu ja päällekkäiset kisat. Tiedot: LakeusSiteData, välilehti Kisat. */
+/* Kisakalenteri (/kisat/): Ahonkylän viikkokisat, PDGA-kisat ja muut kisat. Tiedot: LakeusSiteData, välilehti Kisat. */
 (function () {
   const L = window.LDG;
   if (!L) return;
 
-  // Järjestys = kumpi kisa nostetaan päällekkäisyyden otsikoksi (oma kisa ensin)
   const GROUPS = [
-    { key: "koti", name: "Ahonkylä", on: true },
-    { key: "pdga", name: "PDGA lähialueella", on: true },
-    { key: "viikkarit", name: "Lähialueen viikkarit", on: false },
-    { key: "isot", name: "Isot kisat", on: true },
+    { key: "viikkarit", name: "Viikkokisat", on: true },
+    { key: "pdga", name: "PDGA-kisat", on: true },
+    { key: "muut", name: "Muut kisat", on: true },
   ];
-  // Botin päivittämät julkiset Google-kalenterit (bottirepo: asetukset.env, GOOGLE_CALENDARS)
-  const CALENDARS = {
-    koti: "c_1124750c4323547a81096fd4173861d50010e3fb24b3a38e3333b42c54fa5963@group.calendar.google.com",
-    pdga: "c_0590918933ea2f54add7f61a32fdb1c22d5bf24691de9feface42347caba016c@group.calendar.google.com",
-    viikkarit: "c_29c7e0d537f411e9a26c1dcfa26231cc4692e626d797ec3a678982749fe2d298@group.calendar.google.com",
-    isot: "c_0b8537e98152989b081d3bfb9632344aa60efaa9fe277b8ccd9f5f3c40efebd2@group.calendar.google.com",
-  };
+  // Botin päivittämä julkinen Google-kalenteri kotiradan kisoista (bottirepo: asetukset.env, GOOGLE_CALENDARS)
+  const HOME_CALENDAR = "c_1124750c4323547a81096fd4173861d50010e3fb24b3a38e3333b42c54fa5963@group.calendar.google.com";
   const MONTHS = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"];
   const DAY_NAMES = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"];
   const DAY_MS = 86400000;
@@ -57,12 +50,21 @@
     return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
   }
 
+  // Ahonkylän kisan ryhmä. Muiden ratojen kisat eivät kuulu tähän kalenteriin ("").
+  function homeGroup(k) {
+    const category = String(k.kategoria || "").trim().toLowerCase();
+    if (category === "koti_viikkarit") return "viikkarit";
+    if (category === "koti_pdga") return "pdga";
+    if (category !== "koti" && !/ahonkyl/i.test(k.rata || "")) return "";
+    return /viikkar|viikkokis|parikis/i.test(k.nimi || "") ? "viikkarit" : "muut";
+  }
+
   function readComps(rows) {
     comps = [];
     undated = [];
     rows.forEach((k) => {
-      const group = String(k.kategoria || "").trim().toLowerCase();
-      if (!groupOf(group)) return;
+      const group = homeGroup(k);
+      if (!group) return;
       const start = isoDate(k.pvm);
       if (!start) {
         undated.push(k);
@@ -71,26 +73,34 @@
       const end = isoDate(k.loppu_pvm);
       comps.push({ row: k, group, start: dayNo(start), end: Math.max(dayNo(start), end ? dayNo(end) : 0), startIso: start });
     });
+    // "Toukokuussa" ennen "Elokuussa", täysin avoimet viimeisenä
+    const openOrder = (k) => (MONTHS.findIndex((m) => String(k.pvm || "").trim().toLowerCase().startsWith(m)) + 13) % 13;
+    undated.sort((a, b) => openOrder(a) - openOrder(b));
     comps.sort((a, b) => a.start - b.start || b.end - a.end || String(a.row.kello).localeCompare(String(b.row.kello)));
-    if (!comps.length) return;
     months = [];
-    const first = isoOf(comps[0].start).slice(0, 7);
+    const now = todayIso().slice(0, 7);
+    const first = comps.length ? [now, isoOf(comps[0].start).slice(0, 7)].sort()[0] : now;
     const limit = monthEnd(addMonth(first, 23)); // enintään kaksi vuotta, jotta väärin kirjoitettu vuosi ei venytä kalenteria
     comps = comps.filter((c) => c.end <= limit);
-    if (!comps.length) return;
-    const last = isoOf(Math.max(...comps.map((c) => c.end))).slice(0, 7);
+    // Kalenteri ulottuu kauden loppuun (lokakuu), vaikka kisoja ei vielä olisi
+    const season = `${+now.slice(0, 4) + (+now.slice(5) > 10 ? 1 : 0)}-10`;
+    const last = [season, ...comps.map((c) => isoOf(c.end).slice(0, 7))].sort().pop();
     for (let m = first; m <= last; m = addMonth(m, 1)) months.push(m);
   }
 
+  const openComps = () => undated.filter((k) => groupOf(homeGroup(k)).on);
   const shown = () => comps.filter((c) => groupOf(c.group).on);
   const onDay = (list, no) => list.filter((c) => c.start <= no && no <= c.end);
-  // Päällekkäin = eri ryhmien kisat samana päivänä
-  const isClashDay = (list, no) => new Set(onDay(list, no).map((c) => c.group)).size > 1;
-  const clashesOf = (list, c) => list.filter((o) => o.group !== c.group && o.start <= c.end && c.start <= o.end);
 
   // --- Osat ---
   function dateText(c) {
     return L.formatDateRangeFi(isoOf(c.start), c.end > c.start ? isoOf(c.end) : "");
+  }
+
+  // Kapeaan ruutuun: "Ahonkylän viikkarit #5" -> "Viikkarit #5"
+  function barName(name) {
+    const short = String(name || "Kilpailu").replace(/^ahonkylän?\s+(?=viikkar|viikkokis|parikis)/i, "");
+    return short[0].toUpperCase() + short.slice(1);
   }
 
   function compLine(c) {
@@ -104,7 +114,7 @@
     }
     line.appendChild(name);
     const time = c.end === c.start && c.row.kello ? ` klo ${c.row.kello}` : "";
-    line.appendChild(L.el("span", "cal-line-meta", [dateText(c) + time, c.row.rata].filter(Boolean).join(", ")));
+    line.appendChild(L.el("span", "cal-line-meta", dateText(c) + time));
     return line;
   }
 
@@ -128,19 +138,6 @@
     });
   }
 
-  function renderSubscribe() {
-    const box = $("calSubscribe");
-    L.clearNode(box);
-    GROUPS.forEach((g) => {
-      const a = L.el("a", `cal-group g-${g.key}`);
-      a.append(L.el("span", "cal-swatch"), L.el("span", "", `${g.name} ↗`));
-      a.href = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CALENDARS[g.key])}&ctz=Europe%2FHelsinki`;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      box.appendChild(a);
-    });
-  }
-
   function renderSeason(list) {
     const first = monthStart(months[0]);
     const days = monthEnd(months[months.length - 1]) - first + 1;
@@ -149,7 +146,9 @@
     const focused = head.contains(document.activeElement);
     L.clearNode(head);
     months.forEach((m) => {
-      const btn = L.el("button", "", monthName(m).slice(0, months.length > 9 ? 1 : -3));
+      const name = monthName(m).slice(0, -3);
+      const btn = L.el("button", "", name[0]);
+      if (months.length <= 12) btn.appendChild(L.el("span", months.length > 6 ? "cal-rest" : "", name.slice(1)));
       btn.type = "button";
       btn.style.width = pct(monthEnd(m) - monthStart(m) + 1);
       btn.setAttribute("aria-label", `${monthName(m)} ${m.slice(0, 4)}`);
@@ -165,13 +164,6 @@
     now.style.left = pct(monthStart(month) - first);
     now.style.width = pct(monthEnd(month) - monthStart(month) + 1);
     lanes.appendChild(now);
-    for (let no = first; no < first + days; no++) {
-      if (!isClashDay(list, no)) continue;
-      const band = L.el("div", "cal-band");
-      band.style.left = pct(no - first);
-      band.style.width = pct(1);
-      lanes.appendChild(band);
-    }
     GROUPS.filter((g) => g.on).forEach((g) => {
       const lane = L.el("div", `cal-lane g-${g.key}`);
       list.filter((c) => c.group === g.key).forEach((c) => {
@@ -200,13 +192,12 @@
         const iso = isoOf(no);
         const out = no < a || no > b;
         const today = onDay(list, no);
-        const clash = isClashDay(list, no);
-        const cell = L.el("button", `cal-day${out ? " out" : ""}${clash ? " clash" : ""}`);
+        const cell = L.el("button", `cal-day${out ? " out" : ""}`);
         cell.type = "button";
         cell.dataset.day = iso;
         cell.style.gridColumn = d + 2;
         cell.setAttribute("aria-pressed", String(iso === selectedDay));
-        cell.setAttribute("aria-label", `${DAY_NAMES[d]} ${shortDay(iso)}, kisoja ${today.length}${clash ? ", kisoja useasta ryhmästä" : ""}`);
+        cell.setAttribute("aria-label", `${DAY_NAMES[d]} ${shortDay(iso)}, kisoja ${today.length}`);
         cell.appendChild(L.el("span", "cal-num", +iso.slice(8, 10)));
         cell.addEventListener("click", () => {
           selectedDay = selectedDay === iso ? "" : iso;
@@ -229,7 +220,7 @@
             for (let d = from; d <= to; d++) more[d]++;
             return;
           }
-          const bar = L.el("span", `cal-bar g-${c.group}`, c.row.nimi || "Kilpailu");
+          const bar = L.el("span", `cal-bar g-${c.group}`, barName(c.row.nimi));
           if (c.start < mon) bar.classList.add("from-prev");
           if (c.end > mon + 6) bar.classList.add("to-next");
           bar.style.gridColumn = `${from + 2} / ${to + 3}`;
@@ -260,11 +251,9 @@
       const today = onDay(list, no);
       const name = DAY_NAMES[weekday(no)];
       side.appendChild(L.el("h2", "", `${name[0].toUpperCase()}${name.slice(1)} ${shortDay(selectedDay)}`));
-      side.appendChild(L.el("p", "cal-note", !today.length
-        ? "Ei valittujen ryhmien kisoja."
-        : isClashDay(list, no) ? "Samana päivänä on kisoja useasta ryhmästä." : "Päivänä on kisoja vain yhdestä valitusta ryhmästä."));
+      if (!today.length) side.appendChild(L.el("p", "cal-note", GROUPS.every((g) => g.on) ? "Ei kisoja." : "Ei valittujen ryhmien kisoja."));
       today.forEach((c) => side.appendChild(compLine(c)));
-      const back = L.el("button", "btn-soft cal-back", "Näytä koko kuukausi");
+      const back = L.el("button", "btn-soft cal-back", "Näytä seuraavat kisat");
       back.type = "button";
       back.addEventListener("click", () => {
         const day = selectedDay;
@@ -276,33 +265,18 @@
       side.appendChild(back);
       return;
     }
-    side.appendChild(L.el("h2", "", "Samaan aikaan"));
-    if (GROUPS.filter((g) => g.on).length < 2) {
-      side.appendChild(L.el("p", "cal-note", "Valitse vähintään kaksi ryhmää, niin näet samaan aikaan osuvat kisat."));
-      return;
-    }
-    const a = monthStart(month);
-    const b = monthEnd(month);
-    const done = new Set();
-    const together = new Set();
-    const box = L.el("div", "cal-clashes");
-    GROUPS.forEach((g) =>
-      list.filter((c) => c.group === g.key && c.start <= b && c.end >= a).forEach((c) => {
-        done.add(c);
-        const others = clashesOf(list, c).filter((o) => !done.has(o) && Math.max(o.start, c.start) <= b && Math.min(o.end, c.end) >= a);
-        if (!others.length) return;
-        [c, ...others].forEach((o) => together.add(o));
-        const item = L.el("div", "cal-clash");
-        item.appendChild(compLine(c));
-        item.appendChild(L.el("div", "cal-with", "sekä"));
-        others.forEach((o) => item.appendChild(compLine(o)));
-        box.appendChild(item);
-      })
-    );
-    side.appendChild(L.el("p", "cal-note", together.size
-      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${together.size} kisaa osuu samalle ajankohdalle.`
-      : `Ei samaan aikaan osuvia kisoja ${monthName(month)}ssa.`));
-    side.appendChild(box);
+    side.appendChild(L.el("h2", "", "Seuraavat kisat"));
+    const next = list.filter((c) => c.end >= dayNo(todayIso())).slice(0, 5);
+    if (!next.length) side.appendChild(L.el("p", "cal-note", "Ei vielä kisoja, joiden päivä on tiedossa."));
+    next.forEach((c) => side.appendChild(compLine(c)));
+    const open = next.length ? [] : openComps();
+    if (open.length) side.appendChild(L.el("h3", "cal-side-sub", "Suunnitteilla"));
+    open.forEach((k) => {
+      const line = L.el("div", `cal-line g-${homeGroup(k)}`);
+      line.appendChild(L.el("strong", "cal-line-name", k.nimi || "Kilpailu"));
+      line.appendChild(L.el("span", "cal-line-meta", String(k.pvm || "Ajankohta avoin")));
+      side.appendChild(line);
+    });
   }
 
   // --- Lisää kalenteriin ---
@@ -366,7 +340,7 @@
   }
 
   // --- Listat ---
-  function compRow(k, c, list) {
+  function compRow(k, c) {
     const row = L.el("div", "comp-row");
     const left = L.el("div");
     left.appendChild(L.el("div", "comp-date", c ? dateText(c) : String(k.pvm || "Ajankohta avoin")));
@@ -376,7 +350,7 @@
     const mid = L.el("div");
     mid.appendChild(L.el("div", "comp-title", k.nimi || "Kilpailu"));
     const meta = L.el("div", "comp-meta");
-    const key = String(k.kategoria || "").trim().toLowerCase();
+    const key = homeGroup(k);
     const tag = L.el("span", `cal-tag g-${key}`);
     tag.append(L.el("span", "cal-swatch"), groupOf(key).name);
     meta.appendChild(tag);
@@ -386,11 +360,6 @@
       meta.appendChild(L.el("span", "", `Ilmoittautuneita: ${k.ilmoittautuneet}${k.maksimi ? ` / ${k.maksimi}` : ""}`));
     }
     mid.appendChild(meta);
-    const others = c ? clashesOf(list, c) : [];
-    if (others.length) {
-      const names = others.slice(0, 3).map((o) => o.row.nimi).join(", ");
-      mid.appendChild(L.el("p", "cal-same", `Samaan aikaan: ${names}${others.length > 3 ? ` ja ${others.length - 3} muuta` : ""}`));
-    }
     row.appendChild(mid);
 
     const right = L.el("div", "comp-right cal-actions");
@@ -417,15 +386,15 @@
     $("calListTitle").textContent = `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}n kisat`;
     const box = $("calList");
     L.clearNode(box);
-    if (!inMonth.length) box.appendChild(L.el("p", "empty-note", "Ei valittujen ryhmien kisoja tässä kuussa."));
-    inMonth.forEach((c) => box.appendChild(compRow(c.row, c, list)));
+    if (!inMonth.length) box.appendChild(L.el("p", "empty-note", GROUPS.every((g) => g.on) ? "Ei kisoja tässä kuussa." : "Ei valittujen ryhmien kisoja tässä kuussa."));
+    inMonth.forEach((c) => box.appendChild(compRow(c.row, c)));
   }
 
   function renderOpen() {
-    const open = undated.filter((k) => groupOf(String(k.kategoria).trim().toLowerCase()).on || !comps.length);
+    const open = openComps();
     $("calOpenWrap").hidden = !open.length;
     L.clearNode($("calOpen"));
-    open.forEach((k) => $("calOpen").appendChild(compRow(k, null, [])));
+    open.forEach((k) => $("calOpen").appendChild(compRow(k, null)));
   }
 
   function goTo(m, day) {
@@ -453,18 +422,10 @@
   function show(rows) {
     readComps(rows);
     renderGroups();
-    renderSubscribe();
-    const empty = !comps.length;
-    $("calStatus").hidden = !empty;
-    $("calView").hidden = empty;
-    $("calGroups").hidden = empty;
-    if (empty) {
-      $("calStatus").textContent = "Kalenterissa ei ole vielä kisoja, joiden päivä on tiedossa.";
-      renderOpen();
-      return;
-    }
-    const now = todayIso().slice(0, 7);
-    month = months.includes(now) ? now : months[0];
+    $("calSubscribe").href = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(HOME_CALENDAR)}&ctz=Europe%2FHelsinki`;
+    $("calStatus").hidden = true;
+    $("calView").hidden = false;
+    month = todayIso().slice(0, 7);
     selectedDay = "";
     render();
   }

@@ -2670,22 +2670,31 @@ button[hidden] {
 
 /* Kisakalenteri (/kisat/) */
 .cal-page {
-  --g-koti: #1F7A4D;
-  --g-koti-bg: #DDF0E4;
+  --g-viikkarit: #1F7A4D;
+  --g-viikkarit-bg: #DDF0E4;
   --g-pdga: #2F6FB0;
   --g-pdga-bg: #DEEAF6;
-  --g-viikkarit: #8A7A5C;
-  --g-viikkarit-bg: #EEE8DA;
-  --g-isot: #E6A800;
-  --g-isot-bg: #FBEBB9;
-  --clash: #C2402F;
+  --g-muut: #E6A800;
+  --g-muut-bg: #FBEBB9;
 }
-.g-koti { --g: var(--g-koti); --g-bg: var(--g-koti-bg); }
 .g-pdga { --g: var(--g-pdga); --g-bg: var(--g-pdga-bg); }
 .g-viikkarit { --g: var(--g-viikkarit); --g-bg: var(--g-viikkarit-bg); }
-.g-isot { --g: var(--g-isot); --g-bg: var(--g-isot-bg); }
+.g-muut { --g: var(--g-muut); --g-bg: var(--g-muut-bg); }
 .cal-hero {
   padding: 28px 0 22px;
+}
+.cal-friba {
+  margin: 10px 0 0;
+}
+.cal-friba a {
+  display: inline-block;
+  padding: 4px 0;
+  font-weight: 700;
+  color: var(--pine);
+  text-decoration: underline;
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 .cal-page section.compact {
   padding-top: 24px;
@@ -2755,7 +2764,7 @@ button[hidden] {
   color: var(--muted);
 }
 
-/* Kausi yhdellä silmäyksellä: ryhmät allekkain, päällekkäiset päivät pystyraitana */
+/* Kausi yhdellä silmäyksellä: ryhmät allekkain */
 .cal-season {
   padding: 8px 12px 12px;
   margin-bottom: 16px;
@@ -2795,12 +2804,6 @@ button[hidden] {
   inset: 0 auto 0 0;
   background: var(--sage);
   border-radius: 8px;
-}
-.cal-band {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: rgba(194, 64, 47, 0.26);
 }
 .cal-lane {
   position: relative;
@@ -2885,9 +2888,6 @@ button[hidden] {
 .cal-day:hover {
   background: var(--canvas);
 }
-.cal-day.clash {
-  background: #FBE9E6;
-}
 .cal-day[aria-pressed="true"] {
   box-shadow: inset 0 0 0 2px var(--pine);
   border-radius: 8px;
@@ -2900,17 +2900,9 @@ button[hidden] {
   font-size: 13px;
   font-weight: 600;
 }
-.cal-day.clash .cal-num {
-  background: var(--clash);
-  color: #FFFFFF;
-  border-radius: 50%;
-}
 .cal-day.out .cal-num {
   color: var(--muted);
   font-weight: 500;
-}
-.cal-day.clash.out .cal-num {
-  color: #FFFFFF;
 }
 .cal-bar {
   z-index: 1;
@@ -2957,22 +2949,9 @@ button[hidden] {
 .cal-side p {
   margin: 0;
 }
-.cal-clashes {
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
-.cal-clash {
-  display: grid;
-  gap: 6px;
-  padding: 12px;
-  border-radius: var(--radius-sm);
-  background: var(--canvas);
-}
-.cal-with {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--clash);
+.cal-side-sub {
+  margin-top: 8px;
+  font-size: 18px;
 }
 .cal-line {
   padding-left: 10px;
@@ -3003,13 +2982,6 @@ a.cal-line-name:hover {
   gap: 6px;
   font-weight: 600;
   color: var(--ink);
-}
-.cal-same {
-  margin: 6px 0 0;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--clash);
-  overflow-wrap: anywhere;
 }
 .cal-actions {
   flex-direction: row;
@@ -3072,6 +3044,9 @@ a.cal-line-name:hover {
   }
 }
 @media (max-width: 640px) {
+  .cal-rest {
+    display: none;
+  }
   .cal-card {
     padding: 12px;
   }
