@@ -18,6 +18,27 @@
   const text = (v) => (v === undefined || v === null ? "" : String(v).trim());
   const list = (v) => text(v).split("|").map((s) => s.trim()).filter(Boolean);
 
+  // Seuran osoite nimestä: Ari-Pekka Orava -> ari.pekka.orava@lakeusdiscgolf.com. Pelkkä yksi sana ei ole nimi.
+  function clubEmail(name) {
+    const parts = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[a-z]+/g) || [];
+    return parts.length > 1 ? `${parts.join(".")}@lakeusdiscgolf.com` : "";
+  }
+
+  function mailLink(email) {
+    const a = L.el("a", "text-link");
+    a.href = `mailto:${email}`;
+    a.append(email.split("@")[0], document.createElement("wbr"), `@${email.split("@")[1]}`);
+    return a;
+  }
+
+  function boardItem(name) {
+    const li = L.el("li", "board-person");
+    li.appendChild(L.el("span", "", name));
+    const email = clubEmail(name);
+    if (email) li.appendChild(mailLink(email));
+    return li;
+  }
+
   function perkItem(name) {
     const known = PERK_LINKS.find(([key]) => name.toLowerCase().startsWith(key));
     const node = L.el(known ? "a" : "span", "card", known ? `${name} ↗` : name);
@@ -51,7 +72,15 @@
       const url = L.safeHttpsUrl(tila[node.dataset.tilaHref]);
       if (url) node.href = url;
     });
-    renderList("boardMembers", list(tila.hallitus_jasenet), (name) => L.el("li", "", name));
+    renderList("boardMembers", list(tila.hallitus_jasenet), boardItem);
+    // Puheenjohtaja, sihteeri ja rahastonhoitaja: nimi vaihtui jo yllä, vaihdetaan osoite
+    document.querySelectorAll("dd.board-person").forEach((dd) => {
+      const email = clubEmail(dd.querySelector("span").textContent);
+      const old = dd.querySelector("a");
+      if (old && old.textContent === email) return;
+      if (old) old.remove();
+      if (email) dd.appendChild(mailLink(email));
+    });
     renderList("perkList", list(tila.jasenedut), perkItem);
   }
 
