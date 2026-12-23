@@ -1868,7 +1868,7 @@ button[hidden] {
 .lightbox.has-nav img {
   max-width: calc(100vw - 150px);
 }
-@media (max-width: 780px) {
+@media (max-width: 780px) and (min-height: 500px) {
   .lightbox.has-nav {
     padding: 72px 12px 84px;
   }
