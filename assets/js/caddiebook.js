@@ -22,7 +22,7 @@
   /* Isännät, joiden logo on valmiina opasteen "mainos tähän" -ruudussa (vayla_N_isanta.jpg).
    * Jos isäntä vaihtuu taulukossa, näytetään tyhjä opaste, kunnes uusi kuva on tehty. */
   const HOST_ART = {
-    1: { isanta: "Ilmajoen kunta", logot: ["s_1_ilmajoki.png"] },
+    1: { isanta: "Ilmajoen kunta", logot: ["s_1_ilmajoki_rajattu.png"] },
     2: { isanta: "Grillisepät", logot: ["s_2_grillisepat.png"] },
     3: { isanta: "POP Pankki Lakeus", logot: ["s_3_pop.png"] },
     4: { isanta: "Hautala Service", logot: ["s_4_hautala.png"] },
@@ -104,8 +104,9 @@
     const id = videoId(h);
     if (!id) return null;
     const video = button("hole-video", `Toista väylän ${h.vayla} esittelyvideo`);
+    video.dataset.part = "video";
     const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-    const poster = picture(narrow.matches ? small : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, "");
+    const poster = picture(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, "");
     poster.addEventListener("error", () => {
       if (poster.src === small) poster.remove();
       else poster.src = small;
@@ -132,6 +133,7 @@
 
   function buildSign(h) {
     const sign = button("hole-sign", `Suurenna väylän ${h.vayla} opaste`);
+    sign.dataset.part = "sign";
     sign.append(picture(signPic(h).src, ""));
     sign.addEventListener("click", () => {
       const all = [...holes.values()];
@@ -150,11 +152,8 @@
     [-1, 1].forEach((delta) => {
       const n = step(delta);
       const b = button("", "", delta < 0 ? `← Väylä ${n}` : `Väylä ${n} →`);
-      b.addEventListener("click", () => {
-        select(n);
-        // Painike rakennetaan uudelleen, joten kohdistus siirtyy uuteen samaan painikkeeseen
-        afterFade(() => stage.querySelectorAll(".hole-foot button")[delta < 0 ? 0 : 1].focus({ preventScroll: true }));
-      });
+      b.dataset.part = delta < 0 ? "prev" : "next";
+      b.addEventListener("click", () => select(step(delta)));
       foot.append(b);
       if (delta < 0) foot.append(L.el("span", "", "Napauta opastetta, niin se suurenee."));
     });
@@ -163,22 +162,19 @@
 
   function render() {
     const h = holes.get(current);
+    // Sisältö rakennetaan uudelleen, joten kohdistus palautetaan vastaavaan painikkeeseen
+    const part = stage.contains(document.activeElement) ? document.activeElement.dataset.part : "";
     playing = false;
     const media = L.el("div", "hole-media");
     media.append(buildSign(h));
     const video = buildVideo(h);
     if (video) media.append(video);
     stage.replaceChildren(buildHead(h), media, buildFoot());
+    if (part) stage.querySelector(`[data-part="${part}"]`)?.focus({ preventScroll: true });
     // Viereiset opasteet valmiiksi, jotta vaihto on välitön
     [step(-1), step(1)].forEach((n) => {
       new Image().src = signPic(holes.get(n)).src;
     });
-  }
-
-  let onFaded = [];
-  function afterFade(fn) {
-    if (fadeTimer) onFaded.push(fn);
-    else fn();
   }
 
   function select(n, { updateUrl = true, animate = true } = {}) {
@@ -197,9 +193,6 @@
       fadeTimer = 0;
       render();
       stage.classList.remove("fading");
-      const queue = onFaded;
-      onFaded = [];
-      queue.forEach((fn) => fn());
     }, 160);
   }
 

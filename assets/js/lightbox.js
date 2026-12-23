@@ -93,7 +93,7 @@
     if (e.key === "ArrowRight") showImage(shownIdx + 1);
     if (e.key === "Tab") {
       // Pidä kohdistus avoimen kuvan painikkeissa
-      const btns = [lightboxClose, lightboxPrev, lightboxNext].filter((b) => !b.hidden);
+      const btns = [lightboxClose, lightboxPrev, lightboxNext, figure.querySelector("iframe")].filter((b) => b && !b.hidden);
       const step = e.shiftKey ? -1 : 1;
       const at = btns.indexOf(document.activeElement);
       btns[(at + step + btns.length) % btns.length].focus();
