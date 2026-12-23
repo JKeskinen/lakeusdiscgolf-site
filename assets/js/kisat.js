@@ -206,7 +206,7 @@
         cell.dataset.day = iso;
         cell.style.gridColumn = d + 2;
         cell.setAttribute("aria-pressed", String(iso === selectedDay));
-        cell.setAttribute("aria-label", `${DAY_NAMES[d]} ${shortDay(iso)}, kisoja ${today.length}${clash ? ", päällekkäin" : ""}`);
+        cell.setAttribute("aria-label", `${DAY_NAMES[d]} ${shortDay(iso)}, kisoja ${today.length}${clash ? ", kisoja useasta ryhmästä" : ""}`);
         cell.appendChild(L.el("span", "cal-num", +iso.slice(8, 10)));
         cell.addEventListener("click", () => {
           selectedDay = selectedDay === iso ? "" : iso;
@@ -262,7 +262,7 @@
       side.appendChild(L.el("h2", "", `${name[0].toUpperCase()}${name.slice(1)} ${shortDay(selectedDay)}`));
       side.appendChild(L.el("p", "cal-note", !today.length
         ? "Ei valittujen ryhmien kisoja. Päivä on vapaa."
-        : isClashDay(list, no) ? "Samana päivänä on päällekkäisiä kisoja." : "Ei päällekkäisyyttä valittujen ryhmien kesken."));
+        : isClashDay(list, no) ? "Samana päivänä on kisoja useasta ryhmästä." : "Päivänä on kisoja vain yhdestä valitusta ryhmästä."));
       today.forEach((c) => side.appendChild(compLine(c)));
       const back = L.el("button", "btn-soft cal-back", "Näytä koko kuukausi");
       back.type = "button";
@@ -276,9 +276,9 @@
       side.appendChild(back);
       return;
     }
-    side.appendChild(L.el("h2", "", "Päällekkäin"));
+    side.appendChild(L.el("h2", "", "Samaan aikaan"));
     if (GROUPS.filter((g) => g.on).length < 2) {
-      side.appendChild(L.el("p", "cal-note", "Valitse vähintään kaksi ryhmää, niin näet päällekkäiset kisat."));
+      side.appendChild(L.el("p", "cal-note", "Valitse vähintään kaksi ryhmää, niin näet samaan aikaan osuvat kisat."));
       return;
     }
     const a = monthStart(month);
@@ -294,14 +294,14 @@
         [c, ...others].forEach((o) => together.add(o));
         const item = L.el("div", "cal-clash");
         item.appendChild(compLine(c));
-        item.appendChild(L.el("div", "cal-with", "samaan aikaan"));
+        item.appendChild(L.el("div", "cal-with", "sekä"));
         others.forEach((o) => item.appendChild(compLine(o)));
         box.appendChild(item);
       })
     );
     side.appendChild(L.el("p", "cal-note", together.size
-      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${together.size} kisaa osuu samaan aikaan toisen ryhmän kisan kanssa.`
-      : `Ei päällekkäisiä kisoja ${monthName(month)}ssa.`));
+      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${together.size} kisaa osuu samoille päiville toisen ryhmän kisan kanssa.`
+      : `Ei samaan aikaan osuvia kisoja ${monthName(month)}ssa.`));
     side.appendChild(box);
   }
 
