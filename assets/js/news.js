@@ -26,14 +26,15 @@
     return m ? m[1] : "";
   }
 
-  // Viikkareista tai parikisoista kirjoitettu uutinen: tekstissä on kisan nimi ja linkki kisaan Metrixissä.
-  // Seuranmestaruus ei ole viikkokisa, vaikka jutussa mainittaisiin viikkarit.
+  // Viikkareista tai parikisoista kirjoitettu uutinen: kisa mainitaan otsikossa tai ensimmäisessä kappaleessa,
+  // ja jutussa on linkki kisaan Metrixissä. Seuranmestaruus ei ole viikkokisa.
   function isWeeklyNews(item) {
-    const text = `${item.otsikko || ""} ${item.tiivistelma || ""} ${item.teksti || ""}`;
+    const text = String(item.teksti || item.tiivistelma || "").trim();
+    const start = `${item.otsikko || ""} ${text.split(/\n{2,}|\r\n\r\n/)[0]}`;
     return (
-      /viikkar|viikkokis|parikis/i.test(text) &&
-      /discgolfmetrix\.com\/\d/i.test(`${text} ${item.metrix_url || ""}`) &&
-      !/seuranmesta/i.test(item.otsikko || "")
+      /viikkar|viikkokis|parikis/i.test(start) &&
+      !/seuranmestaru|seuranmestariksi/i.test(start) &&
+      /discgolfmetrix\.com\/\d/i.test(`${text} ${item.metrix_url || ""}`)
     );
   }
 
