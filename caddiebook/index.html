@@ -63,6 +63,7 @@
         <noscript><p class="empty-note">Väylien näyttämiseen tarvitaan JavaScript.</p></noscript>
 
         <nav class="jump-links" aria-label="Sivun osiot">
+          <a class="btn-soft" href="#vaylatilastot">Väylätilastot</a>
           <a class="btn-soft" href="#ratainfo">Ratainfo</a>
           <a class="btn-soft" href="#historia">Radan historia</a>
           <a class="btn-soft" href="#hanke">Uudistushanke</a>
@@ -77,6 +78,20 @@
       </div>
     </section>
     <div class="club">
+      <section class="compact" id="vaylatilastot" hidden>
+        <div class="wrap">
+          <h2 class="section-title">Väylätilastot</h2>
+          <div class="kpi-grid" id="statTiles"></div>
+          <div class="card">
+            <h3>Väylät vaikeimmasta helpoimpaan</h3>
+            <ul class="stat-legend" id="statLegend"></ul>
+            <div class="stat-row stat-row-head" aria-hidden="true"><span>Väylä</span><span></span><span>Keskitulos</span><span>Birdiet</span></div>
+            <ol class="stat-list" id="statList"></ol>
+            <p class="chart-note" id="statNote"></p>
+          </div>
+        </div>
+      </section>
+
       <section class="compact" id="ratainfo">
         <div class="wrap">
           <h2 class="section-title">Ratainfo</h2>

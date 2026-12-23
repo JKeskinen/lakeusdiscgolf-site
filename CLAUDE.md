@@ -49,6 +49,7 @@ Staattinen HTML, CSS ja JavaScript. Ei kehystä, ei käännösvaihetta, ei riipp
 | `assets/js/lightbox.js` | Kuvan ja videon suurennus: `LDG.openLightbox([{src, alt}], indeksi, painike)`, videolle `{video, alt}`. |
 | `assets/js/home.js`, `news.js`, `caddiebook.js`, `kisat.js`, `kierroslaskuri.js`, `loytokiekot.js`, `palkintolaskuri.js`, `saastolaskuri.js` | Yhden sivun oma koodi. |
 | `data/vaylat.json` | Väylien varatiedot, jotka näkyvät heti ja myös ilman taulukkoa. |
+| `data/vaylatilastot.json` | Väylätilastojen varatiedot (Metrix 23.12.2026). Tuoreemmat luvut tulevat taulukosta. |
 | `data/uutiset-arkisto.json` | 25 vanhaa uutista vuosilta 2022–2026. |
 | `docs/vanhat-sivut.md` | Vanhan sivuston tekstit lähteeksi uusille sivuille. |
 
@@ -60,7 +61,7 @@ LakeusBotti (repo `JKeskinen/DiscordBot`) → Google-taulukko LakeusSiteData →
 
 | Avain | Sisältö |
 |---|---|
-| `tila` | Yksi olio: `rata_tila`, `rata_tila_syy`, `saa_*`, `rataennatys_*`, `kausi_vuosi`, `jasenmaksu_aikuinen`, `jasenmaksu_juniori`, `jasenmaksu_kannatus`, `viikkokisa_hinta_jasen`, `viikkokisa_hinta_muut`, `yhteys_email`, `suomisport_aikuinen`, `suomisport_juniori` |
+| `tila` | Yksi olio: `rata_tila`, `rata_tila_syy`, `saa_*`, `rataennatys_*`, `vaylatilastot` (JSON-teksti), `kausi_vuosi`, `jasenmaksu_aikuinen`, `jasenmaksu_juniori`, `jasenmaksu_kannatus`, `viikkokisa_hinta_jasen`, `viikkokisa_hinta_muut`, `yhteys_email`, `suomisport_aikuinen`, `suomisport_juniori` |
 | `vaylat` | 18 riviä: `vayla`, `par`, `pituus_m`, `youtube_id`, `isanta`, `logo_tiedosto`, `opaste_tiedosto`, `kuvaus_2027` |
 | `raportit` | Uutiset ja viikkariraportit: `id`, `pvm`, `tyyppi`, `otsikko`, `tiivistelma`, `teksti`, `kuvat`, `tulokset_json`, `isanta`, `metrix_url`, `julkaistu`. `tyyppi` on `uutinen`, `viikkari` tai `tapahtuma`. Uutinen näkyy myös suodattimessa Viikkokisat, kun otsikossa tai ensimmäisessä kappaleessa mainitaan viikkarit, viikkokisat tai parikisa ja tekstissä on linkki kisaan Metrixissä (`news.js`, `isWeeklyNews`). `julkaistu` = FALSE piilottaa rivin. |
 | `kisat` | `metrix_id`, `pvm`, `loppu_pvm`, `kello`, `nimi`, `kategoria`, `rata`, `ilmoittautuneet`, `maksimi`, `paivitetty`, `metrix_url`. `kategoria` on `koti`, `isot`, `pdga` tai `viikkarit`. Jos `metrix_id` ei ole pelkkä numero, kisa on käsin lisätty suunniteltu kisa. |
@@ -107,6 +108,7 @@ Vaalea, ilmava ja eloisa pohjoismainen ilme. Ei tumma eikä yleinen mallipohja. 
 - `assets/img/caddiebook/vayla_N_isanta.jpg` = Geminin tekemä opaste, jossa isännän logo on "mainos tähän" -ruudussa. `vayla_N.jpg` = sama opaste ilman logoa. Väylän 1 vihreä oli Geminin kuvassa vääristynyt, joten siihen siirrettiin logo oikean väriseen opasteeseen.
 - Isännät ja logot ovat `caddiebook.js`-tiedoston taulukossa `HOST_ART`. Jos isännän nimi taulukossa muuttuu, sivu näyttää tyhjän opasteen, jotta väärä logo ei jää näkyviin. Uusi isäntä vaatii siis neljä asiaa: nimi taulukkoon, uusi `vayla_N_isanta.jpg` (576×820, logo ruutuun x 29–249, y 663–789), logo kansioon `assets/img/sponsors/` ja rivi `HOST_ART`-taulukkoon. Päivitä samalla etusivun kumppanilogot ja `data/vaylat.json`.
 - Taulukon `kuvaus_2027` ja mockupin väyläkuvaukset jätettiin pois, koska osa on keskeneräisiä suunnitelmia ja osa Geminin keksimää tekstiä. Kysy Juholta oikeat tekstit, jos kuvaukset halutaan.
+- Väylätilastot (keskitulos, birdiet, vaikeusjärjestys, yhden heiton arvo) tulevat Metrixin ratasivulta: botti vie ne kerran päivässä riville `vaylatilastot`. Vaikeus 1 = vaikein, Metrixissä järjestys on päinvastainen. Jos rivi puuttuu tai on virheellinen, sivu näyttää tiedoston `data/vaylatilastot.json`.
 
 ### Kisakalenteri
 
