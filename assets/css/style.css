@@ -2047,6 +2047,27 @@ button[hidden] {
   color: var(--pine);
   margin: 14px 0 10px;
 }
+.card .brochure-title {
+  margin-top: 28px;
+}
+.brochure {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  gap: 12px;
+  align-items: start;
+  margin-top: 12px;
+}
+.brochure a {
+  display: block;
+  border-radius: 10px;
+}
+.brochure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
 .step-list,
 .plain-list {
   margin: 0 0 16px;

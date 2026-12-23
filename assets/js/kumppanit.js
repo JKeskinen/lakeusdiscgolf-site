@@ -7,6 +7,15 @@
   const free = document.getElementById("freeHoles");
   if (!L || !hosts || !free) return;
 
+  // Esitteen sivut avautuvat suurennukseen
+  const pages = [...document.querySelectorAll("#brochure a")];
+  const pics = pages.map((a) => ({ src: a.href, alt: "Väyläisännyys-esite" }));
+  pages.forEach((a, i) => a.addEventListener("click", (e) => {
+    if (!L.openLightbox || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    L.openLightbox(pics, i, a);
+  }));
+
   const key = (name) => String(name || "").trim().normalize("NFC").toLowerCase();
   const url = (n) => `../caddiebook/#vayla-${n}`;
 
