@@ -8,7 +8,6 @@
   let activeYear = "all";
   let searchQuery = "";
   let loadFailed = false;
-  let liveWaiting = false; // taulukon vastausta odotetaan, arkisto on jo näkyvissä
   let built = new WeakMap(); // uutinen -> kortti
   const LIVE_WAIT_MS = 1500;
 
@@ -81,7 +80,7 @@
     });
 
     if (countEl) {
-      countEl.textContent = `${filtered.length} julkaisua${liveWaiting ? ", haetaan uusimpia…" : ""}`;
+      countEl.textContent = `${filtered.length} julkaisua`;
     }
 
     if (!filtered.length) {
@@ -314,10 +313,17 @@
     if (sel) sel.value = activeYear;
   }
 
+  function hashId() {
+    try {
+      return decodeURIComponent(window.location.hash.slice(1));
+    } catch (_) {
+      return ""; // virheellinen osoite, esim. #%E4
+    }
+  }
+
   // Jos osoitteessa on #id-ankkuri, skrollaa oikeaan uutiseen
   function scrollToHash() {
-    if (!window.location.hash) return;
-    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    const target = document.getElementById(hashId());
     if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
   }
 
@@ -325,7 +331,8 @@
   function renderLate() {
     const list = document.getElementById("articleList");
     const header = document.querySelector("header");
-    const edge = header ? header.getBoundingClientRect().bottom : 0;
+    // Linkistä avattu kortti jää vähän ylätunnisteen alapuolelle (scroll-margin-top)
+    const edge = (header ? header.getBoundingClientRect().bottom : 0) + 40;
     const reading =
       list && list.getBoundingClientRect().top < edge
         ? [...list.children].find((n) => n.getBoundingClientRect().bottom > edge)
@@ -334,9 +341,9 @@
     const root = document.documentElement;
     root.style.overflowAnchor = "none"; // selain ei saa korjata samaa siirtymää toiseen kertaan
     renderArticles(true);
-    if (reading && reading.isConnected) {
-      window.scrollBy({ top: reading.getBoundingClientRect().top - before, behavior: "instant" });
-    }
+    // Taulukon versio samasta uutisesta on uusi kortti samalla id:llä
+    const now = reading && (reading.isConnected ? reading : document.getElementById(reading.id));
+    if (now) window.scrollBy({ top: now.getBoundingClientRect().top - before, behavior: "instant" });
     requestAnimationFrame(() => root.style.removeProperty("overflow-anchor"));
   }
 
@@ -353,7 +360,6 @@
     const archiveFirst = live === "slow" && archive.length > 0;
     let scrolledTo = 0;
     if (archiveFirst) {
-      liveWaiting = true;
       mergeArticles(archive, null);
       renderArticles();
       openPressFromHash();
@@ -361,7 +367,6 @@
       scrolledTo = window.scrollY;
     }
     live = await livePromise;
-    liveWaiting = false;
     loadFailed = !live;
     mergeArticles(archive, live);
     if (!archiveFirst) {
@@ -370,8 +375,7 @@
       scrollToHash();
       return;
     }
-    const hashId = decodeURIComponent(window.location.hash.slice(1));
-    const hashMissing = hashId && !document.getElementById(hashId);
+    const hashMissing = hashId() && !document.getElementById(hashId());
     const stayed = Math.abs(window.scrollY - scrolledTo) < 5;
     renderLate();
     if (hashMissing && stayed) scrollToHash(); // linkki uutiseen, joka on vain taulukossa
