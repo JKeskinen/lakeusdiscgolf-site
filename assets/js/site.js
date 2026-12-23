@@ -38,12 +38,8 @@
   }
 
   // Esiintulo vierittäessä: .reveal = yksi lohko, [data-pop] = säiliön lapset vuorotellen.
-  // Myös myöhemmin rajapinnasta piirretyt lapset ponnahtavat esiin.
-  const popGroups = document.querySelectorAll("[data-pop]");
-  if (prefersReduced || !("IntersectionObserver" in window)) {
-    document.documentElement.classList.remove("js"); // kaikki näkyviin heti
-    return;
-  }
+  // Sivun avautuessa mikään ei liiku: vain näkymän alapuolella olevat osat odottavat piilossa.
+  if (prefersReduced || !("IntersectionObserver" in window)) return;
 
   // Luku juoksee nollasta arvoonsa. Pysähtyy, jos muu koodi vaihtaa tekstin kesken.
   function countUp(node) {
@@ -63,6 +59,14 @@
     requestAnimationFrame(tick);
   }
 
+  // Ankkurilinkki tai selaimen palauttama vierityskohta ei käynnistä liikettä, vain käyttäjä
+  let inputSeen = false;
+  let userMoved = false;
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach((type) =>
+    window.addEventListener(type, () => (inputSeen = true), { once: true, passive: true, capture: true })
+  );
+  window.addEventListener("scroll", () => (userMoved = userMoved || inputSeen), { passive: true });
+
   const io = new IntersectionObserver(
     (entries) => {
       entries
@@ -70,40 +74,31 @@
         .forEach((entry, i) => {
           const node = entry.target;
           io.unobserve(node);
-          node.style.setProperty("--pop-delay", `${Math.min(i, 6) * 80}ms`);
-          node.classList.add("visible");
-          const group = node.parentElement;
-          if (group && group.hasAttribute("data-pop") && !node.classList.contains("empty-note")) {
-            group.classList.add("shown");
-          }
-          if (group && group.hasAttribute("data-count")) {
+          node.classList.remove("pop-wait");
+          if (!userMoved) return;
+          node.style.setProperty("--pop-delay", `${Math.min(i, 5) * 60}ms`);
+          node.classList.add("pop-in");
+          if (node.parentElement && node.parentElement.hasAttribute("data-count")) {
             node.querySelectorAll(".kpi-num").forEach(countUp);
           }
         });
     },
     { rootMargin: "0px 0px -8% 0px" }
   );
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
+  function waitIfBelow(node) {
+    const hidden = !node.getClientRects().length; // esim. kaavio, joka avataan datan tultua
+    if (hidden || node.getBoundingClientRect().top >= window.innerHeight) {
+      node.classList.add("pop-wait");
+      io.observe(node);
+    }
+  }
+
+  document.querySelectorAll(".reveal, [data-pop] > *").forEach(waitIfBelow);
+
+  // Rajapinnasta myöhemmin piirretyt lapset samalla säännöllä
   const added = new MutationObserver((records) => {
-    records.forEach((r) =>
-      r.addedNodes.forEach((n) => {
-        if (n.nodeType !== 1) return;
-        // Jo näkyvissä olleen sisällön päivitys ei vilku eikä ponnahda uudelleen
-        if (r.target.classList.contains("shown")) n.classList.add("settled");
-        else io.observe(n);
-      })
-    );
+    records.forEach((r) => r.addedNodes.forEach((n) => n.nodeType === 1 && waitIfBelow(n)));
   });
-  popGroups.forEach((group) => {
-    Array.from(group.children).forEach((el) => io.observe(el));
-    added.observe(group, { childList: true });
-  });
-
-  // Hakukenttään kirjoitettaessa lista piirtyy joka painalluksella: ei ponnahduksia enää silloin
-  document.addEventListener(
-    "input",
-    () => popGroups.forEach((group) => group.removeAttribute("data-pop")),
-    { once: true, capture: true }
-  );
+  document.querySelectorAll("[data-pop]").forEach((group) => added.observe(group, { childList: true }));
 })();

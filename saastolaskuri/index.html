@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -43,7 +42,7 @@
 
   <main>
     <section class="page-hero">
-      <div class="wrap" data-pop>
+      <div class="wrap">
         <span class="eyebrow">Lakeus Disc Golf ry · jäsenedut</span>
         <h1>Säästölaskuri</h1>
         <p class="lead">Lisää ostoksesi ja katso, paljonko säästät jäsenalennuksella vuoden aikana.</p>
@@ -52,7 +51,7 @@
 
     <section class="compact">
       <div class="wrap">
-        <form class="card calc-form reveal" id="itemForm">
+        <form class="card calc-form" id="itemForm">
           <label class="wide">Tuote
             <input class="search-input" id="itemName" type="text" placeholder="esim. Kiekko" required autocomplete="off">
           </label>
@@ -112,7 +111,7 @@
   </footer>
 
   <script src="../assets/js/api.js" defer></script>
-  <script src="../assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../assets/js/site.js" defer></script>
   <script src="../assets/js/saastolaskuri.js" defer></script>
 </body>
 </html>

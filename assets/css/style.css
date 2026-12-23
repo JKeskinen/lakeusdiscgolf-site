@@ -1834,30 +1834,20 @@ button[hidden] {
   color: rgba(244, 247, 245, 0.65);
 }
 
-/* Esiintulo vierittäessä (site.js). Ilman JavaScriptiä kaikki näkyy heti. */
-.js .reveal:not(.visible):not(:focus-within),
-.js [data-pop] > :not(.visible):not(.settled):not(:focus-within) {
+/* Esiintulo vierittäessä. site.js lisää luokat, joten ilman sitä kaikki näkyy heti. */
+.pop-wait:not(:focus-within) {
   opacity: 0;
 }
-.js .reveal.visible,
-.js [data-pop] > .visible {
-  animation: pop-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0ms) backwards;
+.pop-in {
+  animation: pop-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0ms) backwards;
 }
 @keyframes pop-in {
   from {
     opacity: 0;
-    transform: translateY(34px) scale(0.95);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-5px) scale(1.012);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateY(22px) scale(0.98);
   }
 }
-.js .chart-card.visible .bar-fill {
+.chart-card.pop-in .bar-fill {
   transform-origin: bottom;
   animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--i, 0) * 35ms) backwards;
 }
@@ -1893,8 +1883,7 @@ button[hidden] {
   }
 }
 @media print {
-  .js .reveal,
-  .js [data-pop] > * {
+  .pop-wait {
     opacity: 1 !important;
   }
 }
@@ -1907,14 +1896,9 @@ button[hidden] {
   .scroll-progress {
     transition: none;
   }
-  .js .reveal.visible,
-  .js [data-pop] > .visible,
-  .js .chart-card.visible .bar-fill {
+  .pop-in,
+  .chart-card.pop-in .bar-fill {
     animation: none;
-  }
-  .js .reveal:not(.visible),
-  .js [data-pop] > :not(.visible) {
-    opacity: 1 !important;
   }
   .card,
   .sponsor-tile,

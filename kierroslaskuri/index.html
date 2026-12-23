@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -43,7 +42,7 @@
 
   <main>
     <section class="page-hero">
-      <div class="wrap" data-pop>
+      <div class="wrap">
         <span class="eyebrow">Ahonkylä Disc Golf · Ilmajoki</span>
         <h1>Kierroslaskuri</h1>
         <p class="lead">Ahonkylän radan kävijät. Luvut tulevat radan kävijälaskurista ja päivittyvät automaattisesti.</p>
@@ -52,7 +51,7 @@
 
     <section class="compact">
       <div class="wrap">
-        <div class="calc-bar reveal">
+        <div class="calc-bar">
           <div class="filter-bar" id="rangeButtons" role="group" aria-label="Aikaväli">
             <button class="filter-btn" type="button" data-range="viikko">Viikko</button>
             <button class="filter-btn" type="button" data-range="kuukausi">Kuukausi</button>
@@ -73,7 +72,7 @@
 
         <div class="empty-note" id="visitorStatus">Ladataan kävijätietoja…</div>
         <div id="visitorView" hidden>
-          <div class="kpi-grid" id="rangeKpis" data-pop></div>
+          <div class="kpi-grid" id="rangeKpis"></div>
           <div class="chart-card reveal">
             <h2 class="chart-title" id="mainChartTitle"></h2>
             <div id="mainChart"></div>
@@ -135,7 +134,7 @@
   </footer>
 
   <script src="../assets/js/api.js" defer></script>
-  <script src="../assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../assets/js/site.js" defer></script>
   <script src="../assets/js/kierroslaskuri.js" defer></script>
 </body>
 </html>

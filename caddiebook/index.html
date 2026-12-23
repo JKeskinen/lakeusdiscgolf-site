@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -43,7 +42,7 @@
 
   <main>
     <section class="page-hero">
-      <div class="wrap" data-pop>
+      <div class="wrap">
         <div class="brand-row">
           <img src="../assets/img/ahonkyla-logo-vaaka.png" width="480" height="134" alt="Ahonkylä Disc Golf">
           <span class="eyebrow">Opasteet, videot ja väyläisännät</span>
@@ -55,7 +54,7 @@
 
     <section class="compact">
       <div class="wrap">
-        <div class="hole-card reveal" id="holeCard">
+        <div class="hole-card" id="holeCard">
           <div class="hole-strip" id="holeStrip" role="group" aria-label="Valitse väylä"></div>
           <div class="hole-stage" id="holeStage">
             <p class="empty-note">Ladataan väyliä…</p>
@@ -111,7 +110,7 @@
   </footer>
 
   <script src="../assets/js/api.js" defer></script>
-  <script src="../assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../assets/js/site.js" defer></script>
   <script src="../assets/js/lightbox.js" defer></script>
   <script src="../assets/js/caddiebook.js" defer></script>
 </body>
