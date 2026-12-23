@@ -191,7 +191,7 @@
 
   function compGroupLabel(kat) {
     const k = String(kat || "").toLowerCase();
-    if (k === "koti") return { text: "Ahonkylä", cls: "pill pill-ok" };
+    if (k.startsWith("koti")) return { text: "Ahonkylä", cls: "pill pill-ok" };
     if (k === "isot") return { text: "Iso kisa", cls: "pill pill-sun" };
     if (k === "pdga") return { text: "PDGA", cls: "pill pill-sage" };
     if (k === "viikkarit") return { text: "Viikkarit", cls: "pill pill-sage" };

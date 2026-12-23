@@ -158,7 +158,7 @@
     const filtered =
       activeCompFilter === "all"
         ? allKisat
-        : allKisat.filter((k) => String(k.kategoria || "").toLowerCase() === activeCompFilter);
+        : allKisat.filter((k) => String(k.kategoria || "").toLowerCase().split("_")[0] === activeCompFilter);
 
     if (!filtered.length) {
       container.appendChild(
