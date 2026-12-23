@@ -2050,6 +2050,103 @@ button[hidden] {
   margin: 0;
   padding: 0;
 }
+/* Väyläisännät ja kumppanit (/kumppanit/) */
+.host-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+.host-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--pine);
+  overflow-wrap: anywhere;
+}
+.host-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  height: 120px;
+  margin-bottom: 16px;
+}
+.host-logo img {
+  min-width: 0;
+  max-width: 200px;
+  max-height: 110px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.host-logo img:not(:only-child) {
+  max-width: calc(50% - 10px);
+  max-height: 84px;
+}
+.host-name-only {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.host-name-only ~ strong {
+  display: none;
+}
+.host-hole {
+  font-size: 14px;
+  color: var(--muted);
+}
+.free-holes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.free-hole {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font-weight: 700;
+}
+.free-hole:hover {
+  border-color: var(--pine);
+}
+.card-title {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) {
+  .host-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .host-card {
+    padding: 14px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .host-logo {
+    height: 88px;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .host-logo img {
+    max-width: 100%;
+    max-height: 80px;
+  }
+  .host-logo img:not(:only-child) {
+    max-width: calc(50% - 5px);
+  }
+  .host-name-only {
+    font-size: 17px;
+  }
+}
 .footer-social {
   display: flex;
   flex-wrap: wrap;
