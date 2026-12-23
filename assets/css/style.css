@@ -1970,6 +1970,9 @@ button[hidden] {
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
+.pay-extra {
+  margin-top: 16px;
+}
 .pay-numbers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
