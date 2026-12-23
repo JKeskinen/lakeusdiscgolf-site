@@ -2063,6 +2063,7 @@ button[hidden] {
   text-align: center;
   color: var(--pine);
   overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .host-logo {
   display: flex;
