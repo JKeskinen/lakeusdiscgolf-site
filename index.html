@@ -87,11 +87,29 @@
           </div>
 
           <div class="hero-visual">
+            <!-- Vaihtuva kuva: lisää uusi rivi, jossa on data-src. home.js lataa ja vaihtaa kuvat. -->
             <img
-              src="./assets/img/hero-ahonkyla.jpg"
-              alt="Ahonkylä Disc Golf -rata Ilmajoella"
+              class="active"
+              src="./assets/img/hero-kori.jpg"
+              alt="Väylän 18 kori Ahonkylä Disc Golf -radalla"
+            />
+            <img
+              data-src="./assets/img/hero-kesa.jpg"
+              style="object-position: 50% 80%"
+              alt="Ilta-aurinko Ahonkylän radalla kesällä"
+            />
+            <img
+              data-src="./assets/img/hero-talvi.jpg"
+              style="object-position: 50% 51%"
+              alt="Kori ja huurteinen metsä Ahonkylän radalla"
+            />
+            <img
+              data-src="./assets/img/hero-taivas.jpg"
+              style="object-position: 50% 67%"
+              alt="Huurteinen väylä Ahonkylän radalla"
             />
             <div class="hero-scrim" aria-hidden="true"></div>
+            <button class="hero-pause" id="heroPause" type="button" hidden></button>
             <div class="hero-float">
               <div class="hero-badge">
                 <img

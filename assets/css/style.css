@@ -412,7 +412,43 @@ section.alt-bg {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  object-position: 50% 53%;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  /* Vanha kuva pysyy alla, kunnes uusi on häivytetty sen päälle */
+  transition: opacity 0s 1.6s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-visual > img.active {
+  opacity: 1;
+  z-index: 1;
+  transition: opacity 1.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-scrim,
+.hero-float,
+.hero-pause {
+  z-index: 2;
+}
+.hero-pause {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(23, 51, 38, 0.6);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hero-pause:hover {
+  background: rgba(23, 51, 38, 0.9);
+}
+.hero-pause:focus-visible {
+  outline-color: #fff;
 }
 .hero-visual:hover > img {
   transform: scale(1.02);
@@ -456,11 +492,24 @@ section.alt-bg {
   color: rgba(255, 255, 255, 0.86);
   line-height: 1.35;
 }
-@media (max-width: 420px) {
+@media (max-width: 600px) {
+  .hero-visual {
+    aspect-ratio: 1 / 1; /* korkeampi kuva, jotta kori mahtuu logon yläpuolelle */
+  }
+  .hero-float {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
   .hero-badge {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+  }
+  .hero-badge img {
+    width: 120px;
+  }
+  .hero-badge-text {
+    display: none; /* samat luvut ovat kuvan yläpuolella olevassa tekstissä */
   }
 }
 
@@ -1911,6 +1960,7 @@ button[hidden] {
   .btn-soft,
   .nav-cta,
   .hero-visual > img,
+  .hero-visual > img.active,
   .bar-fill,
   .hole-stage,
   .hole-pill,

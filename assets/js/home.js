@@ -286,7 +286,61 @@
     }
   }
 
+  // Pääkuva vaihtuu rauhallisesti häivyttäen. Tauko-painike pysäyttää vaihdon.
+  function setupHeroSlides() {
+    const hero = document.querySelector(".hero-visual");
+    const button = document.getElementById("heroPause");
+    if (!hero || !button) return;
+    const slides = [hero.querySelector(":scope > img.active")];
+    const extras = Array.from(hero.querySelectorAll(":scope > img[data-src]"));
+    let current = 0;
+    let timer = 0;
+    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function showButton() {
+      button.textContent = playing ? "❚❚" : "▶\uFE0E";
+      button.setAttribute("aria-label", playing ? "Pysäytä kuvien vaihto" : "Käynnistä kuvien vaihto");
+    }
+    function show(index) {
+      current = index;
+      slides.forEach((img, i) => {
+        img.classList.toggle("active", i === index);
+        img.setAttribute("aria-hidden", i === index ? "false" : "true");
+      });
+    }
+    function restart() {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        if (playing && !document.hidden && slides.length > 1) show((current + 1) % slides.length);
+      }, 8000);
+    }
+    button.addEventListener("click", () => {
+      playing = !playing;
+      showButton();
+      if (playing) show((current + 1) % slides.length);
+      restart();
+    });
+
+    // Lisäkuvat haetaan vasta, kun muu sivu on valmis. Puuttuva kuva jää pois kierrosta.
+    function load() {
+      extras.forEach((img) => {
+        img.setAttribute("aria-hidden", "true");
+        img.addEventListener("load", () => {
+          slides.push(img);
+          slides.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+          button.hidden = false;
+        });
+        img.src = img.dataset.src;
+      });
+      showButton();
+      restart();
+    }
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
+  }
+
   async function init() {
+    setupHeroSlides();
     setupCompFilters();
     try {
       const data = await L.fetchSiteData();
