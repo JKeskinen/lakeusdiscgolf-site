@@ -61,6 +61,7 @@
     [lightboxPrev, lightboxNext].forEach((b) => {
       b.hidden = pics.length < 2;
     });
+    lightbox.classList.toggle("has-nav", pics.length > 1);
     showImage(idx);
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
