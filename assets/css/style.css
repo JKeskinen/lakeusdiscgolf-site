@@ -1878,6 +1878,177 @@ button[hidden] {
   display: block;
   margin-bottom: 14px;
 }
+
+/* Seura ja jäsenyys (/seura/) */
+.club .chart-note {
+  margin: 14px 0 18px;
+}
+.club section[id] {
+  scroll-margin-top: 72px;
+}
+.club .section-title {
+  margin-bottom: 18px;
+}
+.club h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.club .card + .card.reveal {
+  margin-top: 18px;
+}
+.club .club-split .card.reveal {
+  margin-top: 0;
+}
+.club .text-link,
+.pay-box a,
+.step-list a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.club-grid,
+.club-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 18px;
+}
+.club-split {
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+}
+.fee-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.fee-card p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.fee-card > a {
+  margin-top: auto;
+}
+.fee-sage {
+  background: var(--sage);
+}
+.pill-junior {
+  background: var(--surface);
+  color: var(--pine);
+}
+.fee-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--pine);
+  margin: 14px 0 10px;
+}
+.step-list,
+.plain-list {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.step-list li,
+.plain-list li {
+  margin-bottom: 8px;
+}
+.pay-box {
+  margin-top: 18px;
+  padding: 20px 22px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.pay-note {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.pay-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.pay-numbers dt,
+.fact-list dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+.pay-numbers dd {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--pine);
+}
+.price-table {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+}
+.price-table th,
+.price-table td {
+  padding: 10px 8px 10px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.price-table tbody th {
+  font-weight: 500;
+}
+.price-table tbody td {
+  font-weight: 700;
+  color: var(--pine);
+  white-space: nowrap;
+}
+.price-table tr:last-child > * {
+  border-bottom: 0;
+}
+.perk-list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 12px;
+}
+.perk-list .card {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--pine);
+}
+.fact-list {
+  margin: 0 0 16px;
+}
+.fact-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fact-list > div:last-child {
+  border-bottom: 0;
+}
+.fact-list dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.fact-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .footer-social {
   display: flex;
   flex-wrap: wrap;
