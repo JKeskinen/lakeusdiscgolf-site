@@ -492,6 +492,9 @@ section.alt-bg {
   color: rgba(255, 255, 255, 0.86);
   line-height: 1.35;
 }
+.hero-badge-text span {
+  display: block;
+}
 @media (max-width: 600px) {
   .hero-visual {
     aspect-ratio: 1 / 1; /* korkeampi kuva, jotta kori mahtuu logon yläpuolelle */
