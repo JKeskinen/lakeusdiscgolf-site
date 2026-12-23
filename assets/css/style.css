@@ -1878,6 +1878,61 @@ button[hidden] {
   display: block;
   margin-bottom: 14px;
 }
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+}
+.footer-social a:hover {
+  border-color: var(--sun);
+  color: var(--sun);
+}
+.footer-social a:focus-visible {
+  outline-color: var(--sun);
+}
+.footer-social svg {
+  width: 20px;
+  height: 20px;
+}
+.follow-title {
+  margin-bottom: 18px;
+}
+.follow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+.follow-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.follow-card svg {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.follow-card strong,
+.follow-card span span {
+  display: block;
+}
+.follow-card span span {
+  font-size: 14px;
+  color: var(--muted);
+}
 .footer-col h4 {
   color: #FFFFFF;
   font-size: 16px;
