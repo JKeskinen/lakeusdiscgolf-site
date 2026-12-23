@@ -4,7 +4,7 @@
     "pvm": "2026-06-14",
     "tyyppi": "uutinen",
     "otsikko": "Rata on avattu",
-    "teksti": "Radan avajaisia vietettiin upeassa säässä! Kunnanjohtaja Ari-Pekka Laitalainen avasi radan käyttöön klo 12.00.\n\nPaikalla oli aamutuimaan ennen muita vieraita Jaakko \"Kolarin Kolli\" Ahola. Hän tuli kuvaamaan ratavideon. Tästä on hyvä jatkaa. Kuvagallerian kuvat dronekuvaa lukuunottamatta Mika Käkelän käsialaa.\n\nKiitokset Namitupa ja Grillisepät makeista ja suolaisista palkinnoista.\nNamitupa on vuoden ajan Puttiradan kumppanina. Väylä 1 on Ilmajoen makein väylä ja makein paikka löytyy osoitteesta Kauppatie 27, Ilmajoki.\n\nKiitos kaikesta tuesta ja avusta Ari-Pekka, olette olleet iso tekijä kunnassa ja toivotamme sinulle onnea uusiin haasteisiin!",
+    "teksti": "Radan avajaisia vietettiin upeassa säässä! Kunnanjohtaja Ari-Pekka Laitalainen avasi radan käyttöön klo 12.00.\n\nPaikalla oli aamutuimaan ennen muita vieraita Jaakko \"Kolarin Kolli\" Ahola. Hän tuli kuvaamaan ratavideon. Tästä on hyvä jatkaa. Kuvagallerian kuvat dronekuvaa lukuunottamatta Mika Käkelän käsialaa.\n\nKiitokset Namitupa ja Grillisepät makeista ja suolaisista palkinnoista.\nNamitupa on vuoden ajan Puttiradan kumppanina. Puttiradan väylä 1 on Ilmajoen makein väylä ja makein paikka löytyy osoitteesta Kauppatie 27, Ilmajoki.\n\nKiitos kaikesta tuesta ja avusta Ari-Pekka, olette olleet iso tekijä kunnassa ja toivotamme sinulle onnea uusiin haasteisiin!",
     "kuvat": "assets/img/uutiset/avajaiset-03.jpg|assets/img/uutiset/avajaiset-01.jpg|assets/img/uutiset/avajaiset-02.jpg|assets/img/uutiset/avajaiset-04.jpg|assets/img/uutiset/avajaiset-17.jpg|assets/img/uutiset/avajaiset-07.jpg|assets/img/uutiset/avajaiset-05.jpg|assets/img/uutiset/avajaiset-06.jpg|assets/img/uutiset/avajaiset-08.jpg|assets/img/uutiset/avajaiset-09.jpg|assets/img/uutiset/avajaiset-10.jpg|assets/img/uutiset/avajaiset-11.jpg|assets/img/uutiset/avajaiset-12.jpg|assets/img/uutiset/avajaiset-13.jpg|assets/img/uutiset/avajaiset-14.jpg|assets/img/uutiset/avajaiset-15.jpg|assets/img/uutiset/avajaiset-16.jpg",
     "kuvatekstit": [
       "Avajaispuhe väylän aloituspaikalla",
@@ -28,23 +28,15 @@
     "pikkukuvat": true
   },
   {
-    "id": "2026-06-13-arvonnan-voittajat",
-    "pvm": "2026-06-13",
-    "tyyppi": "uutinen",
-    "otsikko": "Arvonnan voittajat",
-    "teksti": "Avajaisten yhteydessä järjestettiin arvonta.\n\nTässä numerot, jotka todistajien läsnäollessa nostettiin.\n\nVoittoarvan osuttua kohdille, laittakaa viestiä osoitteeseen [info@lakeusdiscgolf.com](mailto:info@lakeusdiscgolf.com)",
-    "kuvat": "assets/img/uutiset/arvonta-01.jpg",
-    "kuvatekstit": [
-      "Käsin täytetty lista arvonnan voittonumeroista ja palkinnoista"
-    ],
-    "kuvakoko": "1009x1280"
-  },
-  {
     "id": "2026-05-24-korit-ja-opasteet-ovat-saapuneet",
     "pvm": "2026-05-24",
     "tyyppi": "uutinen",
     "otsikko": "Korit ja opasteet ovat saapuneet",
-    "teksti": "Korit ja opasteet ovat saapuneet. Pian asennukset alkavat niiden osalta. Iso ratakartta on tilattuna, viikolla 22 asennusta myös sillä saralla\n\nIlkka-Pohjalainen tekee lehtihaastattelun 1.6.2026"
+    "teksti": "Korit ja opasteet ovat saapuneet. Pian asennukset alkavat niiden osalta. Iso ratakartta on tilattuna, viikolla 22 asennusta myös sillä saralla\n\nIlkka-Pohjalainen tekee lehtihaastattelun 1.6.2026",
+    "video": "https://player.vimeo.com/video/1198407711",
+    "video_otsikko": "Uudistunut frisbeegolfrata avataan kesäkuussa (Ilkka-Pohjalainen)",
+    "linkki": "https://www.ilkkapohjalainen.fi/35-vaylaa-ja-putti-rata-odottavat-pelaajia-ahonkyl/13521294",
+    "linkki_teksti": "Lue juttu Ilkka-Pohjalaisesta"
   },
   {
     "id": "2026-viikkarit-alkavat-jalleen",
@@ -247,5 +239,53 @@
     "tyyppi": "uutinen",
     "otsikko": "Jäsenasiat etenevät",
     "teksti": "Jäsenasiat etenee frisbeegolfliiton osalta. Seura hyväksyttäneen 24.11.22 liiton jäsenseuraksi. Jäsenyydet aukeavat piakkoin suomisportin puolella. Lisäksi mobilepay on viimeistelyä vaille valmis, joten otamme käyttöön sen heti kun vain pystymme. Viikkokisamaksut suoritetaan mobilepaylla ja holaripotti kerätään euron kolikkona."
+  },
+  {
+    "id": "lehti-2026-07-07",
+    "pvm": "2026-07-07",
+    "tyyppi": "lehti",
+    "otsikko": "Ilmajoella uudistettiin frisbeegolfrata, ja nyt 2 000 asukkaan kylässä käy 1 000 pelaajaa viikossa",
+    "lehti": "Yle Uutiset",
+    "linkki": "https://yle.fi/a/74-20234380",
+    "linkki_teksti": "Avaa juttu"
+  },
+  {
+    "id": "lehti-2026-06-05",
+    "pvm": "2026-06-05",
+    "tyyppi": "lehti",
+    "otsikko": "35 väylää ja putti-rata odottavat pelaajia – Ahonkylän frisbeegolfrata avataan ison uudistuksen jälkeen",
+    "lehti": "Ilkka-Pohjalainen",
+    "linkki": "https://www.ilkkapohjalainen.fi/35-vaylaa-ja-putti-rata-odottavat-pelaajia-ahonkyl/13521294",
+    "linkki_teksti": "Avaa juttu",
+    "tilaajille": true
+  },
+  {
+    "id": "lehti-2026-04-15",
+    "pvm": "2026-04-15",
+    "tyyppi": "lehti",
+    "otsikko": "Pitkä projekti loppusuoralla",
+    "lehti": "Ilmajoki-lehti",
+    "linkki": "https://www.ilmajoki-lehti.fi/pitka-projekti-loppusuoralla/",
+    "linkki_teksti": "Avaa juttu",
+    "tilaajille": true
+  },
+  {
+    "id": "lehti-2025-10-22",
+    "pvm": "2025-10-22",
+    "tyyppi": "lehti",
+    "otsikko": "Ahonkylän frisbeegolfrata uudistui",
+    "lehti": "Ilmajoki-lehti",
+    "linkki": "https://www.ilmajoki-lehti.fi/ahonkylan-frisbeegolfrata-uudistui/",
+    "linkki_teksti": "Avaa juttu",
+    "tilaajille": true
+  },
+  {
+    "id": "lehti-2024-04-30",
+    "pvm": "2024-04-30",
+    "tyyppi": "lehti",
+    "otsikko": "Ahonkylän frisbeegolfrata uudistuu pian täydellisesti – raivaustyöt aloitetaan toukokuussa",
+    "lehti": "Ilkka-Pohjalainen",
+    "linkki": "https://www.ilkkapohjalainen.fi/ahonkylan-frisbeegolfrata-uudistuu-pian-taydellise/12255501",
+    "linkki_teksti": "Avaa juttu"
   }
 ]

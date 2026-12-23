@@ -184,6 +184,7 @@
     const t = String(tyyppi || "").toLowerCase();
     if (t === "viikkari") return { text: "Viikkokisa", cls: "pill pill-sun" };
     if (t === "tapahtuma") return { text: "Tapahtuma", cls: "pill pill-ok" };
+    if (t === "lehti") return { text: "Lehtiartikkeli", cls: "pill pill-sand" };
     return { text: "Uutinen", cls: "pill pill-sage" };
   }
 

@@ -57,7 +57,7 @@
         return false;
       }
       if (q) {
-        const hay = `${a.otsikko || ""} ${a.tiivistelma || ""} ${a.teksti || ""} ${a.isanta || ""}`.toLowerCase();
+        const hay = `${a.otsikko || ""} ${a.tiivistelma || ""} ${a.teksti || ""} ${a.isanta || ""} ${a.lehti || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -95,6 +95,13 @@
       art.appendChild(header);
 
       art.appendChild(L.el("h2", "", item.otsikko || "Uutinen"));
+
+      // Lehtiartikkeli: vain otsikko, lähde ja linkki, ei lehden tekstiä
+      if (item.lehti) {
+        art.appendChild(
+          L.el("p", "article-source", item.tilaajille ? `${item.lehti} · Vain tilaajille` : String(item.lehti))
+        );
+      }
 
       // Koko teksti kappaleittain (textContent, ei innerHTML!)
       const bodyWrap = L.el("div", "article-body");
@@ -152,6 +159,35 @@
         }
       }
 
+      // Video lehden tai seuran Vimeo-tililtä. Soitin ladataan vasta, kun se tulee näkyviin.
+      const videoId = /^https:\/\/player\.vimeo\.com\/video\/(\d+)$/.exec(String(item.video || "").trim());
+      if (videoId) {
+        const title = item.video_otsikko || item.otsikko || "Video";
+        const fig = L.el("figure", "article-video");
+        const frame = document.createElement("iframe");
+        frame.loading = "lazy";
+        frame.title = title;
+        frame.allow = "fullscreen; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.src = `https://player.vimeo.com/video/${videoId[1]}?dnt=1`;
+        fig.append(frame, L.el("figcaption", "", title));
+        art.appendChild(fig);
+      }
+
+      // Linkki lehtijuttuun tai muuhun lähteeseen
+      const safeLink = L.safeHttpsUrl(item.linkki);
+      if (safeLink) {
+        const actions = L.el("div", "article-actions");
+        const link = L.el("a", "btn-soft", `${item.linkki_teksti || "Lue lisää"} ↗`);
+        link.href = safeLink;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        if (item.lehti) link.setAttribute("aria-label", `Avaa juttu: ${item.otsikko}, ${item.lehti}`);
+        actions.appendChild(link);
+        art.appendChild(actions);
+      }
+
       // Linkki Metrixiin jos olemassa
       const safeMetrix = L.safeHttpsUrl(item.metrix_url);
       if (safeMetrix) {
@@ -194,7 +230,22 @@
     }
   }
 
+  // Osoite /uutiset/#lehtiartikkelit avaa kokoelman suoraan
+  function openPressFromHash() {
+    if (window.location.hash !== "#lehtiartikkelit") return;
+    const btn = document.querySelector('#newsTypeFilters [data-type="lehti"]');
+    if (!btn) return;
+    activeYear = "all";
+    searchQuery = "";
+    const sel = document.getElementById("yearSelect");
+    const search = document.getElementById("newsSearch");
+    if (sel) sel.value = "all";
+    if (search) search.value = "";
+    btn.click();
+  }
+
   function setupControls() {
+    window.addEventListener("hashchange", openPressFromHash);
     const bar = document.getElementById("newsTypeFilters");
     if (bar) {
       bar.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -261,6 +312,7 @@
     allArticles = sortArticles(Array.from(mergedMap.values()));
     populateYearSelect(allArticles);
     renderArticles();
+    openPressFromHash();
 
     // Jos osoitteessa on #id-ankkuri, skrollaa oikeaan uutiseen
     if (window.location.hash) {
