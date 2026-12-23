@@ -1,0 +1,172 @@
+{
+ "paivitetty": "2026-12-23",
+ "kierroksia": 875,
+ "par": 61,
+ "keskitulos": 67.6,
+ "par_rating": 980,
+ "heiton_arvo": 11.52,
+ "vaylat": [
+  {
+   "vayla": 1,
+   "keskitulos": 2.8,
+   "vaikeus": 18,
+   "birdie": 269,
+   "par": 497,
+   "bogi": 94,
+   "tupla": 15
+  },
+  {
+   "vayla": 2,
+   "keskitulos": 3.4,
+   "vaikeus": 9,
+   "birdie": 108,
+   "par": 443,
+   "bogi": 224,
+   "tupla": 100
+  },
+  {
+   "vayla": 3,
+   "keskitulos": 3.2,
+   "vaikeus": 13,
+   "birdie": 170,
+   "par": 456,
+   "bogi": 171,
+   "tupla": 78
+  },
+  {
+   "vayla": 4,
+   "keskitulos": 4.6,
+   "vaikeus": 5,
+   "birdie": 97,
+   "par": 366,
+   "bogi": 249,
+   "tupla": 163
+  },
+  {
+   "vayla": 5,
+   "keskitulos": 4.7,
+   "vaikeus": 3,
+   "birdie": 77,
+   "par": 357,
+   "bogi": 265,
+   "tupla": 176
+  },
+  {
+   "vayla": 6,
+   "keskitulos": 3.0,
+   "vaikeus": 17,
+   "birdie": 311,
+   "par": 305,
+   "bogi": 209,
+   "tupla": 50
+  },
+  {
+   "vayla": 7,
+   "keskitulos": 5.0,
+   "vaikeus": 1,
+   "birdie": 24,
+   "par": 294,
+   "bogi": 321,
+   "tupla": 236
+  },
+  {
+   "vayla": 8,
+   "keskitulos": 3.1,
+   "vaikeus": 15,
+   "birdie": 133,
+   "par": 542,
+   "bogi": 175,
+   "tupla": 25
+  },
+  {
+   "vayla": 9,
+   "keskitulos": 3.3,
+   "vaikeus": 10,
+   "birdie": 100,
+   "par": 490,
+   "bogi": 224,
+   "tupla": 61
+  },
+  {
+   "vayla": 10,
+   "keskitulos": 4.7,
+   "vaikeus": 2,
+   "birdie": 80,
+   "par": 351,
+   "bogi": 291,
+   "tupla": 153
+  },
+  {
+   "vayla": 11,
+   "keskitulos": 4.3,
+   "vaikeus": 11,
+   "birdie": 169,
+   "par": 418,
+   "bogi": 206,
+   "tupla": 82
+  },
+  {
+   "vayla": 12,
+   "keskitulos": 3.5,
+   "vaikeus": 6,
+   "birdie": 86,
+   "par": 431,
+   "bogi": 249,
+   "tupla": 109
+  },
+  {
+   "vayla": 13,
+   "keskitulos": 4.7,
+   "vaikeus": 4,
+   "birdie": 53,
+   "par": 342,
+   "bogi": 316,
+   "tupla": 164
+  },
+  {
+   "vayla": 14,
+   "keskitulos": 4.4,
+   "vaikeus": 7,
+   "birdie": 179,
+   "par": 353,
+   "bogi": 225,
+   "tupla": 118
+  },
+  {
+   "vayla": 15,
+   "keskitulos": 3.2,
+   "vaikeus": 14,
+   "birdie": 97,
+   "par": 548,
+   "bogi": 188,
+   "tupla": 42
+  },
+  {
+   "vayla": 16,
+   "keskitulos": 3.0,
+   "vaikeus": 16,
+   "birdie": 206,
+   "par": 494,
+   "bogi": 137,
+   "tupla": 38
+  },
+  {
+   "vayla": 17,
+   "keskitulos": 3.2,
+   "vaikeus": 12,
+   "birdie": 208,
+   "par": 394,
+   "bogi": 192,
+   "tupla": 81
+  },
+  {
+   "vayla": 18,
+   "keskitulos": 3.4,
+   "vaikeus": 8,
+   "birdie": 103,
+   "par": 459,
+   "bogi": 229,
+   "tupla": 84
+  }
+ ]
+}

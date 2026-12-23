@@ -15,6 +15,7 @@
   const pills = new Map(); // väylän numero -> valitsimen painike
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = window.matchMedia("(max-width: 640px)");
+  let stats = null;
   let current = 0;
   let playing = false;
   let fadeTimer = 0;
@@ -142,6 +143,117 @@
     return sign;
   }
 
+  /* Väylätilastot Metrixin kisakierroksista. Botti päivittää ne taulukkoon (tila.vaylatilastot),
+   * ja data/vaylatilastot.json näkyy heti ja silloin, kun taulukko ei vastaa. */
+  const RESULTS = [
+    ["birdie", "Birdie tai parempi"],
+    ["par", "Par"],
+    ["bogi", "Bogi"],
+    ["tupla", "Tuplabogi tai enemmän"],
+  ];
+  const dec = (n) => Number(n).toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const rounds = (s) => RESULTS.reduce((sum, [key]) => sum + s[key], 0);
+  const share = (s, key) => `${Math.round((100 * s[key]) / rounds(s))}\u00a0%`;
+
+  function resultBar(s) {
+    const bar = L.el("div", "stat-bar");
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", RESULTS.map(([key, label]) => `${label} ${share(s, key)}`).join(", "));
+    RESULTS.forEach(([key, label]) => {
+      const part = L.el("span", `stat-${key}`);
+      part.style.flexGrow = String(s[key]);
+      part.title = `${label}: ${share(s, key)}`;
+      bar.append(part);
+    });
+    return bar;
+  }
+
+  function setStats(raw) {
+    let next = raw;
+    try {
+      if (typeof raw === "string") next = JSON.parse(raw);
+    } catch (_) {
+      return;
+    }
+    const number = (o, keys) => keys.every((k) => Number.isFinite(o[k]));
+    const valid =
+      next &&
+      /^\d{4}-\d{2}-\d{2}$/.test(next.paivitetty) &&
+      number(next, ["kierroksia", "par", "keskitulos", "par_rating", "heiton_arvo"]) &&
+      Array.isArray(next.vaylat) &&
+      next.vaylat.length === 18 &&
+      next.vaylat.every((v) => v && number(v, ["vayla", "keskitulos", "vaikeus", "birdie", "par", "bogi", "tupla"]) && rounds(v));
+    if (!valid || (stats && next.paivitetty < stats.paivitetty)) return;
+    stats = next;
+    showStats();
+    // Vaihda vain tilastot, jotta katsottava video ei katkea
+    const old = stage.querySelector(".hole-stats");
+    const foot = stage.querySelector(".hole-foot");
+    if (!foot || fadeTimer) return; // väylä piirretään pian uudelleen
+    old?.remove();
+    foot.before(buildStats(holes.get(current)));
+  }
+
+  const SHORT = { birdie: "Birdie", par: "Par", bogi: "Bogi", tupla: "Tupla+" };
+  function legend(s) {
+    return RESULTS.map(([key, label]) => {
+      const li = L.el("li", `stat-${key}`, s ? SHORT[key] : label);
+      if (s) li.append(" ", L.el("strong", "", share(s, key)));
+      return li;
+    });
+  }
+
+  function buildStats(h) {
+    const s = stats && stats.vaylat.find((v) => v.vayla === h.vayla);
+    if (!s) return null;
+    const box = L.el("div", "hole-stats");
+    const facts = L.el("div", "hole-facts");
+    facts.append(fact("Keskitulos", dec(s.keskitulos)), fact("Birdiet", share(s, "birdie")), fact("Vaikeus (1 = vaikein)", `${s.vaikeus}.`));
+    const list = L.el("ul", "stat-legend");
+    list.append(...legend(s));
+    box.append(facts, resultBar(s), list);
+    return box;
+  }
+
+  function showStats() {
+    const section = document.getElementById("vaylatilastot");
+    if (!section) return;
+    const tile = (value, label) => {
+      const card = L.el("div", "kpi-card");
+      card.append(L.el("div", "kpi-num", value), L.el("div", "kpi-label", label));
+      return card;
+    };
+    document.getElementById("statTiles").replaceChildren(
+      tile(dec(stats.heiton_arvo), "Metrix-ratingpistettä on yhden heiton arvo"),
+      tile(String(stats.par_rating), `on par-kierroksen (${stats.par}) rating`),
+      tile(dec(stats.keskitulos), "on kisakierroksen keskitulos")
+    );
+    document.getElementById("statLegend").replaceChildren(...legend());
+    const list = document.getElementById("statList");
+    const focused = list.contains(document.activeElement) ? document.activeElement.getAttribute("href") : "";
+    list.replaceChildren(
+      ...[...stats.vaylat]
+        .sort((a, b) => a.vaikeus - b.vaikeus)
+        .map((s) => {
+          const li = L.el("li");
+          const row = L.el("a", "stat-row");
+          row.href = `#vayla-${s.vayla}`;
+          const name = L.el("span", "stat-hole");
+          const h = holes.get(s.vayla) || {};
+          name.append(L.el("strong", "", String(s.vayla)), L.el("small", "", `par ${Number(h.par) || "–"}`));
+          row.setAttribute("aria-label", `Väylä ${s.vayla}: keskitulos ${dec(s.keskitulos)}, birdiet ${share(s, "birdie")}`);
+          row.append(name, resultBar(s), L.el("span", "stat-num", dec(s.keskitulos)), L.el("span", "stat-num", share(s, "birdie")));
+          li.append(row);
+          return li;
+        })
+    );
+    if (focused) list.querySelector(`[href="${focused}"]`)?.focus({ preventScroll: true });
+    const [y, m, d] = stats.paivitetty.split("-").map(Number);
+    document.getElementById("statNote").textContent =
+      `Lähde: Disc Golf Metrix, uudistetun radan ${stats.kierroksia} kisakierrosta ilman parikisoja. Vaikeus on keskitulos verrattuna väylän pariin. Päivitetty ${d}.${m}.${y}.`;
+    section.hidden = false;
+  }
+
   function step(delta) {
     const numbers = [...holes.keys()];
     return numbers[(numbers.indexOf(current) + delta + numbers.length) % numbers.length];
@@ -169,7 +281,7 @@
     media.append(buildSign(h));
     const video = buildVideo(h);
     if (video) media.append(video);
-    stage.replaceChildren(buildHead(h), media, buildFoot());
+    stage.replaceChildren(...[buildHead(h), media, buildStats(h), buildFoot()].filter(Boolean));
     if (part) stage.querySelector(`[data-part="${part}"]`)?.focus({ preventScroll: true });
     // Viereiset opasteet valmiiksi, jotta vaihto on välitön
     [step(-1), step(1)].forEach((n) => {
@@ -261,9 +373,18 @@
     } catch (_) {
       // taulukon tiedot voivat silti tulla
     }
+    try {
+      const r = await fetch("../data/vaylatilastot.json");
+      if (r.ok) setStats(await r.json());
+    } catch (_) {
+      // sivu toimii ilman tilastoja
+    }
     showFirst();
     const data = await live;
-    if (data) apply(data.vaylat);
+    if (data) {
+      apply(data.vaylat);
+      if (data.tila) setStats(data.tila.vaylatilastot);
+    }
     showFirst();
     if (!holes.size) {
       stage.replaceChildren(L.el("p", "empty-note", "Väyliä ei saatu haettua. Yritä hetken päästä uudelleen."));
