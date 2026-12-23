@@ -300,7 +300,7 @@
       })
     );
     side.appendChild(L.el("p", "cal-note", together.size
-      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${together.size} kisaa osuu samoille päiville toisen ryhmän kisan kanssa.`
+      ? `${monthName(month)[0].toUpperCase()}${monthName(month).slice(1)}ssa ${together.size} kisaa osuu samalle ajankohdalle.`
       : `Ei samaan aikaan osuvia kisoja ${monthName(month)}ssa.`));
     side.appendChild(box);
   }
